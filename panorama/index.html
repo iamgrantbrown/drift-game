@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
   <meta name="theme-color" content="#faf6e9" />
   <title>Links · Daily word golf</title>
-  <meta name="description" content="Get from the tee word to the hole word in as few strokes as you can. Every word you play must make a phrase with the one before it." />
+  <meta name="description" content="Link everyday phrases, one word at a time. Learn with two guided shots and then play the daily puzzle." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Links · Daily word golf" />
-  <meta property="og:description" content="A tee word, a hole word, and a par. Each stroke is a word that makes a phrase with the one before it: school bus, bus stop, stopwatch. Fewest strokes wins." />
+  <meta property="og:description" content="School bus, bus stop, stopwatch. Link everyday phrases in as few words as you can. Start with two guided shots." />
   <meta property="og:image" content="https://iamgrantbrown.github.io/drift-game/assets/links-social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b7440'/%3E%3Crect x='14' y='6' width='2' height='18' fill='%23fbfbf7'/%3E%3Cpath d='M16 6 L26 10 L16 14 Z' fill='%23d8402b'/%3E%3Ccircle cx='15' cy='25' r='3' fill='%23fbfbf7'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="../css/links.css?v=20260904h">
-  <link rel="stylesheet" href="./panorama.css?v=grove1">
+  <link rel="stylesheet" href="./panorama.css?v=lesson1">
   </head>
 <body>
   <main class="course">
@@ -26,9 +26,40 @@
 <a class="go" href="./" id="new-day" hidden>Today’s hole is ready →</a>
 <p id="storage-note" hidden>Browser storage is unavailable. Keep this page open to keep playing.</p>
 <div class="heading"><span id="location"></span><span class="event"><span id="level"></span><span id="hole-num"></span></span><h2 class="rule" id="rule"></h2></div>
+<section id="lesson-head" hidden>
+  <h2 tabindex="-1">Link SCHOOL to WATCH</h2>
+  <p>Words can be about anything. Golf just keeps score.</p>
+</section>
 <div class="board">
+<div id="lesson-bar" hidden>
+  <span id="lesson-progress"></span>
+  <button type="button" id="lesson-skip">Skip practice</button>
+</div>
 <div class="stats"><div id="chip-hole"></div><div id="chip-score"></div></div>
 <section class="hole" id="hole-view" aria-label="The hole"><div class="map" id="map"></div><div id="finish-bird" aria-hidden="true"></div><div id="rays" aria-hidden="true"></div></section>
+<section id="lesson" hidden aria-label="Guided practice">
+  <div aria-live="polite" aria-atomic="true">
+    <h3 id="lesson-title" tabindex="-1"></h3>
+    <p id="lesson-prompt"></p>
+  </div>
+  <div id="lesson-choices">
+    <button type="button" value="bus">Bus</button>
+    <button type="button" value="moon">Moon</button>
+  </div>
+  <form class="shot" id="lesson-shot" autocomplete="off" hidden>
+    <span class="from"><b>Bus</b></span><span class="plus" aria-hidden="true">+</span>
+    <input id="lesson-input" aria-label="Next word after bus" aria-describedby="lesson-prompt" enterkeyhint="go" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Type STOP" />
+    <button type="submit" class="swing">Play</button>
+  </form>
+  <p role="status" id="lesson-note"></p>
+  <div id="lesson-result" hidden>
+    <ol aria-label="Your phrases">
+      <li>school <b>bus</b></li><li><b>bus</b> <strong>stop</strong></li><li><strong>stop</strong>watch</li>
+    </ol>
+    <p id="lesson-transfer"></p>
+    <button type="button" class="go" id="lesson-play">Play today’s puzzle →</button>
+  </div>
+</section>
 <section id="finish-stage" aria-live="polite" hidden>
   <button id="finish-close" class="finish-close" type="button" aria-label="Skip celebration">×</button>
   <p class="finish-kicker"></p><h2 id="finish-title"></h2><p id="finish-subtitle"></p><strong id="finish-phrase"></strong>
@@ -36,6 +67,7 @@
 </section>
 <div class="play-area" id="play-area">
       <div class="feedback">
+        <p id="shot-prompt"></p>
         <p class="status" id="status" role="status"></p>
         <button id="suggest" hidden type="button">This should count</button><p class="caddie" id="caddie" aria-live="polite" hidden></p>
       </div>
@@ -47,7 +79,7 @@
 <div class="sheet">
 <div id="tour-bar" hidden></div>
 <div class="match-actions" id="invite" hidden></div>
-<p id="intro">New to Links? <button id="teach" type="button">Try two guided shots</button></p>
+<p id="intro"><button id="teach" type="button">Show me how to play</button></p>
 <div id="trail" class="trail" aria-label="Shots played"></div>
 <details class="green-guide" id="green-guide">
       <summary>Read the green <small>Assist</small> <span id="finisher-count"></span></summary><p class="green-help">Opening this guide marks the round as assisted. No stroke is added.</p><section id="green-preview" class="green-preview"></section>
@@ -99,14 +131,16 @@
   <dialog class="howto" id="howto" aria-labelledby="howto-title">
     <button type="button" class="dialog-close" id="howto-close" aria-label="Close">×</button>
     <h2 id="howto-title">How to play</h2>
-    <div id="lesson"></div>
+    <p>Start with the word by the ball. Type a word that follows it in a familiar phrase, then tap <b>Play</b>. Your word becomes the start of the next phrase.</p>
+    <p>The words can be about anything. When your word pairs with the flag word, you finish automatically.</p>
+    <button class="go" type="button" id="lesson-replay">Try two guided shots →</button>
     <label class="pace"><input type="checkbox" id="quick-mode"> Quick shots and celebrations</label>
     <details class="rules"><summary>Scoring, hints and drops</summary>
     <p>Read each pair forwards. You can play the flag itself if it makes a phrase. If your word pairs with the flag word, the last link is automatic. You can’t use a word twice on one path.</p>
     <p>Par is the target. One under earns a birdie. On selected tricky holes a shorter route earns an eagle. “3 out” means you can finish in three more shots.</p>
     <p>Unknown words cost nothing. In Casual, Undo erases your last shot once per hole. A drop moves you back one word and adds a penalty stroke.</p>
     <p>In Casual your first clue per word is free. Reveal can also explain the phrase. A letter or a reveal adds one hint. Using the caddie or reading the green marks a round as assisted. Championship allows one length clue per hole for one stroke. No undo or green guide.</p></details>
-    <button type="button" class="primary" id="howto-play">Tee off</button>
+    <button type="button" class="primary" id="howto-play">Back to the game</button>
   </dialog>
   <dialog class="howto" id="rounds" aria-labelledby="rounds-title">
     <button id="rounds-close" type="button" class="dialog-close" aria-label="Close rounds">×</button>
@@ -134,6 +168,6 @@
   <pre id="suggestions"></pre>
   <button class="primary" id="copy-suggestions">Copy phrases</button>
 </dialog>
-<script type="module" src="./play.js?v=shots3"></script>
+<script type="module" src="./play.js?v=lesson1"></script>
 </body>
 </html>

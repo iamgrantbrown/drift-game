@@ -8,6 +8,17 @@ import {layoutHole,renderMap,placeStop} from '../panorama/course.js';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const base=JSON.parse(read('data/course.json'));
 const course=buildSeason(base,read('panorama/phrases.txt'));
+// The guided practice needs this specific two-shot route, even if the hint changes.
+const practice=holeFromSpec({tee:'school',hole:'watch',par:3});
+const firstPractice=play(practice,'bus',course);
+assert.equal(firstPractice.phrase,'school bus');
+assert.equal(firstPractice.after,1);
+assert(!firstPractice.holed);
+const lastPractice=play(firstPractice.state,course.resolve('bus','STOP'),course);
+assert.equal(lastPractice.phrase,'bus stop');
+assert(lastPractice.holed);
+assert.equal(lastPractice.state.finalPhrase,'stopwatch');
+assert.equal(lastPractice.state.strokes,2);
 const schedule=JSON.parse(read('panorama/schedule.json'));
 const ban=new Set(read('data/block.txt').split('\n').filter(s=>s&&!s.startsWith('#')));
 const edges=[...course.next.values()].reduce((n,x)=>n+x.size,0);

@@ -1,7 +1,8 @@
+import {setupLesson} from './lesson.js?v=lesson1';
 import {configureSound} from './sound.js?v=shots3';
 import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=tide1';
 import { meanings } from './meanings.js?v=tide1';
-import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=tide1';
+import { session, updateClub, get, put, suggestionUI, routesPanel } from './club.js?v=lesson1';
 import { courses } from './vistas.js?v=match1';
 import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=shots3';
 import {challengeUrl,challengeResult} from './rounds.js?v=tide1';
@@ -68,6 +69,7 @@ function shotLine(r, state) {
   if (r.holed && r.phrase===state.finalPhrase) return phrase+". In the hole!";
   if (lie === "holed") return `${phrase}. ${cap(state.finalPhrase)}. ${cap(scoreName(state.strokes, state.par))}!`;
   if (lie === "water") return `${phrase}. In the water. ${(game.pro||state.undoUsed)?"Drop back.":"Use your free undo."}`;
+  if (!game.count) return phrase+". Now start with "+up(state.path.at(-1))+".";
   if (lie === "bunker") return `${phrase}. Into the bunker, ${yardage(r.after)}.`;
   if (lie === "rough") return `${phrase}. Rough. Still ${yardage(r.after)}.`;
   if (lie === "green") {
@@ -171,6 +173,7 @@ function renderGreen(state, course) {
 
 function renderShot(state, dist, course) {
   const root = $("fairway");
+  $("shot-prompt").textContent="";
   const here = state.path.at(-1);
   if (state.holed) {
     root.replaceChildren();
@@ -187,14 +190,15 @@ function renderShot(state, dist, course) {
   if (!$("shot")) {
     root.innerHTML = `<form class="shot" autocomplete="off">
       <span class="from"><b></b><small></small></span><span class="plus" aria-hidden="true">+</span>
-      <input id="shot" type="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="30" placeholder="Next word" />
+      <input id="shot" aria-describedby="shot-prompt" type="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="30" placeholder="Next word" />
       <button type="submit" class="swing">Play</button>
     </form>`;
   }
   root.querySelector("form").className = "shot at-" + hereLie;
   root.querySelector(".from b").textContent = here;
-  root.querySelector(".from small").textContent = open + (open === 1 ? " shot" : " shots");
-  $("shot").setAttribute("aria-label", "Next word from " + here);
+  root.querySelector(".from small").textContent = open + (open === 1 ? " option" : " options");
+  $("shot").setAttribute("aria-label", "Next word after " + here);
+  $("shot-prompt").textContent="What word comes after "+up(here)+"?";
   $("trail").innerHTML = state.log.map(e => e.drop
     ? '<span class="trail-item lie-drop">drop</span>'
     : `<span class="trail-item lie-${lieOf(e)}"><i></i>${escapeHtml(e.phrase)}</span>`).join("");
@@ -233,7 +237,7 @@ function renderActions(state, dist) {
   if (game.pro&&!state.hints&&!stuck) {
     parts.push('<button type="button" class="caddie-btn" id="caddie-btn">Length clue · +1 stroke</button>');
   } else if (!game.pro && !stuck && stage < CADDIE_STAGES) {
-    const label = stage === 0 ? "Caddie · free" : stage === 1 ? "Letter · +1 hint" : "Reveal · +1 hint";
+    const label = stage === 0 ? "Get a hint · free" : stage === 1 ? "Letter · +1 hint" : "Reveal · +1 hint";
     parts.push(`<button type="button" class="caddie-btn" id="caddie-btn">${label}</button>`);
   }
   if (!game.pro && state.path.length >= 2 && !state.undoUsed && !state.log.at(-1)?.drop) {
@@ -393,8 +397,6 @@ function celebrateWin(state,dist,geo,puzNum) {
 async function main() {
   const howto = wireDialog("howto", "howto-btn", "howto-close");
   $("howto-play").addEventListener("click", () => {
-    put("links-lesson",{done:true});
-    $("intro").hidden=true;
     howto.close();
     focusShot();
   });
@@ -422,8 +424,6 @@ async function main() {
   wireDialog("scorebook", "scorebook-btn", "scorebook-close");
   wireDialog("suggestions-modal",null,"suggestions-close");
   suggestionUI();
-  teach();
-  $("teach").onclick=howto.open;
   $("archive-btn").onclick=()=>{
     $("scorebook").showModal();
     document.querySelector(".archive")?.scrollIntoView({block:'center'});
@@ -454,7 +454,7 @@ async function main() {
   let state={...holeFromSpec(spec,k),line:spec.line,date:todayDate,assistVersion:legacy?0:1};
   const checkDay=()=>{
     if(practice||pacificDateString()===today)return;
-    if(!game.explicit&&state.holed&&store.finishedOn!==pacificDateString()&&!celebrating&&!$("end").hidden&&!document.querySelector("dialog[open]"))location.reload();
+    if(!document.body.classList.contains("learning")&&!game.explicit&&state.holed&&store.finishedOn!==pacificDateString()&&!celebrating&&!$("end").hidden&&!document.querySelector("dialog[open]"))location.reload();
     else $("new-day").hidden=false;
   };
   if(!practice){
@@ -515,8 +515,9 @@ async function main() {
   function fitBoard() {
     const viewport = window.visualViewport;
     const height = Math.floor(viewport?.height ?? innerHeight);
-    const compact = !state.holed && height < 560 && innerWidth <= 800 &&
-      (viewport?.scale ?? 1) <= 1.03 && (document.activeElement === $("shot") || height < innerHeight - 100);
+    const learning=document.body.classList.contains("learning");
+    const compact = (learning || !state.holed) && height < 560 && innerWidth <= 800 &&
+      (viewport?.scale ?? 1) <= 1.03 && (document.activeElement === $(learning?"lesson-input":"shot") || height < innerHeight - 100);
     document.body.classList.toggle("aiming", compact);
     document.body.classList.toggle("tight", compact && height < 352);
     document.documentElement.style.setProperty("--space", height+"px");
@@ -537,7 +538,7 @@ async function main() {
     renderCaddie(state, course, dist);
     renderActions(state, dist);
     document.body.classList.toggle("finished",state.holed);
-    $("intro").hidden = state.holed || state.strokes > 0 || practice || !!get("links-lesson").done;
+    $("intro").hidden = state.holed || game.count>0;
     $("trail").hidden = state.holed;
     $("weekly").hidden = practice;
     $("quick-round").hidden=practice||state.holed;
@@ -551,7 +552,8 @@ async function main() {
     }
   });
   $("bird").innerHTML = clubBird();
-  $("play-area").addEventListener("pointerdown", event => {
+  // Cancel mouse focus only. Canceling touch pointerdown also drops the click in WebKit.
+  $("play-area").addEventListener("mousedown", event => {
     if (event.target.closest("button") && document.activeElement === $("shot")) event.preventDefault();
   });
   $("fairway").addEventListener("focusin", fitBoard);
@@ -563,6 +565,15 @@ async function main() {
     renderEnd(state, puzNum);
     if(game.match && !$("round-final").hidden)$("round-final").scrollIntoView({block:"nearest"});
   }
+
+  setupLesson({
+    course, game, howto, fitBoard, getState:()=>state,
+    show:(example,layout,moving,done)=>{
+      const distances=routeDistances(example,course);
+      drawHole(layout,stopsFor(example,distances,layout,moving),example,moving,soundEnabled,done);
+    },
+    restore:()=>renderHole(state,dist,geo,puzNum)
+  });
 
   let pendingShot = null;
   const clearWarning = () => { pendingShot = null; $("shot-warning").hidden = true; };
@@ -584,12 +595,12 @@ async function main() {
       const typed = up(input.value.trim());
       if (r.reason === "unknown") {
         const reverse=course.shot(word,here);
-        setStatus(reverse?`“${cap(reverse)}” runs backwards.`:"Not in the dictionary. No stroke.", "no");
+        setStatus(reverse?`“${cap(reverse)}” runs backwards.`:"Try a word after "+up(here)+". No shot lost.", "no");
         $("suggest").dataset.phrase=here+' '+word;
         $("suggest").hidden=false;
       }
       else if (r.reason === "revisit") setStatus(`You’ve already played through ${typed}.`, "no");
-      else if (r.reason === "invalid") setStatus("Letters only.", "no");
+      else if (r.reason === "invalid") setStatus("Type a word after "+up(here)+".", "no");
       input.classList.remove("refuse");
       void input.offsetWidth;
       input.classList.add("refuse");

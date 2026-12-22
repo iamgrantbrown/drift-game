@@ -64,7 +64,8 @@ h1 svg{width:36px;height:40px}
 .feedback p{margin:0;line-height:1.25;font-size:15px;padding:6px 0}
 .feedback .caddie{width:100%;color:#704414;padding:5px 0;background:transparent}
 .feedback .status:empty{display:none}
-.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Link the tee word to the flag in as few shots as possible.";font-size:14px;color:#476150;text-align:center}
+#shot-prompt{color:#476150;text-align:center}
+#shot-prompt:empty,.feedback:has(.status:not(:empty)) #shot-prompt,.feedback:has(.caddie:not([hidden])) #shot-prompt{display:none}
 form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
 .shot .from{border:0;padding:0;align-items:center}
 .shot .from b{font-size:16px}
@@ -97,7 +98,7 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
   .heading{margin-bottom:8px}
   .board{border-radius:14px}
   .play-area{padding:0 8px}
-  .feedback p,.feedback:has(.status:empty):has(.caddie[hidden])::before{font-size:13px}
+  .feedback p{font-size:13px}
   form.shot,form.shot:focus-within{height:58px;gap:9px;padding:0 6px 0 11px}
   .shot .from b{font-size:14px}
   .shot input::placeholder{font-size:16px}
@@ -134,7 +135,6 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
 .aiming.tight .map{height:clamp(44cqi,calc(var(--space) - 157px),66.6667cqi)}
 .aiming.tight .feedback{min-height:26px}
 .aiming.tight form.shot{height:52px}
-.aiming.tight .feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Form a phrase with the current word."}
 @keyframes scatter{0%{opacity:0}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes sink-ball{to{transform:scale(.2);opacity:0}}
@@ -146,7 +146,6 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
  .aiming .stats span{font-size:12px}
  .helpers:has(#undo-btn) #bird{display:none}
  .actions button{font-size:11px}
- .feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Link the tee word to the flag."}
 }
 @media(max-width:800px){
  .aiming .course{padding-inline:10px}
@@ -245,8 +244,7 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
 .howto p{font:14px/1.5 var(--body);margin:9px 0}
 .howto small,#next-caption{display:block;font:12px/1.45 var(--body);color:#51634e}
 .dialog-close{color:var(--ink);width:40px;height:40px;top:9px;right:8px}
-.demo{background:#e5ebcf;color:#184536;border-radius:12px;padding:15px 10px;font:bold 18px/1.25 var(--display);text-align:center}
-#lesson button,.archive button{font:700 15px var(--body);padding:11px 18px;background:var(--course-ink);color:white;border:none;border-radius:10px;margin:6px 8px 6px 0;cursor:pointer}
+.archive button{font:700 15px var(--body);padding:11px 18px;background:var(--course-ink);color:white;border:none;border-radius:10px;margin:6px 8px 6px 0;cursor:pointer}
 .rules,.private-route,.text-card,.souvenir,#other-routes{background:none;border-radius:0;border-top:1px solid #c6cdb6;margin:8px 0;padding:0;text-align:left;color:var(--ink)}
 .rules summary,.private-route summary,.text-card summary,.souvenir summary,#other-routes summary{padding:13px 0;font:600 14px var(--body);cursor:pointer}
 #suggestions{max-height:38dvh;overflow:auto;background:#f2efd9;padding:14px;border-radius:12px;white-space:pre-wrap}
@@ -298,7 +296,6 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
 .green-guide summary small{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#784526;margin-left:4px}
 .green-guide summary span{font-size:12px}
 @media(max-width:360px){.green-guide summary span{font-size:10px}.green-guide summary small{font-size:9px}}
-.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Make a phrase with your word. Link to the flag."}
 #weekly{padding:0 0 18px;border-top:1px solid var(--edge)}
 .cup-heading{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font:700 15px var(--body)}
 .cup-heading span:last-child{font-size:13px;color:var(--course-ink)}
@@ -308,7 +305,6 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
 .past-round{display:block;padding:10px 0;color:var(--ink);font-size:14px}
 .howto h2{padding-right:32px}
 @media(min-width:801px){.map{height:min(63cqi,max(50cqi,50vh))}}
-@media(max-width:370px){.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Pair your word with the next one."}}
 
 /* The definition stays with the reveal even with a software keyboard open. */
 .feedback .caddie:has(.meaning){font-weight:750}
@@ -459,3 +455,44 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
 .match-card tr>:last-child{font-weight:800;background:#e3edcf}
 .aiming #invite{display:none}
 @media(max-width:365px){.modes{gap:5px}.modes>*{font-size:12px;padding-inline:2px}}
+
+/* Guided practice uses the same animated course as the player's saved hole. */
+.learning .club-tools,.learning .modes,.learning .heading,.learning .stats,
+.learning .play-area,.learning .sheet,.learning footer,.learning #new-day{display:none}
+.learning .course{max-width:560px}
+.learning .top{justify-content:center;border-bottom:1px solid var(--edge)}
+#lesson-head h2:focus,#lesson-title:focus{outline:none}
+#lesson-head{text-align:center;margin:20px auto 17px}
+#lesson-head h2,#lesson h3{font:bold 25px/1.13 var(--display);letter-spacing:-.5px;margin:0;color:var(--course-ink)}
+#lesson-head h2{font-size:clamp(27px,6vw,34px);font-style:italic}
+#lesson-head p,#lesson p{font:16px/1.4 var(--body);margin:8px auto 0;text-wrap:balance}
+#lesson-bar{display:flex;align-items:center;justify-content:space-between;background:var(--course-ink);color:#fffce5;min-height:46px;padding:0 16px;gap:6px}
+#lesson-progress{font-size:13px;font-weight:700;letter-spacing:.4px}
+#lesson-skip{color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:44px;font:500 14px var(--body)}
+#lesson{text-align:center;padding:20px 14px 18px}
+#lesson h3{font-size:clamp(21px,5vw,25px);text-wrap:balance}
+#lesson-choices{display:flex;gap:12px;margin-top:16px}
+#lesson-choices button,#lesson-play,#lesson-replay{border:none;cursor:pointer;min-height:50px}
+#lesson-choices button{flex:1;background:var(--course-ink);box-shadow:0 3px 0 #12352b;color:#fffced;border-radius:12px;font:700 19px var(--body)}
+#lesson-choices button:active{transform:translateY(2px);box-shadow:none}
+#lesson-play,#lesson-replay{width:100%}
+#lesson-shot{margin:15px 0 0}
+#lesson-note:empty{display:none}
+#lesson #lesson-note{color:#8f371c;font-weight:600;margin-top:12px}
+#lesson-result ol{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;font-size:clamp(13px,4vw,16px);list-style:none;background:#ecf1db;padding:12px 6px;border-radius:10px;margin:14px 0}
+#lesson-result li:not(:last-child)::after{content:" →";color:#567455}
+#lesson-result b{color:#135a55}
+#lesson-result strong{color:#a43e20}
+.learning.aiming #lesson-head{display:none}
+.learning.aiming #lesson{padding:8px 10px 12px}
+.learning.aiming #lesson-bar{min-height:36px}
+.learning.aiming #lesson-skip{min-height:36px}
+.learning.aiming #lesson h3{font-size:18px}
+.learning.aiming #lesson p{font-size:14px;margin-top:4px}
+.learning.aiming #lesson-shot{margin-top:8px}
+.learning.aiming .map{height:clamp(44cqi,calc(var(--space) - 181px),66.6667cqi)}
+@media(max-height:690px){
+ .learning .top{padding:7px 0}
+ #lesson-head{margin:12px 0}
+ #lesson{padding:14px 12px}
+}

@@ -64,7 +64,7 @@ export function session(schedule,today){
   return {...f,practice,round,n,day,theme,key:practice?roundKey(f,round,n):day,
     spec:practice?roundSpec(schedule,f,round,n):null,
     url:practice?roundUrl(f,round,n):'?date='+day,explicit:!!date,
-    vs:params.get('vs'),count};
+    vs:params.get('vs'),learn:params.get('learn')==='1',count};
 }
 
 function setupRounds(c){
@@ -206,24 +206,6 @@ export function routesPanel(s,course){
     const p=document.createElement('p');p.textContent=route([...line,s.hole]);return p;
   }));
 }
-export function teach(){
-  let step=0;
-  function draw(){
-    const text=['Start with SCHOOL. Which word makes a familiar phrase?','School bus! Now link BUS to a word that also goes before WATCH.','Bus stop, then stopwatch. STOP sinks it automatically. Two shots, one birdie!'];
-    const words=[['Bus','Moon'],['Lamp','Stop'],[]];
-    el('lesson').innerHTML=`<div class="demo">${['School · ? · ? · Watch','School → Bus · ? · Watch','School → Bus → Stop → Watch'][step]}</div>
-      <p>${text[step]}</p>${words[step].map(w=>`<button type="button">${w}</button>`).join('')}<small role="status"></small>`;
-    el('howto-play').textContent=step===2?'Play for real':'Skip to the tee';
-  }
-  el('lesson').onclick=e=>{
-    if(!e.target.matches('button'))return;
-    if(e.target.textContent!==['Bus','Stop'][step]){el('lesson').querySelector('small').textContent='Try the other word. No stroke lost.';return}
-    step++; draw();
-  };
-  el('howto').addEventListener('close',()=>{step=0;draw()});
-  draw();
-}
-
 // Suggestions stay on this device unless the player deliberately shares the list.
 export function suggestionUI(){
   const key='links-pan-suggestions';
