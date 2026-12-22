@@ -1,3 +1,4 @@
+import { courses, horizons, landmarks, plants } from './vistas.js';
 function hashSeed(s) {
   let h = 2166136261;
   for (const ch of s) h = (h ^ ch.charCodeAt(0)) * 16777619;
@@ -25,7 +26,7 @@ const tree=(light,mid,dark)=>`
 const panorama=`
 <rect width="390" height="140" fill="url(#sky)"/>
 <circle cx="95" cy="57" r="37" fill="#fff9cc"/>
-<g fill="#fffbe3" opacity=".82"><path d="M-5 52q18-4 39-4 8-15 24-3 19-5 24 3l45 4zM208 33l29-4q8-8 24-4 14-17 38 1 13-4 21 3l45 4zM128 65l28-4q10-10 24-2l24 6z"/></g>
+<g class="drifter" fill="#fffbe3" opacity=".82"><path d="M-5 52q18-4 39-4 8-15 24-3 19-5 24 3l45 4zM208 33l29-4q8-8 24-4 14-17 38 1 13-4 21 3l45 4zM128 65l28-4q10-10 24-2l24 6z"/></g>
 <path fill="#99b9ac" d="M0 55L42 74 71 63 96 82 157 41 213 80 259 56 301 91 390 52V132H0Z"/>
 <path fill="#528a88" d="M0 38L38 53 82 85 97 82 130 98 193 60 216 57 248 34 260 41 268 41 301 68 326 54 390 86V132H0Z"/>
 <path fill="#326f70" d="M248 34L236 59 245 54 221 88 200 102 319 86 301 68 268 41 260 41Z"/>
@@ -73,6 +74,9 @@ export function placeStop(g,lie,t,i=0) {
 }
 
 function landscape(g) {
+  const theme=g.theme??0;
+  const {sky,ground,turf}=courses[theme];
+  const plant=plants[theme];
   const rand=rng(g.seed);
   const b=g.at(.5).y;
   const pine=(x,y,s,i)=>group(x,y,s,`<use href="#fir${i%2}"/>`);
@@ -88,36 +92,36 @@ function landscape(g) {
     ${[-12,11].map(y=>group(0,y,1,`<path d="M-28 0H28" stroke="#663321" stroke-width="4"/><path d="M-28-1H28" stroke="#fde097" stroke-width="1.6"/>
     ${many(4,i=>group(i*18-27,0,1,'<rect x="-2" y="-6" width="4" height="8" fill="#874329"/><circle cy="-6" r="2.5" fill="#fad98c"/>'))}`)).join('')}</g>`);
   const water=g.par===3?`<path d="M138 189C161 176 183 190 216 177S269 204 228 209S125 222 138 189Z" stroke="#a7c967" stroke-width="5" fill="#40b6b0"/>
-    <path d="M158 198h19m26-4h13m-26 9h20" stroke="#caf5d4" stroke-width="2"/>`:
+    <path class="shimmer" d="M158 198h19m26-4h13m-26 9h20" stroke="#caf5d4" stroke-width="2"/>`:
     `<g fill="none">${['#629845','#b3ca64','#f8d589','#80d8bd','#32b5b2','#249b9c'].map((c,i)=>`<path stroke="${c}" stroke-width="${[37,33,29,26,21,12][i]}" d="${creek}"/>`).join('')}
-    <path stroke="#c9fee4" stroke-dasharray="3 12 12 23" stroke-width="1.6" transform="translate(5 0)" d="${creek}"/>
-    <path stroke="#8ae2c8" stroke-dasharray="8 13 4 18" stroke-width="1.5" transform="translate(-7 0)" d="${creek}"/></g>${bridge}`;
+    <path class="rapids" stroke="#c9fee4" stroke-dasharray="3 12 12 23" stroke-width="1.6" transform="translate(5 0)" d="${creek}"/>
+    <path class="rapids" stroke="#8ae2c8" stroke-dasharray="8 13 4 18" stroke-width="1.5" transform="translate(-7 0)" d="${creek}"/></g>${bridge}`;
   const ribbon=`M51 169C113 169 128 ${b+8} 194 ${b}S284 121 336 124`;
   return `<defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#77ced9"/><stop offset=".64" stop-color="#ffe6ae"/></linearGradient>
-    <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#a7d762"/><stop offset=".58" stop-color="#62aa4e"/><stop offset="1" stop-color="#237755"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".64" stop-color="${sky[1]}"/></linearGradient>
+    <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="${ground[0]}"/><stop offset=".58" stop-color="#62aa4e"/><stop offset="1" stop-color="${ground[1]}"/></linearGradient>
     <radialGradient id="pearl" cx=".3" cy=".24" r=".78"><stop stop-color="white"/><stop offset=".62" stop-color="#fffef4"/><stop offset="1" stop-color="#a2b7af"/></radialGradient>
     <pattern id="cut" width="46" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><rect width="23" height="50" fill="#368b3a" opacity=".22"/></pattern>
-    <g id="fir0">${tree('#78ae4d','#2e834f','#145440')}</g><g id="fir1">${tree('#439257','#14664b','#083f39')}</g>
+    <g id="fir0">${plant||tree('#78ae4d','#2e834f','#145440')}</g><g id="fir1">${plant||tree('#439257','#14664b','#083f39')}</g>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
-  <g transform="scale(1 .77)">${panorama}</g>
+  ${horizons[theme]||`<g transform="scale(1 .77)">${panorama}</g>`}
   <path d="M0 98Q86 78 170 87T390 79V260H0Z" fill="url(#meadow)"/>
-  ${many(54,i=>pine(7.5*i,90+Math.sin(i*.3)*4,.12+rand()*.32,i))}
+  ${many(theme===1?54:22,i=>pine((theme===1?7.5:18)*i,90+Math.sin(i*.3)*4,.12+rand()*.28,i))}
   <path d="M0 127Q47 105 131 113T390 94V260H0Z" fill="#307b48" opacity=".32"/>
   <path stroke="#d7d081" stroke-width="4" fill="none" d="M65 110Q56 126 104 130L-8 172"/>
-  ${group(66,108,.75,lodge)}
+  ${group(66,108,.8,landmarks[theme]||lodge)}
   ${many(18,i=>pine(i<7?i*6-5:80+i*6,114+rand()*10,.32+rand()*.48,i))}
   ${many(10,i=>pine(228+i*7,99+rand()*7,.25+rand()*.38,i))}
   ${many(125,()=>group(rand()*390,114+rand()*146,.3+rand()*.7,'<path fill="#d4ed73" opacity=".5" d="M0 0l-3-4 4 2 3-5-1 7z"/>'))}
-  <g fill="none" stroke-linecap="round">${['#589f4c','#76b948','#afe16c','url(#cut)'].map((c,i)=>`<path d="${ribbon}" stroke="${c}" stroke-width="${[90,76,61,61][i]}"/>`).join('')}</g>
+  <g fill="none" stroke-linecap="round">${['#589f4c','#76b948','${turf}','url(#cut)'].map((c,i)=>`<path d="${ribbon}" stroke="${c}" stroke-width="${[90,76,61,61][i]}"/>`).join('')}</g>
   ${water}
   ${g.par===3?'':many(12,i=>pine(151+i*4,100+rand()*10,.3+rand()*.25,i))}
   ${sand(118,117,10)}${sand(273,167,-13)}
   ${group(332,125,1,'<ellipse rx="54" ry="32" fill="#69b450"/><ellipse rx="49" ry="28" fill="#95d258"/><ellipse rx="42" ry="23" fill="#d8ef77"/><ellipse rx="33" ry="18" fill="#c5e96e"/>')}
   ${group(51,169,1,'<rect x="-22" y="-11" width="44" height="22" rx="5" fill="#cce97a" stroke="#72b94d" stroke-width="2"/><path stroke="#fffcd8" d="M-17-4H17"/><path stroke="#e5552a" stroke-width="4" d="M-17-7v6m34-6v6"/>')}
   ${many(6,i=>pine(386+i*3,122+rand()*27,.7+rand()*.7,i))}
-  ${many(58,i=>{const x=rand()*410-10;return (x>175&&x<252)?'':pine(x,232+rand()*52,.65+rand()*.85,i)})}
+  ${many(theme===1?58:26,i=>{const x=rand()*410-10;return (x>175&&x<252)?'':pine(x,241+rand()*35,.6+rand()*.73,i)})}
   ${many(24,i=>group(rand()*390,218+rand()*42,.6+rand()*.6,`<path stroke="#96c65a" stroke-width="2" d="M0 0l-4-9m6 8 3-12"/><circle cx="-4" cy="-9" r="2" fill="#ffd351"/><circle cx="5" cy="-13" r="2" fill="#fff6be"/>`))}
   <rect width="390" height="260" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/>`;
 }
@@ -159,6 +163,7 @@ export function renderMap(g,stops,{tee,hole,holed}) {
  ${group(f.x,f.y,1,`<g class="flag-group"><path d="M0 0l23 6 9-1-8 4-24-6" fill="#538e39" opacity=".6"/><ellipse rx="9" ry="4.4" fill="#174333" stroke="#f6ffcf" stroke-width="1.5"/><path d="M0 0V-46" stroke="#15493d" stroke-width="4"/><path d="M0 0V-46" stroke="#fffbe9" stroke-width="2"/><g class="cloth"><path fill="#fb4727" stroke="#fff5ca" stroke-width="1" d="M1-45Q13-50 21-45T38-45L32-35 38-28Q29-24 19-28T1-27Z"/><path d="M18-46q8 5 18 2l-5 9 5 6q-8 3-16 0z" fill="#c93621"/></g></g>`)}
 
   ${group(last.x,last.y,1,`<g class="${flying?'flying':''} ${holed?'in-hole':''}" style="--fx:${fx}px;--fy:${fy}px;--rise:${-rise}px">
+    ${splash?'<ellipse class="splash-ring" rx="13" ry="5" fill="none" stroke="#e7fffa" stroke-width="2"/>':''}
     <g class="landing">${spray}</g>
     <g class="flight">
       <ellipse cx="3" cy="5" rx="10" ry="5" fill="#124927" opacity=".45"/>

@@ -169,3 +169,157 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
  .aiming.tight form.shot{height:50px}
  .aiming #bird{width:34px}
 }
+
+/* The clubhouse */
+:root{--course-ink:#104b3c;--rust:#ac421f}
+body{background:radial-gradient(ellipse at 54% 18%,#fffef5 0%,#f6f2e2 68%,#eae8d4 100%);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background:repeating-radial-gradient(ellipse 72% 74% at -22% 110%,transparent 0 19px,#c6c4a5 20px,transparent 21px 30px);mask-image:linear-gradient(45deg,#000,transparent 46%)}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d96033;outline-offset:3px}
+.club-tools button{color:var(--course-ink)}
+#streak{font-variant-numeric:tabular-nums}
+.modes{display:flex;gap:18px;justify-content:center;border-block:1px solid #b7c3a9;align-items:center}
+.modes>*{position:relative;padding:12px 4px;border:none;background:none;color:#446054;text-decoration:none;font:600 14px var(--body);cursor:pointer}
+.modes .active{color:var(--course-ink);font-weight:800}
+.modes .active::after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;border-radius:4px;background:var(--rust)}
+.modes>*:hover{color:var(--rust)}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px;gap:4px}
+#location{font:bold italic 27px/1.05 var(--display);letter-spacing:-1px;color:var(--course-ink)}
+#hole-num{letter-spacing:1.25px;font-size:11px;color:#52624f}
+.stats{background:var(--course-ink)}
+.stats b{color:#f4eac8}
+.board{box-shadow:0 0 0 1px #163b2c20,0 3px 0 #b9bf9b,0 12px 23px #1836251a}
+form.shot{border-color:#bec6ae}
+.swing,.primary,.go,.share-btn{background:var(--course-ink);color:#fff8da}
+.swing{box-shadow:0 2px 0 #0c2e24}
+.caddie-btn,.actions button{color:var(--course-ink)}
+.actions button{font-size:13px}
+.actions button:last-child:not(:first-child){border-left:1px solid #d8dacc;padding-left:13px}
+.helpers{min-height:52px}
+.feedback:has(#suggest:not([hidden])){display:flex;justify-content:center;gap:7px}
+.feedback:has(#suggest:not([hidden])) #status{font-size:12px}
+#suggest,#teach,#view-suggestions,#tour-open{border:none;background:transparent;font:inherit;color:var(--course-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+#suggest{font-size:12px;font-weight:700;min-height:32px}
+#teach{font-weight:700}
+#tour-bar{text-align:center;margin:17px 0 0}
+#tour-open{font-size:14px;text-decoration:none}
+#tour-open b{color:var(--rust)}
+#tour-open:hover{text-decoration:underline}
+#view-suggestions{text-transform:uppercase}
+#intro{font-size:14px;margin:18px auto 12px}
+footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
+.aiming .modes,.aiming #new-day,.aiming #storage-note{display:none}
+.aiming .stats b{font-size:8px;letter-spacing:0}
+.aiming .stats span{font-size:13px}
+.aiming .helpers{min-height:44px}
+.aiming .actions button{font-size:12px}
+.aiming .feedback:has(#suggest:not([hidden])) #status,.aiming #suggest{font-size:11px}
+.aiming #suggest{min-height:28px}
+.aiming .stats{grid-template-columns:1fr .74fr 1.18fr 1.42fr}
+@container(max-width:340px){
+ .aiming .stats span{font-size:11px}
+ .actions button:last-child:not(:first-child){padding-left:6px}
+}
+@media(max-width:480px){
+ .heading{margin:13px 3px 9px}
+ #location{font-size:23px}
+ #hole-num{font-size:10px;letter-spacing:1px}
+ .modes{gap:20px}
+ .modes>*{font-size:13px}
+ .stats{height:46px}
+ .stats span{gap:3px}
+ .actions button{font-size:12px}
+ .club-tools{gap:12px}
+}
+@media(max-width:360px){
+ .modes{gap:12px}
+ .modes>*{font-size:12px}
+ .club-tools{gap:8px}
+ .club-tools button{font-size:11px}
+ #location{font-size:21px}
+}
+@media(min-width:801px){
+ .course{max-width:780px}
+ .map{height:min(58cqi, max(44cqi,47vh));grid-template-rows:minmax(0,1fr)}
+ .top{padding:12px 0}
+ .modes{justify-content:flex-start;gap:30px}
+ .heading{margin:14px 0 10px}
+ #location{font-size:31px}
+ .feedback{min-height:39px}
+ .play-area{padding:0 24px}
+ .helpers{gap:8px}
+ .actions{gap:20px}
+ .actions button{font-size:14px}
+ .sheet{max-width:660px;margin:auto}
+}
+.howto{width:min(435px,calc(100vw - 24px));padding:26px 19px 21px;background:#fffbed;color:#184435;overscroll-behavior:contain;max-height:89dvh}
+.howto::backdrop{background:#092f2dbd;backdrop-filter:blur(4px)}
+.howto h2{font:italic bold 32px/1.1 var(--display);letter-spacing:-1px}
+.howto h3{font:bold 18px var(--display);margin:18px 0 10px}
+.howto p{font:14px/1.5 var(--body);margin:9px 0}
+.howto small,#next-caption{display:block;font:12px/1.45 var(--body);color:#51634e}
+.dialog-close{color:var(--ink);width:40px;height:40px;top:9px;right:8px}
+.demo{background:#e5ebcf;color:#184536;border-radius:12px;padding:15px 10px;font:bold 18px/1.25 var(--display);text-align:center}
+#lesson button,.archive button{font:700 15px var(--body);padding:11px 18px;background:var(--course-ink);color:white;border:none;border-radius:10px;margin:6px 8px 6px 0;cursor:pointer}
+.rules,.private-route,.text-card,.souvenir,#other-routes{background:none;border-radius:0;border-top:1px solid #c6cdb6;margin:8px 0;padding:0;text-align:left;color:var(--ink)}
+.rules summary,.private-route summary,.text-card summary,.souvenir summary,#other-routes summary{padding:13px 0;font:600 14px var(--body);cursor:pointer}
+#suggestions{max-height:38dvh;overflow:auto;background:#f2efd9;padding:14px;border-radius:12px;white-space:pre-wrap}
+.scores,.tour-grid,.week{display:grid;text-align:center;gap:4px;font:600 12px var(--body);grid-template-columns:repeat(3,1fr)}
+.scores{background:var(--course-ink);color:#fff8de;border-radius:12px;padding:14px 0}
+.scores strong{display:block;font:bold 25px var(--display)}
+.scores div+div{border-left:1px solid #fff4}
+.tour-grid{grid-template-columns:repeat(6,1fr)}
+.week{grid-template-columns:repeat(7,1fr)}
+.tour-grid a,.week a{color:var(--ink);background:#ebeeda;text-decoration:none;display:grid;place-items:center;border-radius:6px;min-height:48px;padding:5px 0}
+.tour-grid b,.week b{font-size:15px}
+.tour-grid a.played,.week a.played{background:#c8dfaa}
+.tour-grid a:hover,.week a:hover{box-shadow:inset 0 0 0 2px var(--course-ink)}
+.archive{display:flex;gap:12px;align-items:center}
+.archive input{min-width:0;flex:1;background:white;color:var(--ink);border-radius:8px;border:1px solid #b8c6ab;font:16px var(--body);padding:10px}
+.book-rounds{max-height:none}
+.go{display:block;text-align:center;margin:14px auto 8px;padding:14px 12px;border-radius:12px;text-decoration:none;font:700 16px var(--body);box-shadow:0 3px 0 #0b2e21}
+.go:hover{filter:brightness(1.15)}
+.finished .scorecard{max-width:460px;text-align:center;scroll-margin-top:16px}
+.finished .stats span:last-child{font-size:14px;text-transform:capitalize;text-align:center}
+.result-announcement{position:relative;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+.result-announcement .card-bird,.result-announcement .card-head{display:none}
+#end-title{font:italic bold 46px/1 var(--display);color:var(--course-ink);letter-spacing:-2px}
+#end-body{color:#536c54}
+#journey,#alternatives p{font:700 15px/1.6 var(--body);color:var(--course-ink);overflow-wrap:anywhere}
+#personal,#next-caption,#countdown,#back-daily{font:600 13px/1.6 var(--body);color:#4b6453;margin:7px 0}
+#back-daily{display:inline-block;padding:8px}
+#round-final{padding:15px;border:1px solid #a5b18b;border-radius:12px;background:#fffbed;margin-bottom:14px}
+#round-final h3{font:bold 27px var(--display);margin:7px 0}
+.scorecard .replay-btn{font-size:13px;padding:10px 8px}
+.share-btn{border-radius:12px;margin-top:10px}
+#finish-stage .finish-kicker{color:var(--course-ink)}
+.finish-stage.playing #finish-continue{animation-delay:1s}
+.finish-stage .finish-pole span{background:#e75230}
+.splash-ring{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .drifter{animation:drift-sky 18s ease-in-out alternate infinite}
+ .gulls{animation:glide 12s ease-in-out alternate infinite}
+ .rapids{animation:rush 5s linear infinite}
+ .shimmer{animation:glint 3s ease-in-out alternate infinite}
+ .flying .splash-ring{animation:expand .55s .56s ease-out both}
+ .map .cloth{animation:flag-wave 2.6s ease-in-out infinite}
+}
+@keyframes expand{0%{opacity:1;transform:scale(.3)}100%{transform:scale(2);opacity:0}}
+@keyframes drift-sky{to{transform:translate(18px,-3px)}}
+@keyframes glide{to{transform:translate(35px,6px)}}
+@keyframes rush{to{stroke-dashoffset:-100}}
+@keyframes glint{to{transform:translateX(9px);opacity:.35}}
+.green-guide summary small{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#784526;margin-left:4px}
+.green-guide summary span{font-size:12px}
+@media(max-width:360px){.green-guide summary span{font-size:10px}.green-guide summary small{font-size:9px}}
+.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Make a phrase with your word. Link to the flag."}
+#weekly{padding:0 0 18px;border-top:1px solid var(--edge)}
+.cup-heading{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font:700 15px var(--body)}
+.cup-heading span:last-child{font-size:13px;color:var(--course-ink)}
+.week{margin-bottom:6px}
+.week span{display:grid;place-items:center;font:600 12px var(--body);border:1px dashed #bdc4a8;border-radius:6px;color:#65765c;padding:4px 0}
+.week .current{color:#f9f4de;background:var(--course-ink)}
+.past-round{display:block;padding:10px 0;color:var(--ink);font-size:14px}
+.howto h2{padding-right:32px}
+@media(min-width:801px){.map{height:min(63cqi,max(50cqi,50vh))}}
+@media(max-width:370px){.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Pair your word with the next one."}}

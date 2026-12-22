@@ -1,4 +1,9 @@
-import { renderShareImage } from "./scorecard.js";
+import { archiveCourse, tip, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js';
+import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js';
+import { courses } from './vistas.js';
+import { shotSound } from './sound.js';
+let game, activeCourse;
+import { renderShareImage } from "./scorecard.js?v=club1";
 import { clubBird, playFinishSound } from "../js/links-delight.js?v=20260904h";
 /* Links: word golf. Rules in links-game.js, the drawn hole in
  * course.js; this file wires them to the page and speaks for the caddie. */
@@ -7,7 +12,7 @@ import {
   askCaddie,
   bestShot,
   buildCourse,
-  caddieLine,
+
   drop,
   undo,
   selectHole,
@@ -21,7 +26,7 @@ import {
   shareCard,
   yardage,
 } from "../js/links-game.js?v=20260904h";
-import { layoutHole, placeStop, renderMap } from "./course.js";
+import { layoutHole, placeStop, renderMap } from "./course.js?v=club1";
 import {
   daysBetween,
   millisecondsUntilNextPacificMidnight,
@@ -47,22 +52,8 @@ function escapeHtml(s) {
   })[c]);
 }
 
-function loadStore(date) {
-  try {
-    return JSON.parse(localStorage.getItem(`${STORAGE_KEY}:${date}`)) || {};
-  } catch {
-    return {};
-  }
-}
-function saveStore(date, store) {
-  try {
-    localStorage.setItem(`${STORAGE_KEY}:${date}`, JSON.stringify(store));
-  } catch {
-    /* private mode: play without persistence */
-  }
-}
-
 function setStatus(msg, kind = "") {
+  $("suggest").hidden=true;
   const el = $("status");
   el.textContent = msg || "";
   el.className = "status " + kind;
@@ -74,7 +65,7 @@ function shotLine(r, state) {
   const phrase = cap(r.phrase);
   const lie = lieOf({ before: r.before, after: r.after }, r.holed);
   if (lie === "holed") return `${phrase}. ${cap(state.finalPhrase)}. ${cap(scoreName(state.strokes, state.par))}!`;
-  if (lie === "water") return `${phrase}. In the water. Take a drop.`;
+  if (lie === "water") return `${phrase}. In the water. ${state.undoUsed?"Drop back.":"Use your free undo."}`;
   if (lie === "bunker") return `${phrase}. Into the bunker, ${yardage(r.after)}.`;
   if (lie === "rough") return `${phrase}. Rough. Still ${yardage(r.after)}.`;
   if (lie === "green") return `${phrase}. On the green, 1 out.`;
@@ -83,7 +74,7 @@ function shotLine(r, state) {
 
 function endLine(state) {
   const diff = state.strokes - state.par;
-  if (diff <= -1) return "A little less golf. A little more glory.";
+  if (diff <= -1) return "One under par. That’s the shortest way home.";
   if (diff === 0) return "Right on par. Nicely played.";
   if (diff <= 2) return "In, with a detour.";
   return "In. The long way round.";
@@ -131,8 +122,8 @@ function renderHole(state, dist, geo, puzNum, justPlayed = false, animateWin = f
   $("chip-hole").innerHTML = `<span><b>Hole</b>${puzNum}</span><span><b>Par</b>${state.par}</span>`;
   const here = state.path[state.path.length - 1];
   const d = dist.get(here);
-  const out = state.holed ? "in" : d === undefined ? "water" : `${d} out`;
-  $("chip-score").innerHTML = `<span><b>Strokes</b>${state.strokes}</span><span><b>${state.holed ? "Score" : "Distance"}</b>${state.holed ? escapeHtml(scoreName(state.strokes, state.par)) : escapeHtml(out)}</span>`;
+  const out = state.holed ? "in" : d === undefined ? "water" : `${d} shot${d===1?"":"s"}`;
+  $("chip-score").innerHTML = `<span><b>Strokes</b>${state.strokes}</span><span><b>${state.holed ? "Score" : "Minimum"}</b>${state.holed ? escapeHtml(scoreName(state.strokes, state.par)) : escapeHtml(out)}</span>`;
 }
 
 /* ---------- the shot row and the trail ---------- */
@@ -174,7 +165,7 @@ function renderShot(state, dist, course) {
     return;
   }
   if (!dist.has(here)) {
-    root.innerHTML = `<div class="recovery"><strong>No route from ${escapeHtml(up(here))}.</strong><span>Undo or take a drop to get back in play.</span></div>`;
+    root.innerHTML = `<div class="recovery"><strong>No route from ${escapeHtml(up(here))}.</strong><span>${state.undoUsed?"Drop back one word for one stroke.":"Your free undo removes this shot."}</span></div>`;
     return;
   }
   const lastEntry = [...state.log].reverse().find(e => !e.drop && e.word === here);
@@ -208,7 +199,7 @@ function renderCaddie(state, course, dist) {
     return;
   }
   el.hidden = false;
-  el.textContent = `Caddie: ${caddieLine(stage, bestShot(state, course, dist), here)}`;
+  el.textContent = `Caddie: ${clue(stage, tip(state,course,bestShot(state,course)))}`;
 }
 
 function renderActions(state, dist) {
@@ -220,14 +211,14 @@ function renderActions(state, dist) {
   const parts = [];
   const stuck = !dist.has(here);
   if (!stuck && stage < CADDIE_STAGES) {
-    const label = stage === 0 ? "Caddie · free" : stage === 1 ? "Letter · +1 hint" : "Phrase · +1 hint";
+    const label = stage === 0 ? "Caddie · free" : stage === 1 ? "Letter · +1 hint" : "Reveal · +1 hint";
     parts.push(`<button type="button" class="caddie-btn" id="caddie-btn">${label}</button>`);
   }
   if (state.path.length >= 2 && !state.undoUsed && !state.log.at(-1)?.drop) {
-    parts.push(`<button type="button" class="caddie-btn" id="undo-btn">Undo · free</button>`);
+    parts.push(`<button type="button" class="caddie-btn" id="undo-btn">Undo shot · free</button>`);
   }
-  if (state.path.length >= 2) {
-    parts.push(`<button type="button" class="${stuck ? "caddie-btn" : "link-btn"}" id="drop-btn">Drop · +1 stroke</button>`);
+  if (state.path.length >= 2 && (state.undoUsed || state.log.at(-1)?.drop)) {
+    parts.push(`<button type="button" class="${stuck ? "caddie-btn" : "link-btn"}" id="drop-btn">Drop back · +1</button>`);
   }
   box.innerHTML = parts.join("");
 }
@@ -242,7 +233,9 @@ function renderEnd(state, puzNum, { arrival = false } = {}) {
   $("end-body").textContent = endLine(state);
   $("card-bird").innerHTML = state.strokes < state.par ? clubBird() : "";
   $("card-bird").hidden = state.strokes >= state.par;
-  renderScorebook();
+  updateClub(game);
+  routesPanel(state,activeCourse);
+  $("personal").textContent=`${helpLabel(state)} · ${state.strokes} shots · ${relative(state.strokes-state.par)} to par${state.undoUsed?' · Undo used':''}`;
   const route = $("route");
   route.innerHTML = "";
   let n = 0;
@@ -260,13 +253,15 @@ function renderEnd(state, puzNum, { arrival = false } = {}) {
   const fin = document.createElement("li");
   fin.innerHTML = `<span>⛳ <b>${escapeHtml(state.hole)}</b></span><i>${escapeHtml(state.finalPhrase || "")}</i>`;
   route.appendChild(fin);
-  $("share-text").textContent = shareCard({ puzzleNumber: puzNum, state, url: SHARE_URL });
+  const shared=shareCard({ puzzleNumber: puzNum, state, url: SHARE_URL, title:game.practice?'Links Practice':'Links' });
+  $("share-text").textContent=shared.slice(0,shared.lastIndexOf('https://')).trimEnd()+
+    '\n'+helpLabel(state)+' · '+courses[game.theme].name+'\n\n'+SHARE_URL+game.url;
   prepareShareImage(state, puzNum);
-  startCountdown();
+  if(!game.practice) startCountdown();
   panel.classList.toggle("arriving", arrival && !reducedMotion());
   if (arrival) {
     $("end-title").focus({ preventScroll: true });
-    panel.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "nearest" });
+    panel.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
   }
 }
 
@@ -277,7 +272,7 @@ function prepareShareImage(state, number) {
   shareImageFile = null;
   $("share-btn").disabled = true;
   $("download-card").disabled = true;
-  renderShareImage($("share-image"), { state, puzzleNumber: number, date: state.date }).then(blob => {
+  renderShareImage($("share-image"), { state, puzzleNumber: number, date: state.date, game, help:helpLabel(state), venue:courses[game.theme].name }).then(blob => {
     if (generation !== imageGeneration || !blob) return;
     shareImageFile = new File([blob], `links-${number}-${state.date}.png`, { type:'image/png' });
     $("share-btn").textContent = navigator.canShare?.({ files:[shareImageFile] }) ? 'Share scorecard' : 'Download scorecard';
@@ -291,6 +286,7 @@ function startCountdown() {
   const el = $("countdown");
   if (countdownTimer) clearInterval(countdownTimer);
   const tick = () => {
+    if (game.day!==pacificDateString()) { el.hidden=true; return; }
     const left = Math.max(0, Math.ceil(millisecondsUntilNextPacificMidnight(new Date()) / 1000));
     const h = String(Math.floor(left / 3600)).padStart(2, "0");
     const m = String(Math.floor((left % 3600) / 60)).padStart(2, "0");
@@ -336,24 +332,6 @@ function closeFinish() {
   callback?.();
 }
 
-function renderScorebook() {
-  const rounds = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!/^links-pan-v1:\d{4}-\d{2}-\d{2}$/.test(key || "")) continue;
-      try {
-        const r = JSON.parse(localStorage.getItem(key));
-        if (!r?.holed || !Number.isFinite(r.strokes) || !Number.isFinite(r.par) || typeof r.hole !== 'string') continue;
-        rounds.push({ ...r, date: key.slice(STORAGE_KEY.length + 1) });
-      } catch { /* Ignore a damaged entry, keep the rest of the book. */ }
-    }
-  } catch { /* Private browsing can still play. */ }
-  rounds.sort((a, b) => b.date.localeCompare(a.date));
-  const birdies = rounds.filter(r => r.strokes < r.par).length;
-  $("scorebook-content").innerHTML = rounds.length ? `<p class="book-total"><b>${rounds.length}</b> ${rounds.length===1?"round":"rounds"} finished · <b>${birdies}</b> under par</p><ol class="book-rounds">${rounds.map(r => `<li><a href="?date=${encodeURIComponent(r.date)}"><span>${escapeHtml(r.date)}<small>${escapeHtml(r.hole.replace('|', ' → '))}</small></span><strong>${escapeHtml(scoreName(r.strokes, r.par))}<small>${r.strokes} strokes · par ${r.par}</small></strong></a></li>`).join("")}</ol>` : '<p class="book-empty">Your first page is waiting. Finish a hole and we’ll keep it here.</p>';
-}
-
 /** A stable stage: putt, cup, bird landing, then a keepsake card. */
 function celebrateWin(state, dist, geo, puzNum) {
   if (celebrating) return;
@@ -368,6 +346,7 @@ function celebrateWin(state, dist, geo, puzNum) {
   const under = state.strokes < state.par;
   $("finish-bird").innerHTML = clubBird();
   $("finish-bird").hidden = !under;
+  stage.querySelector('.finish-kicker').textContent=under?'ONE UNDER PAR':state.strokes===state.par?'RIGHT ON TARGET':'IN THE CUP';
   $("finish-title").textContent = cap(scoreName(state.strokes, state.par));
   $("finish-subtitle").textContent = state.par - state.strokes === 1 ? "One under par. Beautifully linked." : `${state.strokes} strokes · par ${state.par}`;
   $("finish-phrase").textContent = state.finalPhrase;
@@ -385,6 +364,8 @@ function celebrateWin(state, dist, geo, puzNum) {
 async function main() {
   const howto = wireDialog("howto", "howto-btn", "howto-close");
   $("howto-play").addEventListener("click", () => {
+    put("links-lesson",{done:true});
+    $("intro").hidden=true;
     howto.close();
     focusShot();
   });
@@ -402,44 +383,64 @@ async function main() {
     renderSound();
   });
   wireDialog("scorebook", "scorebook-btn", "scorebook-close");
-  $("scorebook-btn").addEventListener("click", renderScorebook);
+  wireDialog("suggestions-modal",null,"suggestions-close");
+  suggestionUI();
+  teach();
+  $("teach").onclick=howto.open;
+  $("archive-btn").onclick=()=>{
+    $("scorebook").showModal();
+    document.querySelector(".archive")?.scrollIntoView({block:'center'});
+  };
   $("finish-close").addEventListener("click", closeFinish);
   $("finish-continue").addEventListener("click", closeFinish);
   $("finish-stage").addEventListener("cancel", ev => { ev.preventDefault(); closeFinish(); });
 
-  // course.json: every shot the course knows. holes.json: the course layout.
-  const [shots, layout, curated] = await Promise.all([
-    fetch("../data/course.json").then((r) => r.json()),
-    fetch("../data/holes.json").then((r) => r.json()),
-    fetch("../data/holes-curated.json").then((r) => r.json()),
+  const [shots,layout,curated,schedule,extra] = await Promise.all([
+    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json"].map(url=>fetch(url).then(r=>r.json())),
+    fetch("./phrases.txt").then(r=>r.text())
   ]);
-  const course = buildCourse(shots);
-
-  const dateParam = new URLSearchParams(location.search).get("date");
-  const todayDate = /^\d{4}-\d{2}-\d{2}$/.test(dateParam || "") ? dateParam : pacificDateString(new Date());
-  const k = daysBetween(layout.epoch, todayDate);
-  const puzNum = puzzleNumber(todayDate, layout.epoch);
-  let store = loadStore(todayDate);
-  let state = { ...holeFromSpec(selectHole(layout, curated, todayDate, store), k), date: todayDate };
-  // Backfill old finished rounds with their original par for the scorebook.
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!/^links-pan-v1:\d{4}-\d{2}-\d{2}$/.test(key || "")) continue;
-      try {
-        const old = JSON.parse(localStorage.getItem(key));
-        const spec = layout.holes.find(h => `${h.tee}|${h.hole}` === old?.hole);
-        if (old?.holed && spec && !old.par) localStorage.setItem(key, JSON.stringify({ ...old, par: spec.par }));
-      } catch {}
-    }
-  } catch {}
+  const today=pacificDateString();
+  game=session(schedule,today);
+  const {day:todayDate, practice}=game;
+  const k=daysBetween(layout.epoch,todayDate);
+  const puzNum=practice?game.n:puzzleNumber(todayDate,layout.epoch);
+  let store=get(STORAGE_KEY+":"+game.key);
+  const started=store.strokes>0||store.undoUsed||store.caddie||store.holed;
+  const legacy=started&&!store.edition;
+  // Previously published pars stay intact for the archive and for returning players.
+  let course=legacy?buildCourse(shots):buildSeason(shots,extra);
+  let spec=game.spec??(todayDate<schedule.epoch?selectHole(layout,curated,todayDate,store):dailyHole(schedule,todayDate));
+  if(!practice&&started&&store.hole!==spec.tee+'|'+spec.hole){
+    const saved=[...layout.holes,...curated.holes,...schedule.daily].find(h=>h.tee+'|'+h.hole===store.hole);
+    if(saved)spec=saved;
+  }
+  if(!legacy&&!practice&&todayDate<schedule.epoch){
+    course=archiveCourse(shots,course,spec);
+  }
+  activeCourse=course;
+  let state={...holeFromSpec(spec,k),date:todayDate,assistVersion:legacy?0:1};
+  const checkDay=()=>{
+    if(practice||pacificDateString()===today)return;
+    if(!game.explicit&&state.holed&&store.finishedOn!==pacificDateString()&&!celebrating&&!$("end").hidden&&!document.querySelector("dialog[open]"))location.reload();
+    else $("new-day").hidden=false;
+  };
+  if(!practice){
+    setInterval(checkDay,1000);
+    document.addEventListener("visibilitychange",checkDay);
+  }
   let dist = routeDistances(state, course);
   const geo = layoutHole(state.tee, state.hole, state.par);
+  geo.theme=game.theme;
   geo.teeDistance = dist.get(state.tee);
   const holeKey = `${state.tee}|${state.hole}`;
   const persist = () => {
     store = {
       date: todayDate,
+      edition:legacy?undefined:1,
+      assistVersion:state.assistVersion,
+      freeClues:state.freeClues||0,
+      readGreen:!!state.readGreen,
+      finishedOn:state.holed?(store.finishedOn||pacificDateString()):undefined,
       hole: holeKey,
       par: state.par,
       undoUsed: !!state.undoUsed,
@@ -451,12 +452,15 @@ async function main() {
       hints: state.hints || 0,
       caddie: state.caddie || null,
     };
-    saveStore(todayDate, store);
+    put(STORAGE_KEY+":"+game.key, store);
   };
   if (store.hole === holeKey && Array.isArray(store.path) && store.path[0] === state.tee) {
     state = {
       ...state,
       path: store.path,
+      par:started&&Number.isFinite(store.par)?store.par:state.par,
+      freeClues:store.freeClues||0,
+      readGreen:!!store.readGreen,
       strokes: Number(store.strokes) || 0,
       holed: !!store.holed,
       log: Array.isArray(store.log) ? store.log : [],
@@ -468,15 +472,14 @@ async function main() {
   } else {
     persist();
   }
-  renderScorebook();
-  $("hole-num").textContent = new Date(todayDate+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"long", month:"short",day:"numeric",timeZone:"UTC"});
-
+  updateClub(game);
+  if(!practice&&todayDate!==today){ $("new-day").textContent="Return to today’s hole →"; $("new-day").hidden=false; }
   $("rule").textContent = `${cap(state.tee)} to ${cap(state.hole)}`;
   function fitBoard() {
     const viewport = window.visualViewport;
     const height = Math.floor(viewport?.height ?? innerHeight);
     const compact = !state.holed && height < 560 && innerWidth <= 800 &&
-      (viewport?.scale ?? 1) <= 1.03 && (document.activeElement === $("shot") || height < 470);
+      (viewport?.scale ?? 1) <= 1.03 && (document.activeElement === $("shot") || height < innerHeight - 100);
     document.body.classList.toggle("aiming", compact);
     document.body.classList.toggle("tight", compact && height < 352);
     document.documentElement.style.setProperty("--space", height+"px");
@@ -496,12 +499,16 @@ async function main() {
     renderCaddie(state, course, dist);
     renderActions(state, dist);
     document.body.classList.toggle("finished",state.holed);
-    $("intro").hidden = state.holed || state.strokes > 0;
+    $("intro").hidden = state.holed || state.strokes > 0 || practice || !!get("links-lesson").done;
     $("trail").hidden = state.holed;
+    $("weekly").hidden = practice;
     fitBoard();
   };
   $("green-guide").addEventListener("toggle", () => {
-    if ($("green-guide").open) renderGreen(state, course);
+    if ($("green-guide").open && !state.holed) {
+      state={...state,readGreen:true};persist();
+      renderGreen(state,course);
+    }
   });
   $("bird").innerHTML = clubBird();
   $("play-area").addEventListener("pointerdown", event => {
@@ -517,16 +524,26 @@ async function main() {
   let pendingShot = null;
   const clearWarning = () => { pendingShot = null; $("shot-warning").hidden = true; };
   $("cancel-shot").addEventListener("click", () => { clearWarning(); focusShot(); $("shot")?.select(); });
-  $("fairway").addEventListener("input", clearWarning);
+  $("fairway").addEventListener("input", () => {
+    clearWarning();
+    if(!$("suggest").hidden){setStatus("");renderCaddie(state,course,dist)}
+  });
   $("confirm-shot").addEventListener("click", () => { if (pendingShot) submitShot(true); });
   const submitShot = (confirmed = false) => {
     const input = $("shot");
     if (!input) return;
-    const r = play(state, input.value, course, dist);
+    const here=state.path.at(-1);
+    const word=course.resolve?.(here,input.value)??input.value;
+    const r = play(state, word, course);
     if (!r.ok) {
       $("caddie").hidden = true;
       const typed = up(input.value.trim());
-      if (r.reason === "unknown") setStatus("Not a shot this course knows.", "no");
+      if (r.reason === "unknown") {
+        const reverse=course.shot(word,here);
+        setStatus(reverse?`“${cap(reverse)}” runs backwards.`:"Not in the dictionary. No stroke.", "no");
+        $("suggest").dataset.phrase=here+' '+word;
+        $("suggest").hidden=false;
+      }
       else if (r.reason === "revisit") setStatus(`You’ve already played through ${typed}.`, "no");
       else if (r.reason === "invalid") setStatus("Letters only.", "no");
       input.classList.remove("refuse");
@@ -544,11 +561,13 @@ async function main() {
       return;
     }
     clearWarning();
-    state = r.state;
+    state = {...r.state,caddie:null};
     persist();
     input.value = "";
+    input.classList.remove("refuse");
     render(true);
     const lie = lieOf({ before: r.before, after: r.after }, r.holed);
+    shotSound(soundEnabled,lie);
     $("status").classList.remove("shot-connected");
     void $("status").offsetWidth;
     setStatus(shotLine(r, state), lie === "holed" || lie === "fairway" || lie === "green" ? "yes" : lie === "water" || lie === "bunker" ? "no" : "");
@@ -562,7 +581,7 @@ async function main() {
       return;
     }
     if (!dist.has(state.path.at(-1))) {
-      $("drop-btn")?.focus({ preventScroll: true });
+      ($("undo-btn")||$("drop-btn"))?.focus({ preventScroll: true });
       return;
     }
     focusShot();
@@ -574,6 +593,7 @@ async function main() {
       const r = askCaddie(state);
       if (!r.ok) return;
       state = r.state;
+      if(state.caddie.stage===1)state.freeClues=(state.freeClues||0)+1;
       persist();
       setStatus("");
       renderCaddie(state, course, dist);
@@ -584,7 +604,7 @@ async function main() {
     if (ev.target.closest("#undo-btn")) {
       const r = undo(state);
       if (!r.ok) return;
-      clearWarning(); state = r.state; persist(); render();
+      clearWarning(); state = r.state; if($("shot"))$("shot").value=""; persist(); render();
       setStatus(`Back to ${up(state.path.at(-1))}. Shot removed. Your free undo is used.`, "yes");
       focusShot(); return;
     }
@@ -593,7 +613,8 @@ async function main() {
     clearWarning();
     const r = drop(state);
     if (!r.ok) return;
-    state = r.state;
+    state = {...r.state,caddie:null};
+    if($("shot"))$("shot").value="";
     persist();
     render();
     const here = state.path[state.path.length - 1];
@@ -610,15 +631,15 @@ async function main() {
     const url = URL.createObjectURL(shareImageFile);
     const a = document.createElement('a'); a.href = url; a.download = shareImageFile.name;
     a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus('Scorecard image saved. Copy text includes the link to this hole.', 'yes');
+    $("share-status").textContent="Scorecard saved.";
   };
   const copyCard = async () => {
     try {
       await navigator.clipboard.writeText($("share-text").textContent);
-      setStatus('Scorecard copied, with a link to this exact hole.', 'yes');
+      $("share-status").textContent="Copied with a link to this hole.";
     } catch {
       document.querySelector('.text-card').open = true;
-      setStatus('Select and copy the text version below.');
+      $("share-status").textContent="Select the text above to copy.";
     }
   };
   $("download-card").addEventListener('click', downloadCard);

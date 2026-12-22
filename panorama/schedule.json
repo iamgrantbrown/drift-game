@@ -1,0 +1,2936 @@
+{
+ "epoch": "2026-12-23",
+ "daily": [
+  {
+   "tee": "corner",
+   "hole": "key",
+   "par": 3
+  },
+  {
+   "tee": "whole",
+   "hole": "shot",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "rest",
+   "par": 4
+  },
+  {
+   "tee": "arm",
+   "hole": "salt",
+   "par": 5
+  },
+  {
+   "tee": "sleeping",
+   "hole": "blank",
+   "par": 4
+  },
+  {
+   "tee": "signal",
+   "hole": "room",
+   "par": 3
+  },
+  {
+   "tee": "park",
+   "hole": "book",
+   "par": 4
+  },
+  {
+   "tee": "football",
+   "hole": "job",
+   "par": 3
+  },
+  {
+   "tee": "ring",
+   "hole": "back",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "bear",
+   "par": 4
+  },
+  {
+   "tee": "nose",
+   "hole": "break",
+   "par": 5
+  },
+  {
+   "tee": "touch",
+   "hole": "fall",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "boat",
+   "par": 3
+  },
+  {
+   "tee": "rock",
+   "hole": "waiting",
+   "par": 4
+  },
+  {
+   "tee": "lunch",
+   "hole": "door",
+   "par": 3
+  },
+  {
+   "tee": "state",
+   "hole": "shop",
+   "par": 4
+  },
+  {
+   "tee": "farm",
+   "hole": "bell",
+   "par": 4
+  },
+  {
+   "tee": "smart",
+   "hole": "stone",
+   "par": 5
+  },
+  {
+   "tee": "steam",
+   "hole": "video",
+   "par": 4
+  },
+  {
+   "tee": "big",
+   "hole": "trip",
+   "par": 3
+  },
+  {
+   "tee": "clock",
+   "hole": "spring",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "post",
+   "hole": "dream",
+   "par": 4
+  },
+  {
+   "tee": "starting",
+   "hole": "group",
+   "par": 4
+  },
+  {
+   "tee": "due",
+   "hole": "site",
+   "par": 5
+  },
+  {
+   "tee": "tool",
+   "hole": "band",
+   "par": 4
+  },
+  {
+   "tee": "club",
+   "hole": "day",
+   "par": 3
+  },
+  {
+   "tee": "box",
+   "hole": "name",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "walk",
+   "par": 3
+  },
+  {
+   "tee": "rest",
+   "hole": "side",
+   "par": 4
+  },
+  {
+   "tee": "wild",
+   "hole": "tag",
+   "par": 4
+  },
+  {
+   "tee": "boot",
+   "hole": "style",
+   "par": 5
+  },
+  {
+   "tee": "signal",
+   "hole": "size",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "chair",
+   "par": 3
+  },
+  {
+   "tee": "stop",
+   "hole": "point",
+   "par": 4
+  },
+  {
+   "tee": "show",
+   "hole": "way",
+   "par": 3
+  },
+  {
+   "tee": "blind",
+   "hole": "field",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "eye",
+   "par": 4
+  },
+  {
+   "tee": "court",
+   "hole": "pay",
+   "par": 5
+  },
+  {
+   "tee": "fun",
+   "hole": "step",
+   "par": 4
+  },
+  {
+   "tee": "middle",
+   "hole": "service",
+   "par": 3
+  },
+  {
+   "tee": "hard",
+   "hole": "touch",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "paint",
+   "par": 3
+  },
+  {
+   "tee": "pine",
+   "hole": "hall",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "class",
+   "par": 4
+  },
+  {
+   "tee": "sweet",
+   "hole": "wine",
+   "par": 5
+  },
+  {
+   "tee": "perfect",
+   "hole": "word",
+   "par": 4
+  },
+  {
+   "tee": "big",
+   "hole": "ball",
+   "par": 3
+  },
+  {
+   "tee": "state",
+   "hole": "color",
+   "par": 4
+  },
+  {
+   "tee": "battle",
+   "hole": "boy",
+   "par": 3
+  },
+  {
+   "tee": "football",
+   "hole": "end",
+   "par": 4
+  },
+  {
+   "tee": "sleeping",
+   "hole": "manager",
+   "par": 4
+  },
+  {
+   "tee": "clock",
+   "hole": "order",
+   "par": 5
+  },
+  {
+   "tee": "lunch",
+   "hole": "ground",
+   "par": 4
+  },
+  {
+   "tee": "box",
+   "hole": "ticket",
+   "par": 3
+  },
+  {
+   "tee": "last",
+   "hole": "shop",
+   "par": 4
+  },
+  {
+   "tee": "rail",
+   "hole": "day",
+   "par": 3
+  },
+  {
+   "tee": "run",
+   "hole": "sheet",
+   "par": 4
+  },
+  {
+   "tee": "wild",
+   "hole": "captain",
+   "par": 4
+  },
+  {
+   "tee": "bag",
+   "hole": "jacket",
+   "par": 5
+  },
+  {
+   "tee": "storm",
+   "hole": "book",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "letter",
+   "par": 3
+  },
+  {
+   "tee": "rest",
+   "hole": "fan",
+   "par": 4
+  },
+  {
+   "tee": "fun",
+   "hole": "list",
+   "par": 3
+  },
+  {
+   "tee": "stop",
+   "hole": "engine",
+   "par": 4
+  },
+  {
+   "tee": "steam",
+   "hole": "stand",
+   "par": 4
+  },
+  {
+   "tee": "name",
+   "hole": "entrance",
+   "par": 5
+  },
+  {
+   "tee": "rock",
+   "hole": "watch",
+   "par": 4
+  },
+  {
+   "tee": "bottle",
+   "hole": "work",
+   "par": 3
+  },
+  {
+   "tee": "hot",
+   "hole": "plate",
+   "par": 4
+  },
+  {
+   "tee": "sales",
+   "hole": "house",
+   "par": 3
+  },
+  {
+   "tee": "corner",
+   "hole": "board",
+   "par": 4
+  },
+  {
+   "tee": "court",
+   "hole": "top",
+   "par": 4
+  },
+  {
+   "tee": "muscle",
+   "hole": "blue",
+   "par": 5
+  },
+  {
+   "tee": "club",
+   "hole": "wash",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "dog",
+   "par": 3
+  },
+  {
+   "tee": "church",
+   "hole": "plan",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "card",
+   "par": 3
+  },
+  {
+   "tee": "signal",
+   "hole": "age",
+   "par": 4
+  },
+  {
+   "tee": "show",
+   "hole": "street",
+   "par": 4
+  },
+  {
+   "tee": "park",
+   "hole": "fruit",
+   "par": 5
+  },
+  {
+   "tee": "box",
+   "hole": "stick",
+   "par": 4
+  },
+  {
+   "tee": "due",
+   "hole": "power",
+   "par": 3
+  },
+  {
+   "tee": "smart",
+   "hole": "trip",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "belt",
+   "par": 3
+  },
+  {
+   "tee": "arm",
+   "hole": "case",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "fee",
+   "par": 4
+  },
+  {
+   "tee": "rest",
+   "hole": "hook",
+   "par": 5
+  },
+  {
+   "tee": "nose",
+   "hole": "call",
+   "par": 4
+  },
+  {
+   "tee": "gift",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "steam",
+   "hole": "space",
+   "par": 4
+  },
+  {
+   "tee": "flower",
+   "hole": "book",
+   "par": 3
+  },
+  {
+   "tee": "wild",
+   "hole": "partner",
+   "par": 4
+  },
+  {
+   "tee": "tool",
+   "hole": "rack",
+   "par": 4
+  },
+  {
+   "tee": "boot",
+   "hole": "manager",
+   "par": 5
+  },
+  {
+   "tee": "rail",
+   "hole": "drop",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "zone",
+   "par": 3
+  },
+  {
+   "tee": "stop",
+   "hole": "cover",
+   "par": 4
+  },
+  {
+   "tee": "club",
+   "hole": "point",
+   "par": 3
+  },
+  {
+   "tee": "big",
+   "hole": "song",
+   "par": 4
+  },
+  {
+   "tee": "football",
+   "hole": "glass",
+   "par": 4
+  },
+  {
+   "tee": "middle",
+   "hole": "root",
+   "par": 5
+  },
+  {
+   "tee": "lunch",
+   "hole": "bell",
+   "par": 4
+  },
+  {
+   "tee": "sleeping",
+   "hole": "room",
+   "par": 3
+  },
+  {
+   "tee": "finger",
+   "hole": "board",
+   "par": 4
+  },
+  {
+   "tee": "hot",
+   "hole": "entrance",
+   "par": 3
+  },
+  {
+   "tee": "blind",
+   "hole": "music",
+   "par": 4
+  },
+  {
+   "tee": "fun",
+   "hole": "guard",
+   "par": 4
+  },
+  {
+   "tee": "bag",
+   "hole": "bank",
+   "par": 5
+  },
+  {
+   "tee": "starting",
+   "hole": "yard",
+   "par": 4
+  },
+  {
+   "tee": "clock",
+   "hole": "house",
+   "par": 3
+  },
+  {
+   "tee": "royal",
+   "hole": "bar",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "front",
+   "par": 3
+  },
+  {
+   "tee": "brown",
+   "hole": "band",
+   "par": 4
+  },
+  {
+   "tee": "signal",
+   "hole": "bowl",
+   "par": 4
+  },
+  {
+   "tee": "spirit",
+   "hole": "water",
+   "par": 5
+  },
+  {
+   "tee": "gift",
+   "hole": "area",
+   "par": 4
+  },
+  {
+   "tee": "perfect",
+   "hole": "frame",
+   "par": 3
+  },
+  {
+   "tee": "sales",
+   "hole": "ring",
+   "par": 4
+  },
+  {
+   "tee": "post",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "touch",
+   "hole": "project",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "partner",
+   "par": 4
+  },
+  {
+   "tee": "corner",
+   "hole": "mouse",
+   "par": 5
+  },
+  {
+   "tee": "wild",
+   "hole": "note",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "park",
+   "par": 3
+  },
+  {
+   "tee": "steam",
+   "hole": "green",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "call",
+   "par": 3
+  },
+  {
+   "tee": "sleeping",
+   "hole": "code",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "shot",
+   "par": 4
+  },
+  {
+   "tee": "boot",
+   "hole": "building",
+   "par": 5
+  },
+  {
+   "tee": "rest",
+   "hole": "top",
+   "par": 4
+  },
+  {
+   "tee": "hot",
+   "hole": "ground",
+   "par": 3
+  },
+  {
+   "tee": "flower",
+   "hole": "night",
+   "par": 4
+  },
+  {
+   "tee": "big",
+   "hole": "board",
+   "par": 3
+  },
+  {
+   "tee": "race",
+   "hole": "head",
+   "par": 4
+  },
+  {
+   "tee": "lunch",
+   "hole": "guide",
+   "par": 4
+  },
+  {
+   "tee": "arm",
+   "hole": "bottle",
+   "par": 5
+  },
+  {
+   "tee": "battle",
+   "hole": "saw",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "player",
+   "par": 3
+  },
+  {
+   "tee": "clock",
+   "hole": "entrance",
+   "par": 4
+  },
+  {
+   "tee": "stop",
+   "hole": "game",
+   "par": 3
+  },
+  {
+   "tee": "box",
+   "hole": "trade",
+   "par": 4
+  },
+  {
+   "tee": "farm",
+   "hole": "office",
+   "par": 4
+  },
+  {
+   "tee": "finger",
+   "hole": "eye",
+   "par": 5
+  },
+  {
+   "tee": "last",
+   "hole": "fair",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "tag",
+   "par": 3
+  },
+  {
+   "tee": "blind",
+   "hole": "place",
+   "par": 4
+  },
+  {
+   "tee": "run",
+   "hole": "work",
+   "par": 3
+  },
+  {
+   "tee": "club",
+   "hole": "smart",
+   "par": 4
+  },
+  {
+   "tee": "touch",
+   "hole": "bar",
+   "par": 4
+  },
+  {
+   "tee": "church",
+   "hole": "lady",
+   "par": 5
+  },
+  {
+   "tee": "test",
+   "hole": "business",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "fight",
+   "par": 3
+  },
+  {
+   "tee": "mother",
+   "hole": "horse",
+   "par": 4
+  },
+  {
+   "tee": "corner",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "steam",
+   "hole": "window",
+   "par": 4
+  },
+  {
+   "tee": "wild",
+   "hole": "meter",
+   "par": 4
+  },
+  {
+   "tee": "bed",
+   "hole": "date",
+   "par": 5
+  },
+  {
+   "tee": "spirit",
+   "hole": "ground",
+   "par": 4
+  },
+  {
+   "tee": "signal",
+   "hole": "party",
+   "par": 3
+  },
+  {
+   "tee": "park",
+   "hole": "board",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "dog",
+   "par": 3
+  },
+  {
+   "tee": "hot",
+   "hole": "dust",
+   "par": 4
+  },
+  {
+   "tee": "shopping",
+   "hole": "key",
+   "par": 4
+  },
+  {
+   "tee": "open",
+   "hole": "dinner",
+   "par": 5
+  },
+  {
+   "tee": "brown",
+   "hole": "frame",
+   "par": 4
+  },
+  {
+   "tee": "box",
+   "hole": "game",
+   "par": 3
+  },
+  {
+   "tee": "waiting",
+   "hole": "blank",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "store",
+   "par": 3
+  },
+  {
+   "tee": "whole",
+   "hole": "talk",
+   "par": 4
+  },
+  {
+   "tee": "sleeping",
+   "hole": "machine",
+   "par": 4
+  },
+  {
+   "tee": "starting",
+   "hole": "drum",
+   "par": 5
+  },
+  {
+   "tee": "battle",
+   "hole": "weight",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "size",
+   "par": 3
+  },
+  {
+   "tee": "muscle",
+   "hole": "lift",
+   "par": 4
+  },
+  {
+   "tee": "ring",
+   "hole": "room",
+   "par": 3
+  },
+  {
+   "tee": "toy",
+   "hole": "play",
+   "par": 4
+  },
+  {
+   "tee": "perfect",
+   "hole": "crew",
+   "par": 4
+  },
+  {
+   "tee": "boot",
+   "hole": "ride",
+   "par": 5
+  },
+  {
+   "tee": "clock",
+   "hole": "food",
+   "par": 4
+  },
+  {
+   "tee": "sweet",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "tool",
+   "hole": "mill",
+   "par": 4
+  },
+  {
+   "tee": "rail",
+   "hole": "area",
+   "par": 3
+  },
+  {
+   "tee": "post",
+   "hole": "pass",
+   "par": 4
+  },
+  {
+   "tee": "wild",
+   "hole": "candy",
+   "par": 4
+  },
+  {
+   "tee": "church",
+   "hole": "metal",
+   "par": 5
+  },
+  {
+   "tee": "blind",
+   "hole": "screen",
+   "par": 4
+  },
+  {
+   "tee": "hot",
+   "hole": "book",
+   "par": 3
+  },
+  {
+   "tee": "steam",
+   "hole": "class",
+   "par": 4
+  },
+  {
+   "tee": "touch",
+   "hole": "house",
+   "par": 3
+  },
+  {
+   "tee": "bottle",
+   "hole": "shift",
+   "par": 4
+  },
+  {
+   "tee": "lunch",
+   "hole": "star",
+   "par": 4
+  },
+  {
+   "tee": "due",
+   "hole": "store",
+   "par": 5
+  },
+  {
+   "tee": "sales",
+   "hole": "cover",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "band",
+   "par": 3
+  },
+  {
+   "tee": "club",
+   "hole": "water",
+   "par": 4
+  },
+  {
+   "tee": "smart",
+   "hole": "top",
+   "par": 3
+  },
+  {
+   "tee": "sleeping",
+   "hole": "face",
+   "par": 4
+  },
+  {
+   "tee": "stop",
+   "hole": "string",
+   "par": 4
+  },
+  {
+   "tee": "waiting",
+   "hole": "engine",
+   "par": 5
+  },
+  {
+   "tee": "run",
+   "hole": "chair",
+   "par": 4
+  },
+  {
+   "tee": "battle",
+   "hole": "light",
+   "par": 3
+  },
+  {
+   "tee": "gift",
+   "hole": "project",
+   "par": 4
+  },
+  {
+   "tee": "flower",
+   "hole": "food",
+   "par": 3
+  },
+  {
+   "tee": "rest",
+   "hole": "hair",
+   "par": 4
+  },
+  {
+   "tee": "whole",
+   "hole": "boat",
+   "par": 4
+  },
+  {
+   "tee": "last",
+   "hole": "ear",
+   "par": 5
+  },
+  {
+   "tee": "clock",
+   "hole": "system",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "bed",
+   "par": 3
+  },
+  {
+   "tee": "wild",
+   "hole": "ship",
+   "par": 4
+  },
+  {
+   "tee": "box",
+   "hole": "travel",
+   "par": 3
+  },
+  {
+   "tee": "big",
+   "hole": "road",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "basket",
+   "par": 4
+  },
+  {
+   "tee": "finger",
+   "hole": "pin",
+   "par": 5
+  },
+  {
+   "tee": "post",
+   "hole": "yard",
+   "par": 4
+  },
+  {
+   "tee": "hot",
+   "hole": "ride",
+   "par": 3
+  },
+  {
+   "tee": "lunch",
+   "hole": "bank",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "dog",
+   "par": 3
+  },
+  {
+   "tee": "nose",
+   "hole": "design",
+   "par": 4
+  },
+  {
+   "tee": "storm",
+   "hole": "station",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "pan",
+   "par": 5
+  },
+  {
+   "tee": "pine",
+   "hole": "piece",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "shift",
+   "par": 3
+  },
+  {
+   "tee": "club",
+   "hole": "plate",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "line",
+   "par": 3
+  },
+  {
+   "tee": "guitar",
+   "hole": "class",
+   "par": 4
+  },
+  {
+   "tee": "signal",
+   "hole": "pipe",
+   "par": 4
+  },
+  {
+   "tee": "mother",
+   "hole": "pool",
+   "par": 5
+  },
+  {
+   "tee": "brown",
+   "hole": "neck",
+   "par": 4
+  },
+  {
+   "tee": "rail",
+   "hole": "case",
+   "par": 3
+  },
+  {
+   "tee": "starting",
+   "hole": "hole",
+   "par": 4
+  },
+  {
+   "tee": "perfect",
+   "hole": "light",
+   "par": 3
+  },
+  {
+   "tee": "football",
+   "hole": "bowl",
+   "par": 4
+  },
+  {
+   "tee": "sweet",
+   "hole": "fall",
+   "par": 4
+  },
+  {
+   "tee": "park",
+   "hole": "system",
+   "par": 5
+  },
+  {
+   "tee": "boot",
+   "hole": "mark",
+   "par": 4
+  },
+  {
+   "tee": "waiting",
+   "hole": "point",
+   "par": 3
+  },
+  {
+   "tee": "battle",
+   "hole": "list",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "food",
+   "par": 3
+  },
+  {
+   "tee": "blind",
+   "hole": "water",
+   "par": 4
+  },
+  {
+   "tee": "smart",
+   "hole": "hour",
+   "par": 4
+  },
+  {
+   "tee": "run",
+   "hole": "track",
+   "par": 5
+  },
+  {
+   "tee": "arm",
+   "hole": "table",
+   "par": 4
+  },
+  {
+   "tee": "clock",
+   "hole": "ticket",
+   "par": 3
+  },
+  {
+   "tee": "test",
+   "hole": "window",
+   "par": 4
+  },
+  {
+   "tee": "stop",
+   "hole": "room",
+   "par": 3
+  },
+  {
+   "tee": "hot",
+   "hole": "fruit",
+   "par": 4
+  },
+  {
+   "tee": "club",
+   "hole": "blank",
+   "par": 4
+  },
+  {
+   "tee": "sales",
+   "hole": "finger",
+   "par": 5
+  },
+  {
+   "tee": "box",
+   "hole": "master",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "call",
+   "par": 3
+  },
+  {
+   "tee": "middle",
+   "hole": "side",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "tag",
+   "par": 3
+  },
+  {
+   "tee": "practice",
+   "hole": "slide",
+   "par": 4
+  },
+  {
+   "tee": "post",
+   "hole": "lesson",
+   "par": 4
+  },
+  {
+   "tee": "nose",
+   "hole": "shoe",
+   "par": 5
+  },
+  {
+   "tee": "rock",
+   "hole": "pin",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "key",
+   "par": 3
+  },
+  {
+   "tee": "deep",
+   "hole": "red",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "dance",
+   "par": 3
+  },
+  {
+   "tee": "whole",
+   "hole": "travel",
+   "par": 4
+  },
+  {
+   "tee": "starting",
+   "hole": "service",
+   "par": 4
+  },
+  {
+   "tee": "bag",
+   "hole": "plate",
+   "par": 5
+  },
+  {
+   "tee": "royal",
+   "hole": "spring",
+   "par": 4
+  },
+  {
+   "tee": "guitar",
+   "hole": "board",
+   "par": 3
+  },
+  {
+   "tee": "big",
+   "hole": "night",
+   "par": 4
+  },
+  {
+   "tee": "rest",
+   "hole": "word",
+   "par": 3
+  },
+  {
+   "tee": "pine",
+   "hole": "rack",
+   "par": 4
+  },
+  {
+   "tee": "tool",
+   "hole": "bottle",
+   "par": 4
+  },
+  {
+   "tee": "lunch",
+   "hole": "sense",
+   "par": 5
+  },
+  {
+   "tee": "flower",
+   "hole": "land",
+   "par": 4
+  },
+  {
+   "tee": "steam",
+   "hole": "music",
+   "par": 3
+  },
+  {
+   "tee": "finger",
+   "hole": "table",
+   "par": 4
+  },
+  {
+   "tee": "blind",
+   "hole": "stand",
+   "par": 3
+  },
+  {
+   "tee": "sweet",
+   "hole": "suit",
+   "par": 4
+  },
+  {
+   "tee": "arm",
+   "hole": "camp",
+   "par": 4
+  },
+  {
+   "tee": "storm",
+   "hole": "trade",
+   "par": 5
+  },
+  {
+   "tee": "gift",
+   "hole": "code",
+   "par": 4
+  },
+  {
+   "tee": "box",
+   "hole": "player",
+   "par": 3
+  },
+  {
+   "tee": "post",
+   "hole": "tower",
+   "par": 4
+  },
+  {
+   "tee": "sleeping",
+   "hole": "list",
+   "par": 3
+  },
+  {
+   "tee": "ring",
+   "hole": "park",
+   "par": 4
+  },
+  {
+   "tee": "practice",
+   "hole": "page",
+   "par": 4
+  },
+  {
+   "tee": "middle",
+   "hole": "wine",
+   "par": 5
+  },
+  {
+   "tee": "spirit",
+   "hole": "stop",
+   "par": 4
+  },
+  {
+   "tee": "hard",
+   "hole": "sign",
+   "par": 3
+  },
+  {
+   "tee": "deep",
+   "hole": "site",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "dog",
+   "par": 3
+  },
+  {
+   "tee": "corner",
+   "hole": "farm",
+   "par": 4
+  },
+  {
+   "tee": "due",
+   "hole": "lamp",
+   "par": 4
+  },
+  {
+   "tee": "waiting",
+   "hole": "wind",
+   "par": 5
+  },
+  {
+   "tee": "back",
+   "hole": "garden",
+   "par": 4
+  },
+  {
+   "tee": "battle",
+   "hole": "key",
+   "par": 3
+  },
+  {
+   "tee": "last",
+   "hole": "report",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "call",
+   "par": 3
+  },
+  {
+   "tee": "smart",
+   "hole": "work",
+   "par": 4
+  },
+  {
+   "tee": "shopping",
+   "hole": "job",
+   "par": 4
+  },
+  {
+   "tee": "bag",
+   "hole": "store",
+   "par": 5
+  },
+  {
+   "tee": "blind",
+   "hole": "paint",
+   "par": 4
+  },
+  {
+   "tee": "flower",
+   "hole": "yard",
+   "par": 3
+  },
+  {
+   "tee": "clock",
+   "hole": "chain",
+   "par": 4
+  },
+  {
+   "tee": "signal",
+   "hole": "time",
+   "par": 3
+  },
+  {
+   "tee": "toy",
+   "hole": "bottle",
+   "par": 4
+  },
+  {
+   "tee": "hot",
+   "hole": "jack",
+   "par": 4
+  },
+  {
+   "tee": "guitar",
+   "hole": "song",
+   "par": 5
+  },
+  {
+   "tee": "tool",
+   "hole": "ticket",
+   "par": 4
+  },
+  {
+   "tee": "bed",
+   "hole": "shop",
+   "par": 3
+  },
+  {
+   "tee": "lunch",
+   "hole": "tag",
+   "par": 4
+  },
+  {
+   "tee": "open",
+   "hole": "room",
+   "par": 3
+  },
+  {
+   "tee": "practice",
+   "hole": "order",
+   "par": 4
+  },
+  {
+   "tee": "royal",
+   "hole": "route",
+   "par": 4
+  },
+  {
+   "tee": "park",
+   "hole": "plan",
+   "par": 5
+  },
+  {
+   "tee": "corner",
+   "hole": "guard",
+   "par": 4
+  },
+  {
+   "tee": "football",
+   "hole": "book",
+   "par": 3
+  },
+  {
+   "tee": "pine",
+   "hole": "ear",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "point",
+   "par": 3
+  },
+  {
+   "tee": "big",
+   "hole": "radio",
+   "par": 4
+  },
+  {
+   "tee": "sleeping",
+   "hole": "boy",
+   "par": 4
+  },
+  {
+   "tee": "gift",
+   "hole": "bike",
+   "par": 5
+  },
+  {
+   "tee": "box",
+   "hole": "head",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "car",
+   "par": 3
+  },
+  {
+   "tee": "deep",
+   "hole": "band",
+   "par": 4
+  },
+  {
+   "tee": "wild",
+   "hole": "service",
+   "par": 3
+  },
+  {
+   "tee": "blind",
+   "hole": "set",
+   "par": 4
+  },
+  {
+   "tee": "battle",
+   "hole": "animal",
+   "par": 4
+  },
+  {
+   "tee": "shopping",
+   "hole": "storm",
+   "par": 5
+  },
+  {
+   "tee": "perfect",
+   "hole": "dress",
+   "par": 4
+  },
+  {
+   "tee": "rest",
+   "hole": "name",
+   "par": 3
+  },
+  {
+   "tee": "sales",
+   "hole": "office",
+   "par": 4
+  },
+  {
+   "tee": "clock",
+   "hole": "list",
+   "par": 3
+  },
+  {
+   "tee": "starting",
+   "hole": "bone",
+   "par": 4
+  },
+  {
+   "tee": "lunch",
+   "hole": "blank",
+   "par": 4
+  },
+  {
+   "tee": "bag",
+   "hole": "walk",
+   "par": 5
+  },
+  {
+   "tee": "church",
+   "hole": "rail",
+   "par": 4
+  },
+  {
+   "tee": "toy",
+   "hole": "post",
+   "par": 3
+  },
+  {
+   "tee": "smart",
+   "hole": "spray",
+   "par": 4
+  },
+  {
+   "tee": "court",
+   "hole": "player",
+   "par": 3
+  },
+  {
+   "tee": "signal",
+   "hole": "school",
+   "par": 4
+  },
+  {
+   "tee": "open",
+   "hole": "spirit",
+   "par": 4
+  },
+  {
+   "tee": "race",
+   "hole": "brain",
+   "par": 5
+  },
+  {
+   "tee": "hard",
+   "hole": "string",
+   "par": 4
+  },
+  {
+   "tee": "back",
+   "hole": "neck",
+   "par": 3
+  },
+  {
+   "tee": "practice",
+   "hole": "letter",
+   "par": 4
+  },
+  {
+   "tee": "club",
+   "hole": "front",
+   "par": 3
+  },
+  {
+   "tee": "box",
+   "hole": "iron",
+   "par": 4
+  },
+  {
+   "tee": "pine",
+   "hole": "food",
+   "par": 4
+  },
+  {
+   "tee": "football",
+   "hole": "magic",
+   "par": 5
+  },
+  {
+   "tee": "flower",
+   "hole": "color",
+   "par": 4
+  },
+  {
+   "tee": "rock",
+   "hole": "horse",
+   "par": 3
+  },
+  {
+   "tee": "storm",
+   "hole": "ticket",
+   "par": 4
+  },
+  {
+   "tee": "ground",
+   "hole": "door",
+   "par": 3
+  },
+  {
+   "tee": "touch",
+   "hole": "sign",
+   "par": 4
+  },
+  {
+   "tee": "steam",
+   "hole": "dress",
+   "par": 4
+  },
+  {
+   "tee": "guitar",
+   "hole": "tag",
+   "par": 5
+  },
+  {
+   "tee": "stop",
+   "hole": "girl",
+   "par": 4
+  },
+  {
+   "tee": "run",
+   "hole": "road",
+   "par": 3
+  },
+  {
+   "tee": "sweet",
+   "hole": "life",
+   "par": 4
+  },
+  {
+   "tee": "rail",
+   "hole": "call",
+   "par": 3
+  },
+  {
+   "tee": "brown",
+   "hole": "play",
+   "par": 4
+  },
+  {
+   "tee": "post",
+   "hole": "jacket",
+   "par": 4
+  },
+  {
+   "tee": "sales",
+   "hole": "story",
+   "par": 5
+  },
+  {
+   "tee": "blind",
+   "hole": "face",
+   "par": 4
+  },
+  {
+   "tee": "bed",
+   "hole": "house",
+   "par": 3
+  },
+  {
+   "tee": "muscle",
+   "hole": "end",
+   "par": 4
+  },
+  {
+   "tee": "deep",
+   "hole": "chart",
+   "par": 3
+  }
+ ],
+ "practice": [
+  [
+   {
+    "tee": "big",
+    "hole": "box",
+    "par": 3
+   },
+   {
+    "tee": "test",
+    "hole": "line",
+    "par": 3
+   },
+   {
+    "tee": "tool",
+    "hole": "table",
+    "par": 4
+   },
+   {
+    "tee": "hot",
+    "hole": "bell",
+    "par": 3
+   },
+   {
+    "tee": "ring",
+    "hole": "school",
+    "par": 4
+   },
+   {
+    "tee": "perfect",
+    "hole": "talk",
+    "par": 4
+   },
+   {
+    "tee": "football",
+    "hole": "cold",
+    "par": 5
+   },
+   {
+    "tee": "shopping",
+    "hole": "hand",
+    "par": 4
+   },
+   {
+    "tee": "master",
+    "hole": "cut",
+    "par": 5
+   },
+   {
+    "tee": "open",
+    "hole": "back",
+    "par": 3
+   },
+   {
+    "tee": "flower",
+    "hole": "style",
+    "par": 4
+   },
+   {
+    "tee": "sleeping",
+    "hole": "yard",
+    "par": 4
+   },
+   {
+    "tee": "storm",
+    "hole": "root",
+    "par": 5
+   },
+   {
+    "tee": "battle",
+    "hole": "stone",
+    "par": 4
+   },
+   {
+    "tee": "club",
+    "hole": "cover",
+    "par": 4
+   },
+   {
+    "tee": "brown",
+    "hole": "suit",
+    "par": 5
+   },
+   {
+    "tee": "steam",
+    "hole": "bus",
+    "par": 4
+   },
+   {
+    "tee": "smart",
+    "hole": "sauce",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "hard",
+    "hole": "light",
+    "par": 3
+   },
+   {
+    "tee": "rock",
+    "hole": "board",
+    "par": 3
+   },
+   {
+    "tee": "rail",
+    "hole": "waiting",
+    "par": 4
+   },
+   {
+    "tee": "stop",
+    "hole": "work",
+    "par": 3
+   },
+   {
+    "tee": "practice",
+    "hole": "photo",
+    "par": 4
+   },
+   {
+    "tee": "race",
+    "hole": "press",
+    "par": 4
+   },
+   {
+    "tee": "clock",
+    "hole": "mine",
+    "par": 5
+   },
+   {
+    "tee": "touch",
+    "hole": "level",
+    "par": 4
+   },
+   {
+    "tee": "post",
+    "hole": "bread",
+    "par": 5
+   },
+   {
+    "tee": "box",
+    "hole": "house",
+    "par": 3
+   },
+   {
+    "tee": "name",
+    "hole": "talk",
+    "par": 4
+   },
+   {
+    "tee": "corner",
+    "hole": "show",
+    "par": 4
+   },
+   {
+    "tee": "master",
+    "hole": "rest",
+    "par": 5
+   },
+   {
+    "tee": "perfect",
+    "hole": "ride",
+    "par": 4
+   },
+   {
+    "tee": "hot",
+    "hole": "boy",
+    "par": 4
+   },
+   {
+    "tee": "shopping",
+    "hole": "side",
+    "par": 5
+   },
+   {
+    "tee": "muscle",
+    "hole": "sign",
+    "par": 4
+   },
+   {
+    "tee": "park",
+    "hole": "wash",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "due",
+    "hole": "fall",
+    "par": 3
+   },
+   {
+    "tee": "wild",
+    "hole": "trip",
+    "par": 3
+   },
+   {
+    "tee": "hard",
+    "hole": "train",
+    "par": 4
+   },
+   {
+    "tee": "club",
+    "hole": "band",
+    "par": 3
+   },
+   {
+    "tee": "big",
+    "hole": "market",
+    "par": 4
+   },
+   {
+    "tee": "blind",
+    "hole": "guest",
+    "par": 4
+   },
+   {
+    "tee": "front",
+    "hole": "program",
+    "par": 5
+   },
+   {
+    "tee": "storm",
+    "hole": "site",
+    "par": 4
+   },
+   {
+    "tee": "field",
+    "hole": "cold",
+    "par": 5
+   },
+   {
+    "tee": "rock",
+    "hole": "lunch",
+    "par": 3
+   },
+   {
+    "tee": "toy",
+    "hole": "member",
+    "par": 4
+   },
+   {
+    "tee": "gift",
+    "hole": "shift",
+    "par": 4
+   },
+   {
+    "tee": "whole",
+    "hole": "system",
+    "par": 5
+   },
+   {
+    "tee": "stop",
+    "hole": "break",
+    "par": 4
+   },
+   {
+    "tee": "court",
+    "hole": "bank",
+    "par": 4
+   },
+   {
+    "tee": "sweet",
+    "hole": "mirror",
+    "par": 5
+   },
+   {
+    "tee": "race",
+    "hole": "flower",
+    "par": 4
+   },
+   {
+    "tee": "bag",
+    "hole": "dress",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "post",
+    "hole": "room",
+    "par": 3
+   },
+   {
+    "tee": "spirit",
+    "hole": "house",
+    "par": 3
+   },
+   {
+    "tee": "practice",
+    "hole": "fight",
+    "par": 4
+   },
+   {
+    "tee": "rest",
+    "hole": "board",
+    "par": 3
+   },
+   {
+    "tee": "starting",
+    "hole": "car",
+    "par": 4
+   },
+   {
+    "tee": "back",
+    "hole": "waiting",
+    "par": 4
+   },
+   {
+    "tee": "due",
+    "hole": "sales",
+    "par": 5
+   },
+   {
+    "tee": "farm",
+    "hole": "business",
+    "par": 4
+   },
+   {
+    "tee": "ball",
+    "hole": "pool",
+    "par": 5
+   },
+   {
+    "tee": "hard",
+    "hole": "mark",
+    "par": 3
+   },
+   {
+    "tee": "wild",
+    "hole": "stone",
+    "par": 4
+   },
+   {
+    "tee": "muscle",
+    "hole": "shot",
+    "par": 4
+   },
+   {
+    "tee": "bottle",
+    "hole": "coffee",
+    "par": 5
+   },
+   {
+    "tee": "sleeping",
+    "hole": "letter",
+    "par": 4
+   },
+   {
+    "tee": "club",
+    "hole": "name",
+    "par": 4
+   },
+   {
+    "tee": "test",
+    "hole": "shopping",
+    "par": 5
+   },
+   {
+    "tee": "church",
+    "hole": "paint",
+    "par": 4
+   },
+   {
+    "tee": "toy",
+    "hole": "red",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "blind",
+    "hole": "chair",
+    "par": 3
+   },
+   {
+    "tee": "football",
+    "hole": "key",
+    "par": 3
+   },
+   {
+    "tee": "gift",
+    "hole": "teacher",
+    "par": 4
+   },
+   {
+    "tee": "steam",
+    "hole": "card",
+    "par": 3
+   },
+   {
+    "tee": "middle",
+    "hole": "bed",
+    "par": 4
+   },
+   {
+    "tee": "race",
+    "hole": "tank",
+    "par": 4
+   },
+   {
+    "tee": "lunch",
+    "hole": "weather",
+    "par": 5
+   },
+   {
+    "tee": "finger",
+    "hole": "plate",
+    "par": 4
+   },
+   {
+    "tee": "spirit",
+    "hole": "fee",
+    "par": 5
+   },
+   {
+    "tee": "back",
+    "hole": "note",
+    "par": 3
+   },
+   {
+    "tee": "sweet",
+    "hole": "clothes",
+    "par": 4
+   },
+   {
+    "tee": "big",
+    "hole": "girl",
+    "par": 4
+   },
+   {
+    "tee": "storm",
+    "hole": "dress",
+    "par": 5
+   },
+   {
+    "tee": "tool",
+    "hole": "tag",
+    "par": 4
+   },
+   {
+    "tee": "park",
+    "hole": "set",
+    "par": 4
+   },
+   {
+    "tee": "due",
+    "hole": "job",
+    "par": 5
+   },
+   {
+    "tee": "run",
+    "hole": "block",
+    "par": 4
+   },
+   {
+    "tee": "pine",
+    "hole": "machine",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "wild",
+    "hole": "ticket",
+    "par": 3
+   },
+   {
+    "tee": "smart",
+    "hole": "room",
+    "par": 3
+   },
+   {
+    "tee": "rail",
+    "hole": "watch",
+    "par": 4
+   },
+   {
+    "tee": "box",
+    "hole": "shop",
+    "par": 3
+   },
+   {
+    "tee": "clock",
+    "hole": "band",
+    "par": 4
+   },
+   {
+    "tee": "starting",
+    "hole": "truck",
+    "par": 4
+   },
+   {
+    "tee": "toy",
+    "hole": "cabinet",
+    "par": 5
+   },
+   {
+    "tee": "sales",
+    "hole": "seat",
+    "par": 4
+   },
+   {
+    "tee": "shopping",
+    "hole": "deck",
+    "par": 5
+   },
+   {
+    "tee": "last",
+    "hole": "book",
+    "par": 3
+   },
+   {
+    "tee": "touch",
+    "hole": "place",
+    "par": 4
+   },
+   {
+    "tee": "corner",
+    "hole": "floor",
+    "par": 4
+   },
+   {
+    "tee": "shell",
+    "hole": "monitor",
+    "par": 5
+   },
+   {
+    "tee": "steam",
+    "hole": "walk",
+    "par": 4
+   },
+   {
+    "tee": "lunch",
+    "hole": "fair",
+    "par": 4
+   },
+   {
+    "tee": "boot",
+    "hole": "carrier",
+    "par": 5
+   },
+   {
+    "tee": "rest",
+    "hole": "dress",
+    "par": 4
+   },
+   {
+    "tee": "court",
+    "hole": "tower",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "run",
+    "hole": "board",
+    "par": 3
+   },
+   {
+    "tee": "hard",
+    "hole": "list",
+    "par": 3
+   },
+   {
+    "tee": "big",
+    "hole": "group",
+    "par": 4
+   },
+   {
+    "tee": "hot",
+    "hole": "size",
+    "par": 3
+   },
+   {
+    "tee": "blind",
+    "hole": "machine",
+    "par": 4
+   },
+   {
+    "tee": "smart",
+    "hole": "coat",
+    "par": 4
+   },
+   {
+    "tee": "church",
+    "hole": "route",
+    "par": 5
+   },
+   {
+    "tee": "field",
+    "hole": "note",
+    "par": 4
+   },
+   {
+    "tee": "stop",
+    "hole": "root",
+    "par": 5
+   },
+   {
+    "tee": "back",
+    "hole": "boy",
+    "par": 3
+   },
+   {
+    "tee": "toy",
+    "hole": "food",
+    "par": 4
+   },
+   {
+    "tee": "club",
+    "hole": "road",
+    "par": 4
+   },
+   {
+    "tee": "whole",
+    "hole": "shoe",
+    "par": 5
+   },
+   {
+    "tee": "storm",
+    "hole": "chair",
+    "par": 4
+   },
+   {
+    "tee": "box",
+    "hole": "eye",
+    "par": 4
+   },
+   {
+    "tee": "park",
+    "hole": "cake",
+    "par": 5
+   },
+   {
+    "tee": "deep",
+    "hole": "test",
+    "par": 4
+   },
+   {
+    "tee": "football",
+    "hole": "jack",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "guitar",
+    "hole": "shop",
+    "par": 3
+   },
+   {
+    "tee": "lunch",
+    "hole": "work",
+    "par": 3
+   },
+   {
+    "tee": "gift",
+    "hole": "plate",
+    "par": 4
+   },
+   {
+    "tee": "fun",
+    "hole": "tag",
+    "par": 3
+   },
+   {
+    "tee": "due",
+    "hole": "trip",
+    "par": 4
+   },
+   {
+    "tee": "hard",
+    "hole": "shopping",
+    "par": 4
+   },
+   {
+    "tee": "sales",
+    "hole": "group",
+    "par": 5
+   },
+   {
+    "tee": "touch",
+    "hole": "yard",
+    "par": 4
+   },
+   {
+    "tee": "spirit",
+    "hole": "shift",
+    "par": 5
+   },
+   {
+    "tee": "rock",
+    "hole": "mark",
+    "par": 3
+   },
+   {
+    "tee": "battle",
+    "hole": "school",
+    "par": 4
+   },
+   {
+    "tee": "rest",
+    "hole": "date",
+    "par": 4
+   },
+   {
+    "tee": "sweet",
+    "hole": "mail",
+    "par": 5
+   },
+   {
+    "tee": "starting",
+    "hole": "chain",
+    "par": 4
+   },
+   {
+    "tee": "whole",
+    "hole": "sheet",
+    "par": 4
+   },
+   {
+    "tee": "tool",
+    "hole": "project",
+    "par": 5
+   },
+   {
+    "tee": "signal",
+    "hole": "end",
+    "par": 4
+   },
+   {
+    "tee": "arm",
+    "hole": "club",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "race",
+    "hole": "boat",
+    "par": 3
+   },
+   {
+    "tee": "royal",
+    "hole": "box",
+    "par": 3
+   },
+   {
+    "tee": "ring",
+    "hole": "store",
+    "par": 4
+   },
+   {
+    "tee": "steam",
+    "hole": "fly",
+    "par": 3
+   },
+   {
+    "tee": "post",
+    "hole": "size",
+    "par": 4
+   },
+   {
+    "tee": "stop",
+    "hole": "lady",
+    "par": 4
+   },
+   {
+    "tee": "waiting",
+    "hole": "paper",
+    "par": 5
+   },
+   {
+    "tee": "perfect",
+    "hole": "guide",
+    "par": 4
+   },
+   {
+    "tee": "football",
+    "hole": "slide",
+    "par": 5
+   },
+   {
+    "tee": "sleeping",
+    "hole": "point",
+    "par": 3
+   },
+   {
+    "tee": "flower",
+    "hole": "fee",
+    "par": 4
+   },
+   {
+    "tee": "farm",
+    "hole": "pin",
+    "par": 4
+   },
+   {
+    "tee": "back",
+    "hole": "drum",
+    "par": 5
+   },
+   {
+    "tee": "battle",
+    "hole": "card",
+    "par": 4
+   },
+   {
+    "tee": "bottle",
+    "hole": "dance",
+    "par": 4
+   },
+   {
+    "tee": "big",
+    "hole": "cabinet",
+    "par": 5
+   },
+   {
+    "tee": "blind",
+    "hole": "sheet",
+    "par": 4
+   },
+   {
+    "tee": "nose",
+    "hole": "money",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "sweet",
+    "hole": "work",
+    "par": 3
+   },
+   {
+    "tee": "rock",
+    "hole": "life",
+    "par": 3
+   },
+   {
+    "tee": "bed",
+    "hole": "floor",
+    "par": 4
+   },
+   {
+    "tee": "clock",
+    "hole": "player",
+    "par": 3
+   },
+   {
+    "tee": "race",
+    "hole": "crew",
+    "par": 4
+   },
+   {
+    "tee": "fun",
+    "hole": "system",
+    "par": 4
+   },
+   {
+    "tee": "post",
+    "hole": "tone",
+    "par": 5
+   },
+   {
+    "tee": "rest",
+    "hole": "age",
+    "par": 4
+   },
+   {
+    "tee": "stop",
+    "hole": "start",
+    "par": 5
+   },
+   {
+    "tee": "middle",
+    "hole": "line",
+    "par": 3
+   },
+   {
+    "tee": "starting",
+    "hole": "note",
+    "par": 4
+   },
+   {
+    "tee": "storm",
+    "hole": "space",
+    "par": 4
+   },
+   {
+    "tee": "guitar",
+    "hole": "ear",
+    "par": 5
+   },
+   {
+    "tee": "touch",
+    "hole": "stick",
+    "par": 4
+   },
+   {
+    "tee": "ring",
+    "hole": "break",
+    "par": 4
+   },
+   {
+    "tee": "park",
+    "hole": "pilot",
+    "par": 5
+   },
+   {
+    "tee": "rail",
+    "hole": "club",
+    "par": 4
+   },
+   {
+    "tee": "church",
+    "hole": "square",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "blind",
+    "hole": "house",
+    "par": 3
+   },
+   {
+    "tee": "hard",
+    "hole": "chart",
+    "par": 3
+   },
+   {
+    "tee": "toy",
+    "hole": "lady",
+    "par": 4
+   },
+   {
+    "tee": "rock",
+    "hole": "talk",
+    "par": 3
+   },
+   {
+    "tee": "deep",
+    "hole": "teacher",
+    "par": 4
+   },
+   {
+    "tee": "sweet",
+    "hole": "horse",
+    "par": 4
+   },
+   {
+    "tee": "tool",
+    "hole": "salt",
+    "par": 5
+   },
+   {
+    "tee": "brown",
+    "hole": "service",
+    "par": 4
+   },
+   {
+    "tee": "practice",
+    "hole": "pop",
+    "par": 5
+   },
+   {
+    "tee": "rest",
+    "hole": "card",
+    "par": 3
+   },
+   {
+    "tee": "clock",
+    "hole": "stop",
+    "par": 4
+   },
+   {
+    "tee": "royal",
+    "hole": "ship",
+    "par": 4
+   },
+   {
+    "tee": "spirit",
+    "hole": "mine",
+    "par": 5
+   },
+   {
+    "tee": "show",
+    "hole": "smart",
+    "par": 4
+   },
+   {
+    "tee": "starting",
+    "hole": "color",
+    "par": 4
+   },
+   {
+    "tee": "steam",
+    "hole": "kick",
+    "par": 5
+   },
+   {
+    "tee": "state",
+    "hole": "walk",
+    "par": 4
+   },
+   {
+    "tee": "perfect",
+    "hole": "moon",
+    "par": 5
+   }
+  ],
+  [
+   {
+    "tee": "race",
+    "hole": "case",
+    "par": 3
+   },
+   {
+    "tee": "club",
+    "hole": "year",
+    "par": 3
+   },
+   {
+    "tee": "due",
+    "hole": "boat",
+    "par": 4
+   },
+   {
+    "tee": "wild",
+    "hole": "school",
+    "par": 3
+   },
+   {
+    "tee": "big",
+    "hole": "page",
+    "par": 4
+   },
+   {
+    "tee": "battle",
+    "hole": "stage",
+    "par": 4
+   },
+   {
+    "tee": "guitar",
+    "hole": "animal",
+    "par": 5
+   },
+   {
+    "tee": "rail",
+    "hole": "spray",
+    "par": 4
+   },
+   {
+    "tee": "court",
+    "hole": "guide",
+    "par": 5
+   },
+   {
+    "tee": "storm",
+    "hole": "work",
+    "par": 3
+   },
+   {
+    "tee": "hard",
+    "hole": "secret",
+    "par": 4
+   },
+   {
+    "tee": "touch",
+    "hole": "window",
+    "par": 4
+   },
+   {
+    "tee": "boot",
+    "hole": "soap",
+    "par": 5
+   },
+   {
+    "tee": "muscle",
+    "hole": "bag",
+    "par": 4
+   },
+   {
+    "tee": "sweet",
+    "hole": "step",
+    "par": 4
+   },
+   {
+    "tee": "blind",
+    "hole": "tax",
+    "par": 5
+   },
+   {
+    "tee": "practice",
+    "hole": "coat",
+    "par": 4
+   },
+   {
+    "tee": "rest",
+    "hole": "engine",
+    "par": 5
+   }
+  ]
+ ]
+}

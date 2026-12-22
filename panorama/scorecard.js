@@ -1,7 +1,7 @@
 import { scoreName } from '../js/links-game.js?v=20260904h';
 import { clubBird } from '../js/links-delight.js?v=20260904h';
 
-export function drawScorecard(ctx, { state, puzzleNumber, date }, bird) {
+export function drawScorecard(ctx, { state, puzzleNumber, date, game, help, venue }, bird) {
   const W = 840, H = 900;
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#f8f2df'; ctx.fillRect(0, 0, W, H);
@@ -13,8 +13,8 @@ export function drawScorecard(ctx, { state, puzzleNumber, date }, bird) {
   ctx.fillStyle = '#264d3b'; ctx.fillRect(24, 24, W - 48, 152);
   text('Links', 60, 113, 76, '#fff8e5', 'left', 'bold', 'Georgia');
   text('DAILY WORD GOLF', 778, 83, 19, '#fff8e5', 'right');
-  text('DAILY SCORECARD', 778, 120, 16, '#cdddba', 'right');
-  text(date || 'ONE HOLE. EVERY DAY.', 60, 220, 19, '#60735b', 'left', 'normal', 'monospace');
+  text(game.practice?'PRACTICE · ROUND '+game.round:'DAILY SCORECARD', 778, 120, 16, '#cdddba', 'right');
+  text(venue+' · '+(game.practice?'HOLE '+game.n+' OF 18':date), 60, 220, 19, '#60735b', 'left', 'normal', 'monospace');
   text(`${state.tee.toUpperCase()}  →  ${state.hole.toUpperCase()}`, 60, 268, 29, '#264d3b', 'left', 'bold');
   const xs = [60, 300, 540, 780];
   ctx.fillStyle = '#e4e9d1'; ctx.fillRect(60, 308, 720, 58);
@@ -34,7 +34,7 @@ export function drawScorecard(ctx, { state, puzzleNumber, date }, bird) {
   }
   text(scoreName(state.strokes, state.par).toUpperCase(),60,575,44,'#264d3b','left','bold','Georgia');
   text(diff === 0 ? 'Level par.' : `${Math.abs(diff)} ${diff < 0 ? 'under' : 'over'} par.`,60,618,25);
-  const assists = `${state.hints || 0} hints${state.undoUsed ? ' · free undo used' : ''}`;
+  const assists = `${help} · ${state.hints || 0} hints${state.undoUsed ? ' · free undo used' : ''}`;
   text(assists,60,668,20,'#60735b');
   ctx.strokeStyle = '#c1cbb0'; ctx.beginPath(); ctx.moveTo(60,712); ctx.lineTo(520,712); ctx.stroke();
   text('A ROUND TO KEEP',60,746,16,'#60735b');
@@ -44,7 +44,7 @@ export function drawScorecard(ctx, { state, puzzleNumber, date }, bird) {
     ctx.fillStyle = '#dc9051'; ctx.beginPath();ctx.moveTo(668,732);ctx.lineTo(716,747);ctx.lineTo(668,765);ctx.fill();
     ctx.drawImage(bird, 569, 543, 205, 205);
   }
-  text(`iamgrantbrown.github.io/drift-game/panorama/${date ? '?date=' + date : ''}`,420,847,16,'#60735b','center','normal','monospace');
+  text(`iamgrantbrown.github.io/drift-game/panorama/${game.url}`,420,847,16,'#60735b','center','normal','monospace');
 }
 
 let birdPromise;
