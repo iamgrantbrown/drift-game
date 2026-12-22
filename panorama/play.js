@@ -1,11 +1,12 @@
-import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=glade';
-import { meanings } from './meanings.js?v=glade';
-import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=glade';
-import { courses } from './vistas.js?v=glade';
-import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=glade';
-import {challengeUrl,challengeResult} from './rounds.js?v=glade';
+import {configureSound} from './sound.js?v=match1';
+import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=match1';
+import { meanings } from './meanings.js?v=match1';
+import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=match1';
+import { courses } from './vistas.js?v=match1';
+import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=match1';
+import {challengeUrl,challengeResult} from './rounds.js?v=match1';
 let game, activeCourse;
-import { renderShareImage } from "./scorecard.js?v=glade";
+import { renderShareImage } from "./scorecard.js?v=match1";
 import { clubBird } from "../js/links-delight.js?v=20260904h";
 /* Links: word golf. Rules in links-game.js, the drawn hole in
  * course.js; this file wires them to the page and speaks for the caddie. */
@@ -26,7 +27,7 @@ import {
   shareCard,
   yardage,
 } from "../js/links-game.js?v=20260904h";
-import { layoutHole, placeStop } from "./course.js?v=glade";
+import { layoutHole, placeStop } from "./course.js?v=match1";
 import {
   daysBetween,
   millisecondsUntilNextPacificMidnight,
@@ -292,7 +293,7 @@ function renderEnd(state, puzNum, { arrival = false } = {}) {
   }
   const shared=shareCard({ puzzleNumber: puzNum, state, url: SHARE_URL, title:game.practice?'Links '+game.kind+' · '+game.size+' holes ·':'Links' });
   $("share-text").textContent=shared.slice(0,shared.lastIndexOf('https://')).trimEnd()+
-    '\n'+helpLabel(state)+' · '+courses[game.theme].name+'\n\n'+SHARE_URL+challengeUrl(game.url,state);
+    '\n'+helpLabel(state)+' · '+courses[game.theme].name+'\n\n'+SHARE_URL+challengeUrl(game.url.split('&match=')[0],state);
   prepareShareImage(state, puzNum);
   if(!game.practice) startCountdown();
   panel.classList.toggle("arriving", arrival && !reducedMotion());
@@ -384,7 +385,7 @@ function celebrateWin(state,dist,geo,puzNum) {
   stage.hidden=false;
   document.body.classList.toggle("eagle",diff<=-2);
   document.body.classList.add("celebrating");
-  finishTimer=window.setTimeout(closeFinish,quick()?520:diff<=-2?2450:1800);
+  finishTimer=window.setTimeout(closeFinish,quick()?550:diff<=-2?1250:1000);
 }
 
 /* ---------- main ---------- */
@@ -401,6 +402,7 @@ async function main() {
 
   try { soundEnabled = localStorage.getItem("links-pan-sound") === "on"; } catch {}
   const renderSound = () => {
+    if(game)configureSound(soundEnabled,game.theme);
     $("sound-btn").textContent = soundEnabled ? "Sound on" : "Sound off";
     $("sound-btn").setAttribute("aria-pressed", String(soundEnabled));
   };
@@ -411,6 +413,7 @@ async function main() {
     renderSound();
   });
   wireDialog("rounds",null,"rounds-close");
+  wireDialog("challenge","challenge-tab","challenge-close");
   const pace=$("quick-mode");
   pace.checked=!!get("links-pace").quick;
   const applyPace=()=>document.documentElement.classList.toggle("quick",pace.checked);
@@ -430,8 +433,8 @@ async function main() {
   document.addEventListener("keydown",ev=>{if(celebrating&&ev.key==="Escape") closeFinish()});
 
   const [shots,layout,curated,schedule,extra] = await Promise.all([
-    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json?v=glade"].map(url=>fetch(url).then(r=>r.json())),
-    fetch("./phrases.txt?v=glade").then(r=>r.text())
+    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json?v=match1"].map(url=>fetch(url).then(r=>r.json())),
+    fetch("./phrases.txt?v=match1").then(r=>r.text())
   ]);
   const today=pacificDateString();
   game=session(schedule,today);
@@ -506,6 +509,7 @@ async function main() {
     persist();
   }
   if(Number.isInteger(store.theme)&&courses[store.theme]&&(!practice||state.strokes>0||state.holed))game.theme=geo.theme=store.theme;
+  renderSound();
   updateClub(game);
   if(!practice&&todayDate!==today){ $("new-day").textContent="Return to today’s hole →"; $("new-day").hidden=false; }
   $("rule").textContent = `${cap(state.tee)} to ${cap(state.hole)}`;
@@ -528,7 +532,8 @@ async function main() {
   const render = (justPlayed = false) => {
     dist = routeDistances(state, course);
 
-    renderGreen(state, course);
+    if(state.holed)$("green-guide").hidden=true;
+    else renderGreen(state, course);
     renderShot(state, dist, course);
     renderCaddie(state, course, dist);
     renderActions(state, dist);
@@ -555,7 +560,10 @@ async function main() {
   window.visualViewport?.addEventListener("resize", fitBoard);
   window.addEventListener("resize", fitBoard);
   render();
-  if (state.holed) renderEnd(state, puzNum);
+  if (state.holed) {
+    renderEnd(state, puzNum);
+    if(game.match && !$("round-final").hidden)$("round-final").scrollIntoView({block:"nearest"});
+  }
 
   let pendingShot = null;
   const clearWarning = () => { pendingShot = null; $("shot-warning").hidden = true; };

@@ -170,3 +170,35 @@ assert.equal(stats.cups[0].score,-14);
 assert.equal(career(week,'2026-12-26').cups.length,0);
 assert.equal(courses.length,9);
 console.log('Six formats, route variety, challenges, handicap and Sunday cup passed.');
+
+import {encodeCard,parseCard,verdict} from '../panorama/matches.js';
+const player='123456789abc',peer='abcdef123456';
+const encoded=encodeCard(player,[mine,{...mine,hints:1},{...mine,strokes:4}]);
+assert.equal(encoded,'123456789abc.2s.2a.4s');
+assert.deepEqual(parseCard(encoded,peer),[
+  {strokes:2,assist:false},{strokes:2,assist:true},{strokes:4,assist:false}
+]);
+assert.equal(parseCard(encoded,player),null);
+for(const card of ['0s.1s.2s','2s.3a','2s.3a.4s.5a','2s.-3a.4s','2s.3a.<img>']){
+  assert.equal(parseCard(player+'.'+card,peer),null);
+}
+assert.equal(verdict(7,7),'All square');
+assert.equal(verdict(7,8),'You win by 1 stroke');
+assert.equal(verdict(9,7),'Friend wins by 2 strokes');
+for(const pro of [true,false]){
+  const regular=mode(3,pro), match={...regular,match:player};
+  const keys=new Set();
+  for(let round=1;round<=72;round++)for(let n=1;n<=3;n++){
+    const key=roundKey(match,round,n);
+    keys.add(key);
+    assert.notEqual(key,roundKey(regular,round,n));
+    assert.notEqual(key,roundKey({...match,match:peer},round,n));
+    assert.equal(roundKey({...match,home:true},round,n),roundKey(regular,round,n));
+    assert.equal(roundSpec(schedule,regular,round,n),roundSpec(schedule,match,round,n));
+    const url=new URLSearchParams(roundUrl(match,round,n));
+    assert.equal(url.get('match'),player);
+    assert.equal(url.get('pro')==='1',pro);
+  }
+  assert.equal(keys.size,216);
+}
+console.log('Three-hole challenge layouts, separate saves, score exchange and comparisons passed.');

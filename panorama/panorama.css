@@ -431,3 +431,29 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
  .map.putting .next-leg{visibility:hidden}
 }
 @keyframes appear{from{opacity:0}to{opacity:1}}
+
+.camera{position:relative;grid-area:1/1;width:100%;aspect-ratio:3/2;transform-origin:0 0}
+.camera>svg{display:block;width:100%;height:auto}
+.putting .camera{will-change:transform}
+.putting .camera svg *{animation-play-state:paused!important}
+.putting .markers{transition:none}
+.putt-ball{position:absolute;width:5.1282%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 28%,#eef6ee 53%,#afc9c4 82%);box-shadow:inset 0 0 0 1px #245e42,1px 3px 3px #123f2855;will-change:transform;pointer-events:none}
+
+.modes{gap:clamp(6px,3vw,22px)}
+.modes>*{white-space:nowrap}
+.match-kicker{letter-spacing:1.4px;font:800 11px var(--body);color:var(--course-ink)}
+#challenge-title{margin:8px 0 12px}
+#challenge .past-round{font-weight:700}
+.match-actions{text-align:center;font:600 14px/1.4 var(--body);color:var(--course-ink);margin:8px 0}
+.match-actions .match-send{background:var(--course-ink);color:#fffbed;border:none;width:100%;cursor:pointer}
+#invite .match-send{display:inline-block;width:auto;margin:2px 5px;padding:10px 18px;border-radius:30px;font-size:14px}
+.match-copy{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--course-ink);font:700 14px var(--body);padding:12px;cursor:pointer}
+.match-actions input{width:100%;font-size:16px}
+.match-actions small,#round-final small{display:block;line-height:1.45}
+#round-final .match-card{width:100%;border-collapse:collapse;margin:12px auto;font-variant-numeric:tabular-nums;font-size:16px}
+.match-card :is(th,td){padding:9px 4px;border-bottom:1px solid #b9c6aa;text-align:center}
+.match-card thead{font-size:12px;color:#526858}
+.match-card tr>:first-child{text-align:left}
+.match-card tr>:last-child{font-weight:800;background:#e3edcf}
+.aiming #invite{display:none}
+@media(max-width:365px){.modes{gap:5px}.modes>*{font-size:12px;padding-inline:2px}}

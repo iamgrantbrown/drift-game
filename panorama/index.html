@@ -16,13 +16,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b7440'/%3E%3Crect x='14' y='6' width='2' height='18' fill='%23fbfbf7'/%3E%3Cpath d='M16 6 L26 10 L16 14 Z' fill='%23d8402b'/%3E%3Ccircle cx='15' cy='25' r='3' fill='%23fbfbf7'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="../css/links.css?v=20260904h">
-  <link rel="stylesheet" href="./panorama.css?v=glade">
+  <link rel="stylesheet" href="./panorama.css?v=match1">
   </head>
 <body>
   <main class="course">
 <header class="top"><h1><svg viewBox="0 0 48 52" width="45" height="48" aria-hidden="true"><ellipse cx="21" cy="41" rx="20" ry="7" fill="#68a350"/><ellipse cx="20" cy="40" rx="7" ry="3" fill="#103f32"/><path d="M20 40V3" stroke="#163f32" stroke-width="2.8"/><path d="M21 4C30 0 35 13 47 7L42 16 46 24C34 29 29 16 21 21Z" fill="#ea512e"/><circle cx="9" cy="36" r="4" fill="white" stroke="#103f32"/></svg>Links</h1><span class="tagline">Daily word golf</span><div class="club-tools"><button id="scorebook-btn" type="button" aria-label="Open scorebook"><span id="streak">Scorebook</span></button><button id="sound-btn" type="button" aria-pressed="false">Sound off</button><button id="howto-btn" type="button" aria-label="How to play">?</button></div></header>
 <div class="spread">
-<nav class="modes" aria-label="Game mode"><a id="daily-tab" href="./">Daily</a><button type="button" id="tour-tab">Play a round</button><button id="archive-btn" type="button">Archive</button></nav>
+<nav class="modes" aria-label="Game mode"><a id="daily-tab" href="./">Daily</a><button type="button" id="tour-tab">Play a round</button><button type="button" id="challenge-tab">Challenge</button><button id="archive-btn" type="button">Archive</button></nav>
 <a class="go" href="./" id="new-day" hidden>Today’s hole is ready →</a>
 <p id="storage-note" hidden>Browser storage is unavailable. Keep this page open to keep playing.</p>
 <div class="heading"><span id="location"></span><span class="event"><span id="level"></span><span id="hole-num"></span></span><h2 class="rule" id="rule"></h2></div>
@@ -46,6 +46,7 @@
 </div>
 <div class="sheet">
 <div id="tour-bar" hidden></div>
+<div class="match-actions" id="invite" hidden></div>
 <p id="intro">New to Links? <button id="teach" type="button">Try two guided shots</button></p>
 <div id="trail" class="trail" aria-label="Shots played"></div>
 <details class="green-guide" id="green-guide">
@@ -76,9 +77,9 @@
       <details class="text-card"><summary>Text version</summary><pre class="share-card" id="share-text"></pre></details>
       <button type="button" class="share-btn" id="share-btn">Share scorecard</button>
       <button type="button" class="replay-btn" id="download-card">Save image</button>
-      <button type="button" class="replay-btn" id="copy-card">Copy challenge</button>
+      <button type="button" class="replay-btn" id="copy-card">Copy hole link</button>
       <button type="button" class="replay-btn" id="replay-btn">Watch that again</button>
-      <small class="vs-note">Copy challenge to compare scores with a friend after they play.</small>
+      <small class="vs-note">Copy this hole to compare one score. Choose Challenge to play three.</small>
       <details id="feedback" hidden>
         <summary>How did the three holes feel?</summary>
         <label>Which shot felt best?<input id="best-moment" maxlength="240" autocomplete="off"></label>
@@ -115,6 +116,16 @@
     <select id="venue"></select>
     <small>Each format saves your place. Bonus courses unlock after 3 and 9 finishes.</small>
   </dialog>
+  <dialog class="howto" id="challenge" aria-labelledby="challenge-title">
+    <button id="challenge-close" type="button" class="dialog-close" aria-label="Close challenge">×</button>
+    <small class="match-kicker">HEAD TO HEAD · 3 HOLES</small>
+    <h2 id="challenge-title">Challenge a friend</h2>
+    <p>Play the same three holes. Fewest total strokes wins. The card marks any help you use.</p>
+    <div id="last-match"></div>
+    <a class="go" id="start-match" href="?play=match">Start a new challenge →</a>
+    <p>Invite a friend at the tee or send your scores after the third hole. Exchange score links to compare. Open replies in the browser you played in.</p>
+    <small>Casual rules with free undo and caddie help. For a tougher match, finish a three-hole Championship round and share it.</small>
+  </dialog>
   <dialog id="scorebook" class="howto scorebook" aria-labelledby="scorebook-title"><button id="scorebook-close" class="dialog-close" type="button" aria-label="Close scorebook">×</button><h2 id="scorebook-title">Your scorebook</h2><p class="scorebook-note">Your finished rounds, kept on this browser.</p><div id="scorebook-content"></div></dialog>
 <dialog class="howto" id="suggestions-modal" aria-labelledby="suggestions-title">
   <button class="dialog-close" id="suggestions-close" type="button" aria-label="Close">×</button>
@@ -123,6 +134,6 @@
   <pre id="suggestions"></pre>
   <button class="primary" id="copy-suggestions">Copy phrases</button>
 </dialog>
-<script type="module" src="./play.js?v=glade"></script>
+<script type="module" src="./play.js?v=match1"></script>
 </body>
 </html>

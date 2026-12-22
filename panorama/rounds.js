@@ -1,16 +1,17 @@
-import {relative,helpLabel,cupWeek} from './season.js?v=glade';
+import {relative,helpLabel,cupWeek} from './season.js?v=match1';
 
 export const formats = [3,9,18];
 export function mode(size,pro) {
   return {size,pro,kind:pro?'Championship':'Casual',id:(pro?'pro':'casual')+size};
 }
 export function roundKey(format,round,n){
+  if(format.match&&!format.home)return 'match:'+format.id+':'+format.match+':'+round+':'+n;
   const series=format.id==='casual18'?'practice':'tour:'+format.id;
   return series+':'+round+':'+n;
 }
 export function roundUrl(format,round,n){
   const length=format.size===18?'':'&length='+format.size;
-  return '?round='+round+'&hole='+n+length+(format.pro?'&pro=1':'');
+  return '?round='+round+'&hole='+n+length+(format.pro?'&pro=1':'')+(format.match?'&match='+format.match:'');
 }
 // Short rounds use intact stretches of different courses. All 216 practice
 // puzzles are playable in each format before a layout repeats.

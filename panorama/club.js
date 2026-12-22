@@ -1,7 +1,8 @@
-import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js?v=glade';
+import {enterMatch,matchUI} from './matches.js?v=match1';
+import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js?v=match1';
 import { pacificDateString, yesterdayDateString, daysBetween } from '../js/calendar.js?v=20260904h';
-import {mode,formats,roundKey,roundUrl,roundSpec,tourInfo,career,isSolo} from './rounds.js?v=glade';
-import { courses } from './vistas.js?v=glade';
+import {mode,formats,roundKey,roundUrl,roundSpec,tourInfo,career,isSolo} from './rounds.js?v=match1';
+import { courses } from './vistas.js?v=match1';
 
 const el=id=>document.getElementById(id);
 const prefix='links-pan-v1:';
@@ -35,7 +36,7 @@ function current(f){
   const round=Number(get(seriesKey(f)).round)||1;
   return tourInfo(f,round,read);
 }
-const nextUrl=t=>t.next?roundUrl(t,t.round,t.next):roundUrl(t,t.round+1,1);
+const nextUrl=t=>t.next?roundUrl(t,t.round,t.next):t.match?'?play=match':roundUrl(t,t.round+1,1);
 export function session(schedule,today){
   const params=new URLSearchParams(location.search);
   let round=Number(params.get('round')), n=Number(params.get('hole'));
@@ -48,6 +49,8 @@ export function session(schedule,today){
     n=t.next||1;
     history.replaceState(null,'',roundUrl(f,round,n));
   }
+  const match=enterMatch(params,f,round,n,{read,get,put});
+  if(match)({f,round,n}=match);
   const practice=Number.isSafeInteger(round)&&round>0&&round<1000000&&n>=1&&n<=f.size&&Number.isInteger(n);
   if(!practice)f=mode(18,false);
   const date=params.get('date');
@@ -56,7 +59,7 @@ export function session(schedule,today){
   const sequence=[0,2,4,1,5,3,6];
   const index=practice?(round-1)*f.size+n-1:daysBetween('2026-12-21',day);
   const preferred=get('links-venue').theme;
-  const theme=practice && ((preferred===7&&count>=3)||(preferred===8&&count>=9))?preferred:
+  const theme=practice && !match && ((preferred===7&&count>=3)||(preferred===8&&count>=9))?preferred:
     sequence[((index+(practice&&f.pro?3:0))%7+7)%7];
   return {...f,practice,round,n,day,theme,key:practice?roundKey(f,round,n):day,
     spec:practice?roundSpec(schedule,f,round,n):null,
@@ -118,27 +121,29 @@ export function updateClub(game){
   const {practice,round,n,day,theme,size,kind}=game;
   const course=courses[theme];
   document.documentElement.style.setProperty('--course-ink',course.accent);
-  if(practice){
+  if(practice&&!game.match){
     put('links-format',{size,pro:game.pro});
     if(round>=(get(seriesKey(game)).round||1))put(seriesKey(game),{round});
   }
   const tour=practice?tourInfo(game,round,read):current(selected());
   const next=nextUrl(tour);
   el('daily-tab').classList.toggle('active',!practice);
-  el('tour-tab').classList.toggle('active',practice);
-  el('tour-tab').textContent=practice?(game.pro?'Championship':'Casual')+' · '+n+'/'+size:'Play a round';
+  el('tour-tab').classList.toggle('active',practice&&!game.match);
+  el('challenge-tab').classList.toggle('active',!!game.match);
+  el('tour-tab').textContent=practice&&!game.match?(game.pro?'Pro':'Casual')+' · '+n+'/'+size:'Rounds';
   el('tour-tab').onclick=()=>el('rounds').showModal();
   el('daily-tab').textContent=!practice&&day===today?'Daily':'Today';
-  el('hole-num').textContent=practice?'Round '+round+' · '+tour.score:dateTitle(day);
+  el('hole-num').textContent=game.match?n+'/3 · '+kind:practice?'Round '+round+' · '+tour.score:dateTitle(day);
   el('location').textContent=course.name;
   el('streak').textContent=stats.streak?'Scorebook · '+stats.streak+'d':'Scorebook';
   el('tour-bar').hidden=!practice;
-  el('tour-bar').innerHTML=practice?`<button type="button" id="tour-open">Round ${round} · ${tour.done}/${size} played <b>${tour.score}</b> · View card ↗</button>`:'';
+  el('tour-bar').innerHTML=practice?`<button type="button" id="tour-open">${game.match?'Challenge':'Round '+round} · ${tour.done}/${size} played <b>${tour.score}</b> · View card ↗</button>`:'';
   el('tour-open')?.addEventListener('click',()=>el('scorebook').showModal());
   const nextButton=el('next-hole');
   nextButton.href=next;
   nextButton.textContent=practice?(tour.next?'Play hole '+tour.next+' →':'Play another '+size+' →'):
     (tour.done&&tour.next?'Continue round · '+tour.next+'/'+tour.size+' →':'Play another hole →');
+  if(game.match&&!tour.next)nextButton.textContent='New challenge →';
   el('next-caption').textContent=practice?(tour.next?`${kind} · ${tour.strokes} shots · ${tour.score} through ${tour.done}`:'Round complete · '+tour.strokes+' shots · '+tour.score):
     tour.kind+' · '+tour.size+' holes · Your daily score is safe';
   el('back-daily').hidden=!practice&&day===today;
@@ -149,19 +154,20 @@ export function updateClub(game){
   const id=game.id==='casual18'?String(round):game.id+'-'+round;
   const diff=tour.strokes-tour.par;
   const prev=Object.entries(recent).filter(([k,h])=>k!==id&&h.size===size&&h.pro===game.pro&&h.solo===size);
-  if(practice){
+  if(practice&&!game.match){
     recent[id]={count:tour.done,score:tour.score,next:tour.next||size,size,pro:game.pro,round,diff,solo};
     put('links-pan-history',recent);
   }
   if(practice&&!tour.next){
-    const record=solo===size && prev.every(([,h])=>diff<h.diff);
+    const record=!game.match && solo===size && prev.every(([,h])=>diff<h.diff);
     el('round-final').innerHTML=`<small>${kind} · ${size} HOLES COMPLETE</small><h3>${tour.strokes} shots · ${tour.score}</h3>
       <p>Par ${tour.par} · ${tour.holes.filter(h=>h.par-h.strokes===1).length} birdies · ${tour.holes.filter(h=>h.par-h.strokes>=2).length} eagles · ${solo} solo</p>
       ${record?'<b>★ Personal best</b>':''}${grid(tour)}`;
   }
+  matchUI(game,tour,{read,get,put});
   const {week,played,score}=cupWeek(today,rounds);
   if(!practice&&day===week[6].date) el('hole-num').textContent='Cup finale';
-  el('feedback').hidden=!practice||size!==3||!!tour.next;
+  el('feedback').hidden=!!game.match||!practice||size!==3||!!tour.next;
   const title=played===7?'★ Sunday cup won':week[6].date===today?'Sunday finale':'Weekly cup';
   const cup=`<div class="cup-heading"><span>${title}</span><span>${played}/7 · ${relative(score)}</span></div>
    <div class="week">${week.map(({date,round:r})=>{

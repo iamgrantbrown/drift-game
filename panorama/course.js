@@ -1,4 +1,4 @@
-import { courses, horizons, landmarks, plants, weather } from './vistas.js?v=glade';
+import { courses, horizons, landmarks, plants, weather } from './vistas.js?v=match1';
 function hashSeed(s) {
   let h = 2166136261;
   for (const ch of s) h = (h ^ ch.charCodeAt(0)) * 16777619;
@@ -106,7 +106,6 @@ function landscape(g) {
     <radialGradient id="pearl" cx=".3" cy=".24" r=".78"><stop stop-color="white"/><stop offset=".62" stop-color="#fffef4"/><stop offset="1" stop-color="#a2b7af"/></radialGradient>
     <pattern id="cut" width="46" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><rect width="23" height="50" fill="#368b3a" opacity=".22"/></pattern>
     <g id="fir0">${plant||tree('#78ae4d','#2e834f','#145440')}</g><g id="fir1">${plant||tree('#439257','#14664b','#083f39')}</g>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
   ${horizons[theme]||`<g transform="scale(1 .77)">${panorama}</g>`}
   <path d="M0 98Q86 78 170 87T390 79V260H0Z" fill="url(#meadow)"/>
@@ -130,7 +129,7 @@ function landscape(g) {
   <path class="cloud-shade" d="M-40 120Q50 99 123 135T315 144Q373 171 310 178T132 168Q36 168-40 142Z" fill="#083854"/>
   ${theme===6||theme===8?'<rect width="390" height="260" fill="#11224f" opacity=".32"/>':''}
   ${weather(theme)}
-  <rect width="390" height="260" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/>`;
+`;
 }
 
 export function renderMap(g,stops,{tee,hole,holed,overlay=false}) {

@@ -1,48 +1,100 @@
-// Short sound envelopes scheduled on the same timeline as ball contact.
-let context,voices=[];
-export function shotSound(enabled,lie,launch,landing,putt){
-  if(!enabled)return;
-  try {
+// Original ElevenLabs sound effects for Links, trimmed and levelled locally.
+// Only download the current landscape and three contacts when sound is enabled.
+let context, enabled=false, landscape, bed, loading;
+const samples=new Map(), effects=new Set();
+const audible=()=>enabled && !document.hidden;
+function load(name){
+  if(!samples.has(name)){
+    samples.set(name,fetch(new URL('./audio/'+name+'.mp3',import.meta.url))
+      .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
+      .then(bytes=>context.decodeAudioData(bytes))
+      .catch(()=>{samples.delete(name);return null}));
+  }
+  return samples.get(name);
+}
+function source(buffer,volume,filter){
+  const voice=context.createBufferSource(), gain=context.createGain();
+  voice.buffer=buffer;
+  gain.gain.value=volume;
+  if(filter){voice.connect(filter);filter.connect(gain)}
+  else voice.connect(gain);
+  gain.connect(context.destination);
+  return {voice,gain:gain.gain};
+}
+function hush(){
+  loading=null;
+  if(bed){bed.stop();bed=null}
+  for(const voice of effects)voice.stop();
+  effects.clear();
+}
+function wake(){
+  if(!audible())return;
+  try{
     context??=new (window.AudioContext||window.webkitAudioContext)();
-    context.resume().catch(()=>{});
-    const now=context.currentTime;
-    for(const v of voices){try{v.stop(now)}catch{}}
-    voices=[];
-    function note(from,to,offset,duration,volume,type='sine'){
-      const start=now+offset, voice=context.createOscillator(),gain=context.createGain();
-      voice.type=type;
-      voice.frequency.setValueAtTime(from,start);
-      voice.frequency.exponentialRampToValueAtTime(to,start+duration);
-      gain.gain.setValueAtTime(.0001,start);
-      gain.gain.exponentialRampToValueAtTime(volume,start+.005);
-      gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-      voice.connect(gain);gain.connect(context.destination);
-      voice.start(start);voice.stop(start+duration+.01);voices.push(voice);
+    if(context.state!=='running')context.resume().catch(()=>{});
+    if(bed||loading)return;
+    const name=loading=landscape;
+    for(const fx of ['drive','putt','cup'])load(fx);
+    load(name).then(buffer=>{
+      if(loading!==name)return;
+      loading=null;
+      if(!buffer||!audible()||bed)return;
+      const {voice,gain}=source(buffer,0);
+      bed=voice;
+      voice.loop=true;
+      gain.setValueAtTime(0,context.currentTime);
+      gain.linearRampToValueAtTime(name==='breeze' ? .42 : .29,context.currentTime+.55);
+      voice.start(0,Math.random()*buffer.duration);
+    });
+  }catch{/* Sound is optional on older browsers. */}
+}
+export function configureSound(on,theme){
+  const next=[3,4,6,8].includes(theme)?'breeze':[1,2,7].includes(theme)?'garden':'morning';
+  if(!on||landscape!==next)hush();
+  enabled=on;
+  landscape=next;
+  wake();
+}
+// Mobile browsers can suspend audio until the first gesture on a new hole.
+for(const event of ['pointerdown','touchend','keydown','pageshow'])
+  window.addEventListener(event,wake,{passive:true});
+window.addEventListener('pagehide',hush);
+document.addEventListener('visibilitychange',()=>document.hidden?hush():wake());
+
+export function shotSound(on,lie,launch,landing,putt){
+  if(!on||!audible())return;
+  wake();
+  if(!context)return;
+  const start=context.currentTime;
+  function play(voice,time){
+    voice.onended=()=>effects.delete(voice);
+    effects.add(voice);
+    voice.start(time);
+  }
+  function contact(name,offset,volume){
+    load(name).then(buffer=>{
+      const when=start+offset;
+      if(!buffer||!audible()||context.currentTime>when+.10)return;
+      const {voice}=source(buffer,volume);
+      voice.playbackRate.value=.97+Math.random()*.06;
+      play(voice,when);
+    });
+  }
+  function brush(offset,duration,frequency,level,attack=.015){
+    const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*duration),context.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++){
+      const t=i/data.length;
+      data[i]=(Math.random()*2-1)*(t<attack?t/attack:((1-t)/(1-attack))**2);
     }
-    function noise(offset,duration,cut,level){
-      const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*duration),context.sampleRate);
-      const data=buffer.getChannelData(0);
-      for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length)**3*level;
-      const voice=context.createBufferSource(),filter=context.createBiquadFilter();
-      voice.buffer=buffer;filter.frequency.value=cut;
-      voice.connect(filter);filter.connect(context.destination);
-      voice.start(now+offset);voices.push(voice);
-    }
-    noise(launch,putt ? .03 : .09,5100,.17);
-    note(putt?790:1290,320,launch,.065,.1,'triangle');
-    note(351,98,launch,.082,.085);
-    if(lie==='holed'){
-      note(1180,860,landing,.12,.085);
-      note(730,320,landing+.035,.19,.16,'triangle');
-      note(570,290,landing+.101,.12,.1);
-      [660,830,990,1320].forEach((f,i)=>note(f,f,landing+.26+i*.104,.39,.055));
-    }else if(lie==='water'){
-      noise(landing,.33,2300,.22);
-      for(let i=0;i<5;i++)note(208+i*90,340+i*152,landing+i*.038,.13,.048);
-    }else{
-      noise(landing,lie==='bunker' ? .24 : .11,lie==='bunker'?3800:1250,.2);
-      note(220,83,landing,.127,.125);
-      if(lie==='green')note(302,111,landing+.11,.11,.06);
-    }
-  }catch{ /* Audio playback is optional. */ }
+    const filter=context.createBiquadFilter();
+    filter.frequency.value=frequency;
+    play(source(buffer,level,filter).voice,start+offset);
+  }
+  if(!putt&&launch>.05)brush(0,launch*1.3,1250,.14,.68);
+  contact(putt?'putt':'drive',launch,putt ? .55 : .73);
+  if(lie==='holed')contact('cup',landing,.78);
+  else if(lie==='water')brush(landing,.38,2400,.28,.09);
+  else if(lie==='bunker')brush(landing,.21,3400,.19);
+  else brush(landing,.14,590,.18);
 }
