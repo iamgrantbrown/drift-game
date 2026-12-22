@@ -1,3 +1,5 @@
+import { familiar } from './familiar.js?v=club2';
+import { meanings } from './meanings.js?v=club2';
 import { buildCourse, distances } from '../js/links-game.js?v=20260904h';
 import { daysBetween, yesterdayDateString } from '../js/calendar.js?v=20260904h';
 
@@ -29,30 +31,76 @@ export function dailyHole(schedule,date) {
   const i=daysBetween(schedule.epoch,date);
   return schedule.daily[((i%schedule.daily.length)+schedule.daily.length)%schedule.daily.length];
 }
-// Prefer familiar, family-friendly routes when offering help. Other known routes still play.
-const avoid=new Set('war gun knife prison bomb crime jail drug hate evil blood stupid hell attack weapon army'.split(' '));
-export function bestLines(course,spec,limit=4) {
-  const d=distances(course,spec.hole), out=[];
-  function visit(path, cap) {
-    const here=path.at(-1);
-    if(d.get(here)===0){out.push(path);return}
-    for(const next of course.from(here).keys()){
-      if(avoid.has(next)||d.get(next)!==d.get(here)-1)continue;
-      visit([...path,next],path.length===1?Math.min(cap,out.length+1):cap);
-      if(out.length>=cap)break;
-    }
-  }
-  visit([spec.tee],limit);
-  return out;
+// Evaluate every phrase in a shortest route, including the automatic finish.
+// Since the distance decreases at every step, each suffix can be scored once.
+const avoid = new Set('war gun knife prison bomb crime jail drug hate evil blood stupid hell attack weapon army'.split(' '));
+const everyday = new Set(['rock music','music room','room service','classroom','room key','school bus','bus stop','dog food','ice cream','coffee shop','big deal','big game','big picture']);
+function cost(phrase,word) {
+  if (avoid.has(word)) return 10000;
+  if (everyday.has(phrase)) return 0;
+  if (familiar.has(phrase)) return 1;
+  return meanings.has(phrase) ? 20 : 30;
 }
-export function tip(state,course,fallback){
-  if(state.holed)return null;
-  const here=state.path.at(-1), d=distances(course,state.hole,state.path);
-  const possible=[...course.from(here).keys()].filter(w=>d.has(w)&&!avoid.has(w));
-  const shortest=Math.min(...possible.map(w=>d.get(w)));
-  if(!possible.length||!fallback||fallback.after<shortest)return fallback;
-  const word=possible.filter(w=>d.get(w)===shortest).sort((a,b)=>course.from(b).size-course.from(a).size)[0];
-  return {word,phrase:course.shot(here,word),after:shortest};
+function rankedRoutes(course, here, hole, dist) {
+  const cache = new Map();
+  function options(from) {
+    const routes=[];
+    for (const [word,phrase] of course.from(from)) {
+      if (dist.get(word)!==dist.get(from)-1) continue;
+      const tail=best(word);
+      if (!tail) continue;
+      routes.push({path:[from,...tail.path],score:cost(phrase,word)+tail.score});
+    }
+    return routes.sort((a,b)=>a.score-b.score || a.path[1].length-b.path[1].length ||
+      (a.path[1]<b.path[1]?-1:1));
+  }
+  function best(word) {
+    if (!cache.has(word)) {
+      const finish=course.shot(word,hole);
+      cache.set(word,finish ? {path:[word],score:cost(finish,hole)} : options(word)[0]);
+    }
+    return cache.get(word);
+  }
+  if (!dist.has(here) || dist.get(here)===0) return [];
+  return options(here);
+}
+
+export function bestLines(course,spec,limit=4) {
+  const d=distances(course,spec.hole);
+  return rankedRoutes(course,spec.tee,spec.hole,d)
+    .filter(r=>r.score<10000).slice(0,limit).map(r=>r.path);
+}
+
+export function tip(state,course) {
+  if (state.holed) return null;
+  const here=state.path.at(-1), direct=course.shot(here,state.hole);
+  if (direct) return {word:state.hole,phrase:direct,after:0};
+  const d=distances(course,state.hole,state.path.slice(0,-1));
+  const route=rankedRoutes(course,here,state.hole,d)[0];
+  if (!route) return null;
+  const word=route.path[1];
+  return {word, phrase:course.shot(here,word), after:d.get(word),
+    finish:course.shot(word,state.hole)};
+}
+
+export function revealMeaning(shot) {
+  if (!shot) return '';
+  const phrase = !familiar.has(shot.finish) && meanings.has(shot.finish) ? shot.finish : shot.phrase;
+  return meanings.has(phrase) ? (phrase===shot.phrase?'':phrase+' · ')+meanings.get(phrase) : '';
+}
+
+// Keep completed cards and real shots when a scheduled hole changes. A stale
+// opening hint alone should never strand someone on a retired hole.
+export function resumeSpec(scheduled, saved, course) {
+  if (!saved?.holed && !(saved?.strokes>0)) return scheduled;
+  if (!/^[a-z]+\|[a-z]+$/.test(saved.hole) || !Array.isArray(saved.path)) return scheduled;
+  const [tee,hole]=saved.hole.split('|');
+  if (saved.path[0]!==tee || !course.next.has(tee) || !Number.isInteger(saved.par)) return scheduled;
+  return {tee,hole,par:saved.par};
+}
+
+export function archiveSpec(schedule, original) {
+  return schedule.archive[original.tee+' '+original.hole] ?? original;
 }
 
 export function cupWeek(today,rounds) {
@@ -83,17 +131,4 @@ export function dailyStats(rounds,today){
   const recent=past.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
   const average=recent.length?recent.reduce((n,r)=>n+r.strokes-r.par,0)/recent.length:null;
   return {count:past.length,streak,total,birdies,rate:past.length?Math.round(birdies*100/past.length):0,average};
-}
-
-// A new opening can bypass an old hole. Preserve its published length, allowing
-// other additions whenever they don't shorten the route. Never remove old edges.
-export function archiveCourse(base,expanded,spec) {
-  if(distances(expanded,spec.hole).get(spec.tee)===spec.par-1)return expanded;
-  const original=buildCourse(base);
-  const after=distances(expanded,spec.hole,[spec.tee]);
-  for(const next of expanded.from(spec.tee).keys()){
-    if(!original.shot(spec.tee,next)&&after.get(next)<spec.par-2)
-      expanded.from(spec.tee).delete(next);
-  }
-  return distances(expanded,spec.hole).get(spec.tee)===spec.par-1?expanded:original;
 }

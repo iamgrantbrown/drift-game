@@ -1,4 +1,4 @@
-import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js';
+import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js?v=club2';
 import { pacificDateString, yesterdayDateString, daysBetween } from '../js/calendar.js?v=20260904h';
 import { courses } from './vistas.js';
 
@@ -36,7 +36,13 @@ export function tourInfo(round) {
 }
 export function session(schedule,today){
   const params=new URLSearchParams(location.search);
-  const round=Number(params.get('round')), n=Number(params.get('hole'));
+  let round=Number(params.get('round')), n=Number(params.get('hole'));
+  if(params.get('play')==='practice'){
+    const tour=currentTour();
+    round=tour.next?tour.round:tour.round+1;
+    n=tour.next||1;
+    history.replaceState(null,'',roundUrl(round,n));
+  }
   const index=Number.isSafeInteger(round)&&round>0&&round<1000000&&(n>=1&&n<=18&&Number.isInteger(n))?
     (round-1)%schedule.practice.length:-1;
   const practice=index>=0;
@@ -113,7 +119,7 @@ export function updateClub(game){
 export function routesPanel(s,course){
   const route=words=>words.map(w=>w.toUpperCase()).join(' → ');
   const lines=bestLines(course,s).filter(line=>line.join()!==s.path.join()).slice(0,3);
-  el('journey').textContent=route([...s.path,s.hole]);
+  el('journey').textContent=route(s.path.at(-1)===s.hole?s.path:[...s.path,s.hole]);
   el('other-routes').hidden=!lines.length;
   el('alternatives').replaceChildren(...lines.map(line=>{
     const p=document.createElement('p');p.textContent=route([...line,s.hole]);return p;

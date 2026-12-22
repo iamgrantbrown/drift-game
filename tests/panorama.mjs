@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildSeason,archiveCourse,cupWeek,tip,bestLines,clue,helpLabel,dailyStats,dailyHole,validDate} from '../panorama/season.js';
-import {buildCourse, distances,holeFromSpec,play,bestShot} from '../js/links-game.js';
+import {familiar} from '../panorama/familiar.js';
+import {meanings} from '../panorama/meanings.js';
+import {buildSeason,archiveSpec,resumeSpec,cupWeek,tip,revealMeaning,bestLines,clue,helpLabel,dailyStats,dailyHole,validDate} from '../panorama/season.js';
+import {buildCourse, distances,holeFromSpec,play} from '../js/links-game.js';
 import {layoutHole,renderMap,placeStop} from '../panorama/course.js';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const base=JSON.parse(read('data/course.json'));
@@ -52,8 +54,10 @@ for(const round of [schedule.daily,...schedule.practice]){
     assert(count(s.tee)>=3,key);
     let state=holeFromSpec(s);
     for(let j=s.par-1;j>0;j--){
-      const hint=tip(state,course,bestShot(state,course));
+      const hint=tip(state,course);
       assert(hint,key);
+      assert(familiar.has(hint.phrase),hint.phrase);
+      if(hint.finish)assert(familiar.has(hint.finish),hint.finish);
       assert.equal(hint.after,j-1);
       assert(new Set([1,2,3].map(i=>clue(i,hint))).size===3);
       const shot=play(state,hint.word,course);
@@ -77,16 +81,35 @@ for(let theme=0;theme<4;theme++){
 }
 console.log(`${unique.size} unique holes, ${edges} phrases, ${safe}/${total} viable openings, minimum ${100*min}%. All passed.`);
 
-const archive=JSON.parse(read('data/holes.json')).holes;
-const extra=read('panorama/phrases.txt');
-for(const spec of archive) {
-  // Test every existing hole, including the 14 later pulled into rotation.
-  const expanded=buildSeason(base,extra);
-  const preserved=archiveCourse(base,expanded,spec);
-  assert.equal(distances(preserved,spec.hole).get(spec.tee),spec.par-1);
+const archive=['holes','holes-curated'].flatMap(name=>JSON.parse(read('data/'+name+'.json')).holes);
+for(const old of archive) {
+  const spec=archiveSpec(schedule,old);
+  assert.equal(spec.par,old.par);
+  assert.equal(distances(course,spec.hole).get(spec.tee),spec.par-1);
+  assert(!course.shot(spec.tee,spec.hole) && !course.shot(spec.hole,spec.tee));
 }
-const sports={tee:'sports',hole:'bell',par:3};
-assert(archiveCourse(base,buildSeason(base,extra),sports).shot('sports','team'));
+const phrases=new Set([...course.next.values()].flatMap(v=>[...v.values()]));
+for(const p of [...meanings.keys(),...familiar])assert(phrases.has(p),p);
+for(const [tee,hole] of [['big','box'],['hot','plate'],['race','card'],['top','floor'],['team','name'],['back','garden']]){
+  const state=holeFromSpec({tee,hole,par:3});
+  const result=play(state,hole,course);
+  assert(result.holed && result.state.strokes===1);
+  assert.equal(tip(state,course).word,hole);
+  assert(!unique.has(tee+' | '+hole));
+}
+const first=schedule.practice[0][0], saved={hole:'big|box',path:['big'],par:3,caddie:{at:'big',stage:2}};
+assert.equal(resumeSpec(first,saved,course),first);
+for (const extra of [{strokes:1,path:['big','air']},{strokes:2,holed:true,path:['big','air','mail']}]){
+  assert.deepEqual(resumeSpec(first,{...saved,...extra},course),{tee:'big',hole:'box',par:3});
+}
+const testCourse=buildCourse([['big','air'],['air','mail'],['mail','room'],['big','game'],['game','show'],['show','room','showroom']]);
+const testState=holeFromSpec({tee:'big',hole:'room',par:3});
+assert.equal(tip(testState,testCourse).word,'game');
+testCourse.from('big').delete('game');
+assert.match(revealMeaning(tip(testState,testCourse)),/snowboard/);
+assert.equal(tip({...testState,path:['game','big']},testCourse).word,'air');
+assert.equal(tip({...testState,path:['mail','big']},testCourse),null);
+assert(course.shot('sports','team'));
 assert.equal(cupWeek('2026-12-21',rounds).played,1);
 assert.equal(cupWeek('2026-12-20',rounds).played,3);
 for(let i=0;i<schedule.daily.length;i++){

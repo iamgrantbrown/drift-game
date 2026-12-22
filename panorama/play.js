@@ -1,5 +1,6 @@
-import { archiveCourse, tip, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js';
-import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js';
+import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=club2';
+import { meanings } from './meanings.js?v=club2';
+import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=club2';
 import { courses } from './vistas.js';
 import { shotSound } from './sound.js';
 let game, activeCourse;
@@ -10,8 +11,6 @@ import { clubBird, playFinishSound } from "../js/links-delight.js?v=20260904h";
 import {
   CADDIE_STAGES,
   askCaddie,
-  bestShot,
-  buildCourse,
 
   drop,
   undo,
@@ -64,6 +63,7 @@ function setStatus(msg, kind = "") {
 function shotLine(r, state) {
   const phrase = cap(r.phrase);
   const lie = lieOf({ before: r.before, after: r.after }, r.holed);
+  if (r.holed && r.phrase===state.finalPhrase) return phrase+". In the hole!";
   if (lie === "holed") return `${phrase}. ${cap(state.finalPhrase)}. ${cap(scoreName(state.strokes, state.par))}!`;
   if (lie === "water") return `${phrase}. In the water. ${state.undoUsed?"Drop back.":"Use your free undo."}`;
   if (lie === "bunker") return `${phrase}. Into the bunker, ${yardage(r.after)}.`;
@@ -121,7 +121,7 @@ function renderHole(state, dist, geo, puzNum, justPlayed = false, animateWin = f
   $("map").innerHTML = renderMap(geo, stops, { holed: state.holed, tee: state.tee, hole: state.hole, animateWin });
   $("chip-hole").innerHTML = `<span><b>Hole</b>${puzNum}</span><span><b>Par</b>${state.par}</span>`;
   const here = state.path[state.path.length - 1];
-  const d = dist.get(here);
+  const d = dist.get(here)===0 && !state.holed ? 1 : dist.get(here);
   const out = state.holed ? "in" : d === undefined ? "water" : `${d} shot${d===1?"":"s"}`;
   $("chip-score").innerHTML = `<span><b>Strokes</b>${state.strokes}</span><span><b>${state.holed ? "Score" : "Minimum"}</b>${state.holed ? escapeHtml(scoreName(state.strokes, state.par)) : escapeHtml(out)}</span>`;
 }
@@ -199,7 +199,15 @@ function renderCaddie(state, course, dist) {
     return;
   }
   el.hidden = false;
-  el.textContent = `Caddie: ${clue(stage, tip(state,course,bestShot(state,course)))}`;
+  const shot=tip(state,course);
+  el.textContent = clue(stage,shot);
+  const meaning=stage===3 && revealMeaning(shot);
+  if (meaning) {
+    const note=document.createElement("span");
+    note.className="meaning";
+    note.textContent=meaning;
+    el.append(note);
+  }
 }
 
 function renderActions(state, dist) {
@@ -252,7 +260,17 @@ function renderEnd(state, puzNum, { arrival = false } = {}) {
   }
   const fin = document.createElement("li");
   fin.innerHTML = `<span>⛳ <b>${escapeHtml(state.hole)}</b></span><i>${escapeHtml(state.finalPhrase || "")}</i>`;
-  route.appendChild(fin);
+  if (state.path.at(-1)!==state.hole) route.appendChild(fin);
+  const notes=$("route-notes");
+  notes.replaceChildren();
+  for(const phrase of new Set([...state.log.map(e=>e.phrase),state.finalPhrase])){
+    if (!meanings.has(phrase)) continue;
+    const p=document.createElement("p");
+    const b=document.createElement("strong");
+    b.textContent=cap(phrase)+" · ";
+    p.append(b,meanings.get(phrase));
+    notes.append(p);
+  }
   const shared=shareCard({ puzzleNumber: puzNum, state, url: SHARE_URL, title:game.practice?'Links Practice':'Links' });
   $("share-text").textContent=shared.slice(0,shared.lastIndexOf('https://')).trimEnd()+
     '\n'+helpLabel(state)+' · '+courses[game.theme].name+'\n\n'+SHARE_URL+game.url;
@@ -396,8 +414,8 @@ async function main() {
   $("finish-stage").addEventListener("cancel", ev => { ev.preventDefault(); closeFinish(); });
 
   const [shots,layout,curated,schedule,extra] = await Promise.all([
-    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json"].map(url=>fetch(url).then(r=>r.json())),
-    fetch("./phrases.txt").then(r=>r.text())
+    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json?v=club2"].map(url=>fetch(url).then(r=>r.json())),
+    fetch("./phrases.txt?v=club2").then(r=>r.text())
   ]);
   const today=pacificDateString();
   game=session(schedule,today);
@@ -405,18 +423,12 @@ async function main() {
   const k=daysBetween(layout.epoch,todayDate);
   const puzNum=practice?game.n:puzzleNumber(todayDate,layout.epoch);
   let store=get(STORAGE_KEY+":"+game.key);
-  const started=store.strokes>0||store.undoUsed||store.caddie||store.holed;
-  const legacy=started&&!store.edition;
-  // Previously published pars stay intact for the archive and for returning players.
-  let course=legacy?buildCourse(shots):buildSeason(shots,extra);
-  let spec=game.spec??(todayDate<schedule.epoch?selectHole(layout,curated,todayDate,store):dailyHole(schedule,todayDate));
-  if(!practice&&started&&store.hole!==spec.tee+'|'+spec.hole){
-    const saved=[...layout.holes,...curated.holes,...schedule.daily].find(h=>h.tee+'|'+h.hole===store.hole);
-    if(saved)spec=saved;
-  }
-  if(!legacy&&!practice&&todayDate<schedule.epoch){
-    course=archiveCourse(shots,course,spec);
-  }
+  const course=buildSeason(shots,extra);
+  const scheduled=game.spec??(todayDate<schedule.epoch
+    ? archiveSpec(schedule,selectHole(layout,curated,todayDate,{}))
+    : dailyHole(schedule,todayDate));
+  const spec=resumeSpec(scheduled,store,course);
+  const legacy=store.hole===spec.tee+'|'+spec.hole && !store.edition && (store.holed || store.strokes>0);
   activeCourse=course;
   let state={...holeFromSpec(spec,k),date:todayDate,assistVersion:legacy?0:1};
   const checkDay=()=>{
@@ -436,7 +448,7 @@ async function main() {
   const persist = () => {
     store = {
       date: todayDate,
-      edition:legacy?undefined:1,
+      edition:legacy?undefined:2,
       assistVersion:state.assistVersion,
       freeClues:state.freeClues||0,
       readGreen:!!state.readGreen,
@@ -458,7 +470,7 @@ async function main() {
     state = {
       ...state,
       path: store.path,
-      par:started&&Number.isFinite(store.par)?store.par:state.par,
+      par:spec.par,
       freeClues:store.freeClues||0,
       readGreen:!!store.readGreen,
       strokes: Number(store.strokes) || 0,

@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b7440'/%3E%3Crect x='14' y='6' width='2' height='18' fill='%23fbfbf7'/%3E%3Cpath d='M16 6 L26 10 L16 14 Z' fill='%23d8402b'/%3E%3Ccircle cx='15' cy='25' r='3' fill='%23fbfbf7'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="../css/links.css?v=20260904h">
-  <link rel="stylesheet" href="./panorama.css?v=club1">
+  <link rel="stylesheet" href="./panorama.css?v=club2">
   </head>
 <body>
   <main class="course">
@@ -64,7 +64,7 @@
       <details id="other-routes"><summary>Other birdie routes</summary><div id="alternatives"></div></details>
       <details class="souvenir"><summary>Your shareable scorecard</summary>
       <canvas id="share-image" class="scorecard-image" role="img" aria-label="Your golf scorecard"></canvas>
-      </details><details class="private-route"><summary>Your word route</summary><ol class="route" id="route"></ol></details>
+      </details><details class="private-route"><summary>Your word route</summary><ol class="route" id="route"></ol><div id="route-notes"></div></details>
       <p class="countdown" id="countdown"></p>
       <details class="text-card"><summary>Text version</summary><pre class="share-card" id="share-text"></pre></details>
       <button type="button" class="share-btn" id="share-btn">Share scorecard</button>
@@ -82,10 +82,10 @@
     <h2 id="howto-title">How to play</h2>
     <div id="lesson"></div>
     <details class="rules"><summary>Scoring, hints and drops</summary>
-    <p>Read each pair forwards. If your word pairs with the flag word, the last link is automatic. You can’t use a word twice on one path.</p>
+    <p>Read each pair forwards. You can play the flag itself if it makes a phrase. If your word pairs with the flag word, the last link is automatic. You can’t use a word twice on one path.</p>
     <p>Par is the target. The shortest route earns a birdie. “3 out” means you can finish in three more shots.</p>
     <p>Unknown words cost nothing. Undo erases your last shot once per hole. A drop moves you back one word and adds a penalty stroke.</p>
-    <p>Your first clue per word is free. A letter or a reveal adds one hint. Using the caddie or reading the green marks a round as assisted. Neither costs strokes.</p></details>
+    <p>Your first clue per word is free. Reveal can also explain the phrase. A letter or a reveal adds one hint. Using the caddie or reading the green marks a round as assisted. Neither costs strokes.</p></details>
     <button type="button" class="primary" id="howto-play">Tee off</button>
   </dialog>
   <dialog id="finish-stage" class="finish-stage" aria-labelledby="finish-title">
@@ -102,6 +102,6 @@
   <pre id="suggestions"></pre>
   <button class="primary" id="copy-suggestions">Copy phrases</button>
 </dialog>
-<script type="module" src="./play.js?v=club1"></script>
+<script type="module" src="./play.js?v=club2"></script>
 </body>
 </html>

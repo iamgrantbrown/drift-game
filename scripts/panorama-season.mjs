@@ -1,63 +1,62 @@
-// Generate the frozen daily rotation and 12 separate 18-hole practice courses.
+// Build only from reviewed tee/flag pairs. A missing dictionary entry is not
+// evidence that two words are unrelated. Review new pairs in both directions
+// (including closed compounds and hyphenation) before adding them to the list.
+// Archive rows start with the two words of the original hole, then its replacement.
 import {readFileSync,writeFileSync} from 'node:fs';
-import {buildSeason} from '../panorama/season.js';
+import {buildSeason,bestLines,archiveSpec} from '../panorama/season.js';
+import {familiar} from '../panorama/familiar.js';
 import {distances} from '../js/links-game.js';
+import assert from 'node:assert/strict';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const course=buildSeason(JSON.parse(read('data/course.json')),read('panorama/phrases.txt'));
-const old=JSON.parse(read('data/holes.json')).holes;
-const anchors=new Set(old.flatMap(h=>[h.tee,h.hole]));
-const blocked=new Set('gun war fire death knife attack army bomb fat evil disease jail prison cheat drug fool crazy bloody idiot murder devil cancer sex bad dirty loser hell grave dead nude hate blood crime'.split(' '));
-const words=[...anchors].filter(w=>!blocked.has(w)&&w.length<=8);
-const tees=words.filter(w=>course.from(w).size>=5);
-const options=[[],[],[],[],[],[]];
-const banned=new Set([...old, ...JSON.parse(read('data/holes-curated.json')).holes].map(h=>h.tee+' '+h.hole));
-let seed=2120;
-const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-for(const hole of words){
- const d=distances(course,hole);
- const counts=new Map();
- const count=w=>{
-   if(blocked.has(w)||w.length>10)return 0;
-   if(!d.has(w))return 0;
-   if(counts.has(w))return counts.get(w);
-   const n=d.get(w)===0?1:[...course.from(w).keys()].reduce((s,x)=>s+(d.get(x)===d.get(w)-1?count(x):0),0);
-   counts.set(w,n);return n;
- };
- for(const tee of tees){
-   const par=d.get(tee)+1;
-   if(!(par>=3&&par<=5)||banned.has(tee+' '+hole))continue;
-   const starts=[...course.from(tee).keys()];
-   const good=starts.filter(w=>d.get(w)===par-2&&count(w)>0);
-   if(good.length<2||count(tee)<3)continue;
-   if(starts.filter(w=>d.get(w)<=par).length<starts.length*.8)continue;
-   options[par].push({tee,hole,par});
- }
-}
-console.log('Candidates by par',options.map(a=>[a.length,new Set(a.map(h=>h.tee)).size]));
-const picked=[], seen=new Set(), usage=new Map();
-const safe=new Map();
-function next(par,days){
-  for(let n=0;n<6000;n++){
-    const candidates=options[par], h=candidates[Math.floor(rand()*candidates.length)];
-    if(!h)break;
-    if(seen.has(h))continue;
-    if(picked.length<365&&picked.length>365-days&&
-       picked.slice(0,days-(365-picked.length)).some(p=>[p.tee,p.hole].some(w=>w===h.tee||w===h.hole)))continue;
-    if([h.tee,h.hole].some(w=>picked.length-(usage.get(w)??-1000)<days))continue;
-    const key=h.tee+' '+h.hole;
-    if(!safe.has(key)){
-      const dist=distances(course,h.hole,[h.tee]), choices=[...course.from(h.tee).keys()];
-      safe.set(key,choices.filter(x=>dist.has(x)).length/choices.length>=.8);
-    }
-    if(!safe.get(key))continue;
-    seen.add(h);
-    usage.set(h.tee,picked.length);usage.set(h.hole,picked.length);
-    picked.push(h);return h;
+const old=['holes','holes-curated'].flatMap(name=>JSON.parse(read('data/'+name+'.json')).holes);
+const words=new Set(JSON.parse(read('data/words.json')));
+const originals=new Set(old.map(h=>h.tee+' '+h.hole));
+const daily=[],practice=[],archive={};
+const seen=new Set();
+function audit({tee,hole,par},isArchive){
+  const key=tee+' '+hole;
+  assert(tee!==hole && par>=3 && par<=5,key);
+  for(const [a,b] of [[tee,hole],[hole,tee]]){
+    assert(!course.shot(a,course.resolve(a,b)),key+' is already a phrase');
+    assert(!words.has(a+b),key+' is already a compound');
   }
-  throw Error('Insufficient options at '+picked.length+' par '+par);
+  const lines=bestLines(course,{tee,hole});
+  assert(lines.length>=(isArchive?1:2),key+' has too few openings');
+  const path=lines[0].concat(hole);
+  assert.equal(path.length,par+1,key+' has changed length');
+  assert(path.slice(1).every((w,i)=>familiar.has(course.shot(path[i],w))),key+' lacks a familiar route');
+  if(isArchive)return;
+  const d=distances(course,hole,[tee]);
+  const choices=[...course.from(tee).keys()];
+  assert(choices.filter(w=>d.has(w)).length>=.8*choices.length,key+' has too many dead ends');
 }
-const daily=Array.from({length:365},(_,i)=>next([3,4,4,5,4,3,4][i%7],24));
-const practice=Array.from({length:12},()=>[3,3,4,3,4,4,5,4,5,3,4,4,5,4,4,5,4,5].map(p=>next(p,20)));
-const spec={epoch:'2026-12-23',daily,practice};
-writeFileSync(new URL('../panorama/schedule.json',import.meta.url),JSON.stringify(spec,null,1)+'\n');
-console.log(daily.slice(0,8),practice[0]);
+let group;
+for(const row of read('scripts/panorama-reviewed.txt').trim().split('\n')){
+  if(row.startsWith('[')){group=row;continue}
+  const fields=row.split(' ');
+  const [tee,hole,p]=fields.slice(-3);
+  const h={tee,hole,par:Number(p)};
+  assert(!seen.has(tee+' '+hole) && !originals.has(tee+' '+hole),row);
+  seen.add(tee+' '+hole);
+  if(group==='[archive]'){
+    const key=fields.slice(0,2).join(' ');
+    assert(originals.has(key)&&!archive[key],row);
+    archive[key]=h;
+    continue;
+  }
+  audit(h,false);
+  if(group==='[daily]')daily.push(h);
+  else {
+    assert.equal(group,'[practice]');
+    if(!practice.length || practice.at(-1).length===18)practice.push([]);
+    practice.at(-1).push(h);
+  }
+}
+const spec={epoch:'2026-12-23',daily,practice,archive};
+assert(daily.length===365 && practice.length===12 && practice.every(r=>r.length===18));
+for(const original of old)audit(archiveSpec(spec,original),true);
+const output=JSON.stringify(spec,null,1)+'\n';
+if(process.argv.includes('--check'))assert(output===read('panorama/schedule.json'),'Rebuild the panorama schedule');
+else writeFileSync(new URL('../panorama/schedule.json',import.meta.url),output);
+console.log('Checked',daily.length,'daily,',practice.flat().length,'practice and',old.length,'historical entries.');
