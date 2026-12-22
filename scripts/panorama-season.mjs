@@ -8,7 +8,11 @@ import {familiar} from '../panorama/familiar.js';
 import {distances} from '../js/links-game.js';
 import assert from 'node:assert/strict';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const course=buildSeason(JSON.parse(read('data/course.json')),read('panorama/phrases.txt'));
+const base=JSON.parse(read('data/course.json')), phrases=read('panorama/phrases.txt');
+const course=buildSeason(base,phrases);
+// Reproduce the original pars, hints and order for saved rounds and shared links.
+// Audit every hole against the full current dictionary, including later additions.
+const published=buildSeason(base,phrases.split('# Additions')[0]);
 const old=['holes','holes-curated'].flatMap(name=>JSON.parse(read('data/'+name+'.json')).holes);
 const words=new Set(JSON.parse(read('data/words.json')));
 const originals=new Set(old.map(h=>h.tee+' '+h.hole));
@@ -56,7 +60,7 @@ for(const row of read('scripts/panorama-reviewed.txt').trim().split('\n')){
 // The source par in the reviewed list records the minimum plus one.
 // Price narrow routes with one extra stroke of slack. Keep normal par 3–5.
 // A vocabulary budget chooses between *equally short*, familiar lines.
-function tune(holes,windowSize) {
+function tune(holes,windowSize,course) {
   const history=[];
   for (const spec of holes) {
     const {tee,hole,par}=spec;
@@ -85,8 +89,8 @@ function tune(holes,windowSize) {
     history.push(spec.line);
   }
 }
-tune(daily,12);
-tune(practice.flat(),18);
+tune(daily,12,published);
+tune(practice.flat(),18,published);
 
 // Swap equal-length holes between practice cards when both cards keep
 // distinct endpoints and their combined number of repeated words drops.

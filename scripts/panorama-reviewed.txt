@@ -694,7 +694,7 @@ gas player lunch animal 4
 air bear lunch walk 4
 day fly stop music 3
 animal club city candy 5
-iron chase steam wall 4
+iron chase golf wall 4
 world field football door 3
 bank stick steam camp 4
 job board rest shoe 4
@@ -1095,7 +1095,7 @@ steam step state brown 5
 life sign club letter 4
 hot style steam story 4
 day system stop chase 4
-root star steam money 5
+root star pine money 5
 drum room boot piece 4
 face wash arm dance 4
 signal ride steam sheet 4

@@ -1,4 +1,4 @@
-import {relative,helpLabel,cupWeek} from './season.js?v=match1';
+import {relative,helpLabel,cupWeek} from './season.js?v=tide1';
 
 export const formats = [3,9,18];
 export function mode(size,pro) {

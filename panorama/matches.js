@@ -1,4 +1,4 @@
-import {mode,roundUrl,tourInfo,isSolo} from './rounds.js?v=match1';
+import {mode,roundUrl,tourInfo,isSolo} from './rounds.js?v=tide1';
 
 // A match is a pair of local cards. Only the layout, strokes and assists travel.
 // IDs distinguish rematches and keep a player's own link from becoming a rival.

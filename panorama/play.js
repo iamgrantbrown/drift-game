@@ -1,10 +1,10 @@
-import {configureSound} from './sound.js?v=grove1';
-import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=match1';
-import { meanings } from './meanings.js?v=match1';
-import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=match1';
+import {configureSound,ambienceLabel} from './sound.js?v=tide1';
+import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=tide1';
+import { meanings } from './meanings.js?v=tide1';
+import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=tide1';
 import { courses } from './vistas.js?v=match1';
-import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=grove1';
-import {challengeUrl,challengeResult} from './rounds.js?v=match1';
+import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=tide1';
+import {challengeUrl,challengeResult} from './rounds.js?v=tide1';
 let game, activeCourse;
 import { renderShareImage } from "./scorecard.js?v=match1";
 import { clubBird } from "../js/links-delight.js?v=20260904h";
@@ -187,7 +187,7 @@ function renderShot(state, dist, course) {
   if (!$("shot")) {
     root.innerHTML = `<form class="shot" autocomplete="off">
       <span class="from"><b></b><small></small></span><span class="plus" aria-hidden="true">+</span>
-      <input id="shot" type="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="14" placeholder="Next word" />
+      <input id="shot" type="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="30" placeholder="Next word" />
       <button type="submit" class="swing">Play</button>
     </form>`;
   }
@@ -404,7 +404,10 @@ async function main() {
   const wind=$("course-wind");
   if(wind)wind.checked=get("links-course-wind").enabled!==false;
   const renderSound = () => {
-    if(game)configureSound(soundEnabled,game.theme,wind?.checked);
+    if(game){
+      configureSound(soundEnabled,game.theme,wind?.checked);
+      if($("ambience-label"))$("ambience-label").textContent='· '+ambienceLabel(game.theme);
+    }
     $("sound-btn").textContent = !soundEnabled ? "Sound off" : wind?.checked ? "Sound on" : "Shots only";
     $("sound-btn").setAttribute("aria-pressed", String(soundEnabled));
   };
@@ -439,8 +442,8 @@ async function main() {
   document.addEventListener("keydown",ev=>{if(celebrating&&ev.key==="Escape") closeFinish()});
 
   const [shots,layout,curated,schedule,extra] = await Promise.all([
-    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json?v=match1"].map(url=>fetch(url).then(r=>r.json())),
-    fetch("./phrases.txt?v=match1").then(r=>r.text())
+    ...["../data/course.json","../data/holes.json","../data/holes-curated.json","./schedule.json?v=tide1"].map(url=>fetch(url).then(r=>r.json())),
+    fetch("./phrases.txt?v=tide1").then(r=>r.text())
   ]);
   const today=pacificDateString();
   game=session(schedule,today);

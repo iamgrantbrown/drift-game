@@ -17,12 +17,39 @@ for(const [a,tos] of course.next)for(const [b,phrase] of tos){
   assert(a!==b&&b.length<=14,phrase);
 }
 for(const s of read('panorama/phrases.txt').trim().split('\n')){
+  if(s.startsWith('#'))continue;
   const [a,b,...p]=s.split(' ');
   assert(!original.shot(a,b),s);
   assert.equal(course.shot(a,b),p.join(' '));
 }
 for (const [a,b] of [['tennis','racquet'],['sports','team'],['pop','song'],['pop','culture'],['garden','centre'],['hair','colour'],['snow','plough']]){
   assert(course.shot(a,course.resolve(a,b)),a+' '+b);
+}
+for(const [tee,raw,word,phrase] of [
+  ['steam','clean','clean','steam clean'],['steam','Steam clean','clean','steam clean'],
+  ['steam','steam-clean','clean','steam clean'],['steam','punk','punk','steampunk'],
+  ['steam','steam punk','punk','steampunk'],['steam','Steampunk','punk','steampunk'],
+  ['big','time','time','big time'],['big','Big time','time','big time']
+]){
+  const result=play(holeFromSpec({tee,hole:'fly',par:3}),course.resolve(tee,raw),course);
+  assert(result.ok && result.phrase===phrase && result.state.path.at(-1)===word && result.after!==undefined,raw);
+}
+assert.equal(course.resolve('steam','team clean'),'team clean');
+assert.equal(course.resolve('steam','clean house'),'clean house');
+assert.equal(course.resolve('steam','steam clean house'),'steam clean house');
+// Use real tees so a disconnected dictionary entry cannot pass as playable.
+for(const [number,words] of [
+  [2,['steam clean','house']],
+  [2,['steampunk','rock','opera','house']],
+  [17,['game','over','think','big','big time','card']]
+]){
+  let state=holeFromSpec(schedule.practice[0][number-1]);
+  for(const input of words){
+    const result=play(state,course.resolve(state.path.at(-1),input),course);
+    assert(result.ok&&result.after!==undefined,input);
+    state=result.state;
+  }
+  assert(state.holed);
 }
 assert.equal(schedule.daily.length,365);
 assert.equal(schedule.practice.length,12);

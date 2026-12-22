@@ -1,5 +1,5 @@
-import { familiar } from './familiar.js?v=club2';
-import { meanings } from './meanings.js?v=club2';
+import { familiar } from './familiar.js?v=tide1';
+import { meanings } from './meanings.js?v=tide1';
 import { buildCourse, distances } from '../js/links-game.js?v=20260904h';
 import { daysBetween, yesterdayDateString } from '../js/calendar.js?v=20260904h';
 
@@ -13,11 +13,17 @@ const forms = [
   'mustache moustache','aluminum aluminium','organizer organiser'
 ].map(s=>s.split(' '));
 export function buildSeason(base, extras) {
-  const more=extras.trim().split('\n').map(s=>{const [a,b,...phrase]=s.split(' ');return [a,b,phrase.join(' ')]});
+  const more=extras.trim().split('\n').filter(s=>s&&!s.startsWith('#')).map(s=>{const [a,b,...phrase]=s.split(' ');return [a,b,phrase.join(' ')]});
   const course=buildCourse([...base,...more]);
   const equivalents=new Map(forms.flatMap(([a,b])=>[[a,b],[b,a]]));
   course.resolve=(here,raw)=>{
     const typed=raw.trim().toLowerCase();
+    // Accept the whole phrase without guessing a split or adding any new links.
+    if(!course.shot(here,typed)&&typed.startsWith(here)){
+      const tail=typed.slice(here.length);
+      const word=tail.replace(/^(?:\s+|[-‐‑–])/,'');
+      if(course.shot(here,word)&&(tail!==word||course.shot(here,word)===typed))return word;
+    }
     const alternate=equivalents.get(typed);
     return !course.shot(here,typed)&&alternate&&course.shot(here,alternate)?alternate:typed;
   };

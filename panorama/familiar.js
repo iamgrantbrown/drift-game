@@ -220,7 +220,8 @@ spring-water springboard springtime squad-car square-dance square-foot square-me
 square-root staff-meeting staff-room stage-crew stage-door stage-fright stage-left stage-name
 stage-set standpoint standstill star-chart star-fruit star-player star-power star-sign stardust
 starfish starlight starship starting-block starting-gate starting-point state-capital state-fair
-station-wagon steam-bath steam-iron steam-power steam-room steam-train steamboat steamship
+clean-house clean-room clean-water punk-rock
+station-wagon steam-bath steam-clean steampunk steam-iron steam-power steam-room steam-train steamboat steamship
 steering-wheel stick-figure still-life stone-age stone-cold stone-fruit stop-button stop-motion
 stop-sign stoplight stopwatch store-credit store-manager store-shelf storefront storehouse
 storm-cloud storm-door storm-drain story-time storyboard storybook street-art street-corner

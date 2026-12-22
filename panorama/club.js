@@ -1,7 +1,7 @@
-import {enterMatch,matchUI} from './matches.js?v=match1';
-import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js?v=match1';
+import {enterMatch,matchUI} from './matches.js?v=tide1';
+import { cupWeek, dailyStats, helpLabel, relative, bestLines, validDate } from './season.js?v=tide1';
 import { pacificDateString, yesterdayDateString, daysBetween } from '../js/calendar.js?v=20260904h';
-import {mode,formats,roundKey,roundUrl,roundSpec,tourInfo,career,isSolo} from './rounds.js?v=match1';
+import {mode,formats,roundKey,roundUrl,roundSpec,tourInfo,career,isSolo} from './rounds.js?v=tide1';
 import { courses } from './vistas.js?v=match1';
 
 const el=id=>document.getElementById(id);
