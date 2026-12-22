@@ -1,9 +1,9 @@
-import {configureSound,ambienceLabel} from './sound.js?v=tide1';
+import {configureSound} from './sound.js?v=shots3';
 import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=tide1';
 import { meanings } from './meanings.js?v=tide1';
 import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=tide1';
 import { courses } from './vistas.js?v=match1';
-import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=tide1';
+import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=shots3';
 import {challengeUrl,challengeResult} from './rounds.js?v=tide1';
 let game, activeCourse;
 import { renderShareImage } from "./scorecard.js?v=match1";
@@ -401,21 +401,12 @@ async function main() {
 
 
   try { soundEnabled = localStorage.getItem("links-pan-sound") === "on"; } catch {}
-  const wind=$("course-wind");
-  if(wind)wind.checked=get("links-course-wind").enabled!==false;
   const renderSound = () => {
-    if(game){
-      configureSound(soundEnabled,game.theme,wind?.checked);
-      if($("ambience-label"))$("ambience-label").textContent='· '+ambienceLabel(game.theme);
-    }
-    $("sound-btn").textContent = !soundEnabled ? "Sound off" : wind?.checked ? "Sound on" : "Shots only";
+    configureSound(soundEnabled);
+    $("sound-btn").textContent = soundEnabled ? "Shots only" : "Sound off";
     $("sound-btn").setAttribute("aria-pressed", String(soundEnabled));
   };
   renderSound();
-  if(wind)wind.onchange=()=>{
-    put("links-course-wind",{enabled:wind.checked});
-    renderSound();
-  };
   $("sound-btn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     try { localStorage.setItem("links-pan-sound", soundEnabled ? "on" : "off"); } catch {}
@@ -518,7 +509,6 @@ async function main() {
     persist();
   }
   if(Number.isInteger(store.theme)&&courses[store.theme]&&(!practice||state.strokes>0||state.holed))game.theme=geo.theme=store.theme;
-  renderSound();
   updateClub(game);
   if(!practice&&todayDate!==today){ $("new-day").textContent="Return to today’s hole →"; $("new-day").hidden=false; }
   $("rule").textContent = `${cap(state.tee)} to ${cap(state.hole)}`;

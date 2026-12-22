@@ -1,5 +1,5 @@
 import {renderMap} from './course.js?v=grove1';
-import {shotSound} from './sound.js?v=tide1';
+import {shotSound} from './sound.js?v=shots3';
 
 let frame, finishTimeout;
 const animations=[];
