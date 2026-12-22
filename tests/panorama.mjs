@@ -40,7 +40,9 @@ for(const round of [schedule.daily,...schedule.practice]){
       lastUsed.set(w,i);
     }
     const d=distances(course,s.hole);
-    assert.equal(d.get(s.tee),s.par-1,key);
+    const minimum=d.get(s.tee);
+    assert([1,2].includes(s.par-minimum) && minimum>=2,key);
+    assert.equal(s.line.length,minimum);
     const open=[...course.from(s.tee).keys()], after=distances(course,s.hole,[s.tee]);
     const n=open.filter(w=>after.has(w)).length;
     total+=open.length;safe+=n;min=Math.min(min,n/open.length);
@@ -52,10 +54,11 @@ for(const round of [schedule.daily,...schedule.practice]){
       return [...course.from(w).keys()].reduce((n,x)=>n+(d.get(x)===d.get(w)-1?count(x):0),0);
     }
     assert(count(s.tee)>=3,key);
-    let state=holeFromSpec(s);
-    for(let j=s.par-1;j>0;j--){
+    let state={...holeFromSpec(s),line:s.line};
+    for(let j=minimum;j>0;j--){
       const hint=tip(state,course);
       assert(hint,key);
+      assert.equal(hint.word,s.line[minimum-j]);
       assert(familiar.has(hint.phrase),hint.phrase);
       if(hint.finish)assert(familiar.has(hint.finish),hint.finish);
       assert.equal(hint.after,j-1);
@@ -64,7 +67,7 @@ for(const round of [schedule.daily,...schedule.practice]){
       assert(shot.ok&&shot.after===j-1,key);
       state=shot.state;
     }
-    assert(state.holed&&state.strokes===s.par-1,key);
+    assert(state.holed&&state.strokes===minimum,key);
   }
 }
 assert.equal(dailyHole(schedule,schedule.epoch),schedule.daily[0]);
@@ -74,7 +77,7 @@ for(const info of [{readGreen:true},{freeClues:2},{hints:1}])assert.equal(helpLa
 const rounds=['2026-12-21','2026-12-20','2026-12-19','2026-12-18','2026-12-22'].map((date,i)=>({date,holed:true,strokes:3,par:4,finishedOn:i===2?'2026-12-21':date}));
 assert.equal(dailyStats(rounds,'2026-12-21').streak,2);
 assert.equal(dailyStats(rounds,'2026-12-21').count,4);
-for(let theme=0;theme<4;theme++){
+for(let theme=0;theme<9;theme++){
  const g=layoutHole('tea','cake',3);g.theme=theme;
  const svg=renderMap(g,[{...placeStop(g,'tee',0),word:'tea',lie:'tee',current:true}],{tee:'tea',hole:'cake'});
  assert(!/NaN|undefined/.test(svg));
@@ -120,3 +123,50 @@ for(let i=0;i<schedule.daily.length;i++){
   }
 }
 console.log('Archive, weekly cup and cycle boundary passed.');
+
+import {mode,roundSpec,roundKey,tourInfo,roundUrl,challengeResult,challengeUrl,career} from '../panorama/rounds.js';
+import {courses} from '../panorama/vistas.js';
+const formatsSeen=new Set();
+for (const pro of [false,true])for(const size of [3,9,18]){
+  const f=mode(size,pro), used=new Set();
+  formatsSeen.add(roundKey(f,1,1));
+  const holes={};
+  for(let round=1;round<=216/size;round++)for(let i=1;i<=size;i++){
+    const h=roundSpec(schedule,f,round,i);
+    assert(!used.has(h));
+    used.add(h);
+    if(round===1)holes[roundKey(f,round,i)]={holed:true,par:h.par,strokes:h.line.length};
+  }
+  const t=tourInfo(f,1,k=>holes[k]);
+  assert.equal(t.done,size);
+  assert.equal(t.next,0);
+  delete holes[roundKey(f,1,2)];
+  assert.equal(tourInfo(f,1,k=>holes[k]).next,2);
+  assert.equal(used.size,216);
+}
+assert.equal(formatsSeen.size,6);
+assert.equal(roundKey(mode(18,false),4,7),'practice:4:7');
+assert.equal(roundUrl(mode(18,false),4,7),'?round=4&hole=7');
+for(const r of schedule.practice) {
+  const words=r.flatMap(s=>s.line);
+  assert(words.length-new Set(words).size<=4);
+}
+for(const group of [schedule.daily,schedule.practice.flat()]){
+  const eagles=group.filter(h=>h.par-h.line.length===2).length;
+  assert(eagles>0&&eagles<group.length*.3);
+}
+const mine={tee:'rock',hole:'service',par:4,strokes:2,holed:true,assistVersion:1};
+const challenge=challengeUrl('?round=1&hole=1',{...mine,strokes:3}).split('&vs=')[1];
+assert.match(challengeResult(challenge,mine),/^1 shot ahead/);
+assert.equal(challengeResult(challenge,{...mine,holed:false}),'');
+assert.equal(challengeResult(challenge,{...mine,hole:'different'}),'');
+const week=Array.from({length:7},(_,i)=>({...mine,date:'2026-12-'+(21+i)}));
+assert.equal(career(week.slice(0,4),'2026-12-27').handicap,null);
+const stats=career([...week,{...mine,practice:true,pro:true,hints:1,date:week[0].date}],'2026-12-27');
+assert.equal(stats.handicap,-2);
+assert.equal(stats.all.length,8);
+assert.equal(stats.cups.length,1);
+assert.equal(stats.cups[0].score,-14);
+assert.equal(career(week,'2026-12-26').cups.length,0);
+assert.equal(courses.length,9);
+console.log('Six formats, route variety, challenges, handicap and Sunday cup passed.');

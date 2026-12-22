@@ -53,6 +53,74 @@ for(const row of read('scripts/panorama-reviewed.txt').trim().split('\n')){
     practice.at(-1).push(h);
   }
 }
+// The source par in the reviewed list records the minimum plus one.
+// Price narrow routes with one extra stroke of slack. Keep normal par 3–5.
+// A vocabulary budget chooses between *equally short*, familiar lines.
+function tune(holes,windowSize) {
+  const history=[];
+  for (const spec of holes) {
+    const {tee,hole,par}=spec;
+    const d=distances(course,hole);
+    const lines=[];
+    function visit(from,path) {
+      if (d.get(from)===0) {
+        if (familiar.has(course.shot(from,hole))) lines.push(path);
+        return;
+      }
+      for (const [to,phrase] of course.from(from)) {
+        if (d.get(to)===d.get(from)-1 && familiar.has(phrase)) visit(to,[...path,to]);
+      }
+    }
+    visit(tee,[]);
+    const starts=[...course.from(tee).keys()];
+    const ratio=starts.filter(w=>d.get(w)===par-2).length/starts.length;
+    const narrow=ratio<=.25 && lines.length<=5;
+    if(narrow && par<5) spec.par++;
+    spec.level=narrow?'Expert':par===3&&ratio>=.35?'Easy':par===5?'Hard':'Classic';
+    const preferred=bestLines(course,spec)[0].slice(1).join(' ');
+    const words=history.slice(-windowSize).flat();
+    const cost=line=>line.reduce((sum,w)=>sum+words.filter(x=>x===w).length*10+
+      history.flat().filter(x=>x===w).length,0)+(line.join(' ')===preferred?0:.5);
+    spec.line=lines.sort((a,b)=>cost(a)-cost(b))[0];
+    history.push(spec.line);
+  }
+}
+tune(daily,12);
+tune(practice.flat(),18);
+
+// Swap equal-length holes between practice cards when both cards keep
+// distinct endpoints and their combined number of repeated words drops.
+// Keep each opener fixed so a new round always has a stable starting hole.
+function balance(rounds) {
+  function repetition(round) {
+    const endpoints=new Set(round.flatMap(h=>[h.tee,h.hole]));
+    if(endpoints.size!==round.length*2)return Infinity;
+    const words=round.flatMap(h=>h.line);
+    const counts=new Map();
+    let penalty=0;
+    for(const word of words) {
+      const count=counts.get(word)||0;
+      penalty+=count;
+      counts.set(word,count+1);
+    }
+    return penalty;
+  }
+  for(let pass=0;pass<3;pass++) {
+    for(let a=0;a<rounds.length;a++)for(let b=a+1;b<rounds.length;b++){
+      const left=rounds[a],right=rounds[b];
+      let score=repetition(left)+repetition(right);
+      for(let i=1;i<18;i++)for(let j=1;j<18;j++){
+        if(left[i].line.length!==right[j].line.length)continue;
+        [left[i],right[j]]=[right[j],left[i]];
+        const changed=repetition(left)+repetition(right);
+        if(changed<score)score=changed;
+        else [left[i],right[j]]=[right[j],left[i]];
+      }
+    }
+  }
+}
+balance(practice);
+
 const spec={epoch:'2026-12-23',daily,practice,archive};
 assert(daily.length===365 && practice.length===12 && practice.every(r=>r.length===18));
 for(const original of old)audit(archiveSpec(spec,original),true);

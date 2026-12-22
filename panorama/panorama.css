@@ -133,22 +133,6 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
 .aiming.tight .feedback{min-height:26px}
 .aiming.tight form.shot{height:52px}
 .aiming.tight .feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Form a phrase with the current word."}
-.landing circle,.in-hole .flight{opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .flying .flight{animation:carry .59s linear both}
- .flying .lift{animation:loft .68s both}
- .flying .landing circle{animation:scatter .27s .54s ease-out both}
- .flying.in-hole .flight{animation:carry .59s linear both,sink-ball .13s .59s ease-in forwards;opacity:1}
- .arrive{animation:arrive .19s .53s ease-out both}
-}
-@keyframes carry{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}
-@keyframes loft{
- 0%{animation-timing-function:ease-out}
- 42%{transform:translateY(var(--rise)) scale(1.14);animation-timing-function:ease-in}
- 85%{transform:translateY(0);animation-timing-function:ease-out}
- 92%{transform:translateY(-4px);animation-timing-function:ease-in}
- 100%{transform:none}
-}
 @keyframes scatter{0%{opacity:0}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes sink-ball{to{transform:scale(.2);opacity:0}}
@@ -301,7 +285,7 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
  .gulls{animation:glide 12s ease-in-out alternate infinite}
  .rapids{animation:rush 5s linear infinite}
  .shimmer{animation:glint 3s ease-in-out alternate infinite}
- .flying .splash-ring{animation:expand .55s .56s ease-out both}
+ .landed .wake{animation:expand .55s ease-out both}
  .map .cloth{animation:flag-wave 2.6s ease-in-out infinite}
 }
 @keyframes expand{0%{opacity:1;transform:scale(.3)}100%{transform:scale(2);opacity:0}}
@@ -329,3 +313,121 @@ footer{margin:0 4px;padding:16px 0 22px;line-height:1.8}
 .caddie .meaning{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--ink);text-wrap:balance}
 .aiming .caddie .meaning{font-size:12px;line-height:1.15}
 #route-notes p{font-size:14px;text-align:left;margin:.6rem 0;line-height:1.4}
+
+/* The aerial view remains in place, including for the finish. */
+.event{display:flex;align-items:center;gap:9px}
+#level{font:700 10px var(--body);text-transform:uppercase;letter-spacing:1px;color:var(--course-ink);border:1px solid #20493640;border-radius:20px;padding:4px 8px}
+.hole{position:relative;isolation:isolate;overflow:hidden}
+.map .markers{transition:opacity .2s}
+.map.putting .markers,.impact,.sunk .ball,.sunk .shadow{opacity:0}
+.map.moving .sunk .ball,.map.moving .sunk .shadow,.map.landed .impact{opacity:1}
+.cloud-shade{opacity:.055}
+.mist{opacity:.28}
+.spark{opacity:.7}
+#finish-bird{display:none;position:absolute;top:20%;left:31%;width:27%;pointer-events:none}
+#finish-bird svg{width:100%;overflow:visible}
+.celebrating #finish-bird{display:block}
+#rays{position:absolute;inset:0;pointer-events:none;display:none}
+.celebrating.eagle #rays{display:block;background:repeating-conic-gradient(from 5deg at 45% 58%,#fff6ac42 0deg 6deg,transparent 6deg 20deg);mix-blend-mode:screen}
+#finish-stage{position:relative;text-align:center;padding:17px 10px 18px;background:linear-gradient(#fffce8,#fffdf5);color:var(--course-ink)}
+#finish-stage .finish-kicker{font-size:11px;font-weight:800;letter-spacing:2px;margin:0}
+#finish-title{font:italic bold 46px/1.06 var(--display);margin:3px 0}
+#finish-subtitle{font-size:14px;margin:4px auto 10px}
+#finish-phrase{display:block;font:italic 22px var(--display);margin-bottom:10px}
+#finish-continue{font-size:14px;border-radius:24px;padding:10px 20px;margin:0;width:auto}
+.sinking .play-area,.sinking .sheet{display:none}
+.eagle #finish-stage{background:linear-gradient(#ffedaa,#fffbe4)}
+#comparison{background:#e0ecd6;font-weight:700;padding:12px 4px;border-radius:8px}
+#quick-round{display:flex;justify-content:space-between;color:var(--course-ink);font-weight:700;text-decoration:none;align-items:center;font-size:15px;padding:16px 0;border-top:1px solid #a8b99c}
+#quick-round span{font-weight:500;font-size:13px}
+#milestone,.vs-note{display:block;font:500 13px/1.4 var(--body);color:#405947;margin:8px auto}
+#milestone{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#rounds h3{margin:20px 0 5px}
+#rounds p{font-size:14px;margin:0 0 10px}
+#rounds label{display:block;margin:20px 0 6px;font-weight:700}
+#venue{width:100%;font:16px var(--body);border-radius:8px;border:1px solid #687d57;color:var(--ink);background:#fffef7;margin:0 0 8px;padding:10px}
+#rounds small{display:block;font-size:12px;line-height:1.4}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.choices a{padding:8px 3px 10px;border-radius:12px;display:grid;place-items:center;text-decoration:none;background:var(--course-ink);color:#fff9df;font:500 13px var(--body)}
+.choices b{font:italic bold 30px/1.15 var(--display)}
+.choices small{margin-top:5px;font-weight:700}
+#round-choices section+section a{background:#f2e2bd;color:#60361c}
+#rounds .choices a:active{transform:scale(.96)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px auto}
+.badges>div{border:1px solid #d2d7bd;padding:10px;border-radius:10px;background:#efefdf;font-size:13px}
+.badges .earned{background:linear-gradient(130deg,#ffeab0,#fff4d0);color:#76440f;border-color:#d6b569}
+.badges small{display:block;margin-top:3px}
+.pace{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;padding:10px 0}
+.pace input{accent-color:var(--course-ink);width:18px;height:18px}
+.tour-grid:is(.size-3,.size-9){grid-template-columns:repeat(3,1fr)}
+@media(max-width:425px){
+ #location{font-size:22px}
+ .event{gap:5px}
+ #level{letter-spacing:.4px;padding:3px 6px;font-size:9px}
+ #hole-num{font-size:10px;letter-spacing:.3px}
+}
+@media(max-width:355px){
+ #location{font-size:19px}
+ .modes{gap:7px}
+ .modes>*{font-size:12px}
+ .actions button{font-size:11px}
+ .helpers:has(#drop-btn) #bird{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .landed .impact circle{animation:scatter .39s ease-out both}
+  .moving .arrive{animation:arrive .22s .79s both}
+  .quick .moving .arrive{animation-delay:.25s}
+  .boat{animation:sail 28s ease-in-out infinite alternate}
+  .sails{animation:mill 21s linear infinite}
+  .cloud-shade{animation:shade 31s ease-in-out infinite alternate}
+  .wildgrass{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+  .breakers{animation:surf 2.7s ease-in-out infinite alternate}
+  .twinkle{animation:twinkle 2.8s ease-in-out infinite alternate}
+  .spark{animation:floatlight 5s ease-in-out infinite alternate}
+  .mist{animation:mist 12s ease-in-out infinite alternate}
+  .curtain{animation:ribbon 9s ease-in-out infinite alternate}
+  .petal{animation:petal 11s linear infinite}
+  #bird .bird-head{transform-box:fill-box;transform-origin:45% 70%;animation:glance 8s infinite}
+  #bird .bird-head :is(ellipse:first-of-type,circle){transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}
+  #bird.wince svg{animation:wince .54s both}
+  #bird.nod svg{animation:nod .5s both}
+  #bird.flap svg{animation:hop .58s both}
+  #bird.flap .bird-wing,.celebrating .bird-wing{transform-box:fill-box;transform-origin:85% 80%;animation:flap .19s ease-in-out 5 alternate}
+  .celebrating #finish-bird{animation:land .52s cubic-bezier(.2,.8,.2,1.15) both}
+  .celebrating #finish-stage{animation:arrive .3s both}
+  .celebrating .cloth{animation-duration:.6s}
+  .eagle #finish-bird svg{animation:hop .48s .54s 2}
+  .eagle #rays{animation:glory 1.85s ease-out both}
+}
+@keyframes sail{from{transform:translateX(-9px)}to{transform:translateX(71px)}}
+@keyframes mill{to{transform:rotate(360deg)}}
+@keyframes shade{from{transform:translateX(-250px);opacity:.03}to{transform:translateX(270px);opacity:.09}}
+@keyframes sway{from{transform:skewX(4deg)}to{transform:skewX(-6deg)}}
+@keyframes surf{from{opacity:.45;transform:translate(-3px,-2px)}to{opacity:1;transform:translate(2px,3px)}}
+@keyframes twinkle{to{opacity:.18}}
+@keyframes mist{from{transform:translateX(-11px);opacity:.25}to{transform:translateX(34px);opacity:.53}}
+@keyframes ribbon{to{opacity:.48;transform:skewX(15deg)}}
+@keyframes petal{0%{opacity:0;transform:translate(-40px,-45px)}20%,72%{opacity:.9}100%{opacity:0;transform:translate(92px,94px)}}
+@keyframes floatlight{0%{opacity:.16}40%{opacity:1;transform:translate(17px,-16px)}100%{opacity:.3;transform:translate(-6px,-32px)}}
+@keyframes glance{0%,32%,57%,89%,100%{transform:rotate(0)}36%,52%{transform:rotate(-13deg)}92%,96%{transform:rotate(8deg)}}
+@keyframes blink{0%,42%,47%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
+@keyframes wince{35%{transform:translate(-4px,3px) rotate(-15deg) scaleY(.79)}}
+@keyframes nod{35%{transform:translateY(4px) rotate(13deg)}}
+@keyframes hop{45%{transform:translateY(-13px) rotate(-9deg)}}
+@keyframes flap{to{transform:rotate(46deg)}}
+@keyframes land{0%{opacity:0;transform:translate(-70%,-70%) rotate(-15deg)}75%{transform:translateY(4%) scaleY(.92)}100%{opacity:1}}
+@keyframes glory{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+#rounds .choices small{color:inherit}
+#feedback label,#feedback small{display:block;margin:9px auto;text-align:left;line-height:1.4}
+#feedback input,#feedback select{display:block;width:100%;padding:9px 6px;color:var(--ink);background:#fffef7;border:1px solid #98ab8f;border-radius:6px;font-size:16px}
+#feedback-status{white-space:pre-wrap;overflow-wrap:anywhere}
+#finish-bird{top:27%}
+#level{white-space:nowrap}
+#round-choices .choices a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .moving .next-leg,.shot-connected .landing-note{animation:appear .17s .71s both}
+ .quick .moving .next-leg,.quick .shot-connected .landing-note{animation-delay:.2s}
+ .map.putting .next-leg{visibility:hidden}
+}
+@keyframes appear{from{opacity:0}to{opacity:1}}

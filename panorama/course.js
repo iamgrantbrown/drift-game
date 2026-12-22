@@ -1,4 +1,4 @@
-import { courses, horizons, landmarks, plants } from './vistas.js';
+import { courses, horizons, landmarks, plants, weather } from './vistas.js?v=glade';
 function hashSeed(s) {
   let h = 2166136261;
   for (const ch of s) h = (h ^ ch.charCodeAt(0)) * 16777619;
@@ -53,23 +53,26 @@ const W=390, H=260;
 export function layoutHole(tee,hole,par) {
   const seed = hashSeed(tee+'|'+hole);
   const rand = rng(seed);
-  const bend = (rand()-.5)*25;
-  const at = t => ({
-    x: 51+285*t, y: 169-45*t+bend*Math.sin(t*Math.PI),
-    nx: .12, ny: 1
-  });
-  return {at,seed,H,par,water:par===3?{x:197,y:193}:{x:177,y:186}};
+  const bend=(rand()-.5)*48;
+  const start={x:43+rand()*36,y:143+rand()*26};
+  const flag={x:306+rand()*34,y:111+rand()*40};
+  const at=t=>({x:start.x+(flag.x-start.x)*t,
+    y:start.y+(flag.y-start.y)*t+bend*Math.sin(t*Math.PI),nx:.12,ny:1});
+  const pond=rand()>.5;
+  const bunkers=[{x:111+rand()*39,y:110+rand()*13},{x:250+rand()*30,y:174+rand()*13}];
+  return {at,seed,H,par,pond,bunkers,water:pond?{x:197,y:195}:{x:177,y:186}};
 }
 
 export function placeStop(g,lie,t,i=0) {
   if (lie==='tee') return g.at(0);
   if (lie==='holed') return g.at(1);
   if (lie==='water') return {...g.water};
-  if (lie==='bunker') return t<.45?{x:118,y:117}:{x:273,y:167};
-  if (lie==='green') return {x:285,y:127};
-  const p=g.at(Math.max(.11, Math.min(.76,t)));
-  if(lie==='rough') p.y+=i%2?-42:39;
-  p.y=Math.min(192,p.y);
+  if (lie==='bunker') return {...g.bunkers[t<.45?0:1]};
+  const f=g.at(1);
+  if (lie==='green') return {x:f.x-44,y:f.y+6};
+  const p=g.at(Math.max(.11, Math.min(.72,t)));
+  if(lie==='rough') p.y+=i%2?-37:42;
+  p.y=Math.max(88,Math.min(188,p.y));
   return p;
 }
 
@@ -78,7 +81,7 @@ function landscape(g) {
   const {sky,ground,turf}=courses[theme];
   const plant=plants[theme];
   const rand=rng(g.seed);
-  const b=g.at(.5).y;
+  const b=g.at(.5).y, t=g.at(0), f=g.at(1), [left,right]=g.bunkers;
   const pine=(x,y,s,i)=>group(x,y,s,`<use href="#fir${i%2}"/>`);
   const sand=(x,y,a)=>group(x,y,1,`<g transform="rotate(${a})">
     <path fill="#ffe69e" stroke="#699b41" stroke-width="2" d="M-26 0Q-23-15-6-10T10-10C29-17 34 6 17 9S7 4-8 9-28 10-26 0"/>
@@ -91,12 +94,12 @@ function landscape(g) {
     ${many(10,i=>`<rect x="${i*5.3-26}" y="-10" width="4.6" height="20" fill="${i%2?'#edb369':'#ffcd81'}"/>`)}
     ${[-12,11].map(y=>group(0,y,1,`<path d="M-28 0H28" stroke="#663321" stroke-width="4"/><path d="M-28-1H28" stroke="#fde097" stroke-width="1.6"/>
     ${many(4,i=>group(i*18-27,0,1,'<rect x="-2" y="-6" width="4" height="8" fill="#874329"/><circle cy="-6" r="2.5" fill="#fad98c"/>'))}`)).join('')}</g>`);
-  const water=g.par===3?`<path d="M138 189C161 176 183 190 216 177S269 204 228 209S125 222 138 189Z" stroke="#a7c967" stroke-width="5" fill="#40b6b0"/>
+  const water=g.pond?`<path d="M138 189C161 176 183 190 216 177S269 204 228 209S125 222 138 189Z" stroke="#a7c967" stroke-width="5" fill="#40b6b0"/>
     <path class="shimmer" d="M158 198h19m26-4h13m-26 9h20" stroke="#caf5d4" stroke-width="2"/>`:
     `<g fill="none">${['#629845','#b3ca64','#f8d589','#80d8bd','#32b5b2','#249b9c'].map((c,i)=>`<path stroke="${c}" stroke-width="${[37,33,29,26,21,12][i]}" d="${creek}"/>`).join('')}
     <path class="rapids" stroke="#c9fee4" stroke-dasharray="3 12 12 23" stroke-width="1.6" transform="translate(5 0)" d="${creek}"/>
     <path class="rapids" stroke="#8ae2c8" stroke-dasharray="8 13 4 18" stroke-width="1.5" transform="translate(-7 0)" d="${creek}"/></g>${bridge}`;
-  const ribbon=`M51 169C113 169 128 ${b+8} 194 ${b}S284 121 336 124`;
+  const ribbon=`M${t.x} ${t.y}C113 ${t.y} 121 ${b+8} 194 ${b}S284 ${f.y-4} ${f.x} ${f.y}`;
   return `<defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".64" stop-color="${sky[1]}"/></linearGradient>
     <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="${ground[0]}"/><stop offset=".58" stop-color="#62aa4e"/><stop offset="1" stop-color="${ground[1]}"/></linearGradient>
@@ -114,20 +117,24 @@ function landscape(g) {
   ${many(18,i=>pine(i<7?i*6-5:80+i*6,114+rand()*10,.32+rand()*.48,i))}
   ${many(10,i=>pine(228+i*7,99+rand()*7,.25+rand()*.38,i))}
   ${many(125,()=>group(rand()*390,114+rand()*146,.3+rand()*.7,'<path fill="#d4ed73" opacity=".5" d="M0 0l-3-4 4 2 3-5-1 7z"/>'))}
-  <g fill="none" stroke-linecap="round">${['#589f4c','#76b948','${turf}','url(#cut)'].map((c,i)=>`<path d="${ribbon}" stroke="${c}" stroke-width="${[90,76,61,61][i]}"/>`).join('')}</g>
+  <g fill="none" stroke-linecap="round">${['#589f4c','#76b948',turf,'url(#cut)'].map((c,i)=>`<path d="${ribbon}" stroke="${c}" stroke-width="${[90,76,61,61][i]}"/>`).join('')}</g>
   ${water}
-  ${g.par===3?'':many(12,i=>pine(151+i*4,100+rand()*10,.3+rand()*.25,i))}
-  ${sand(118,117,10)}${sand(273,167,-13)}
-  ${group(332,125,1,'<ellipse rx="54" ry="32" fill="#69b450"/><ellipse rx="49" ry="28" fill="#95d258"/><ellipse rx="42" ry="23" fill="#d8ef77"/><ellipse rx="33" ry="18" fill="#c5e96e"/>')}
-  ${group(51,169,1,'<rect x="-22" y="-11" width="44" height="22" rx="5" fill="#cce97a" stroke="#72b94d" stroke-width="2"/><path stroke="#fffcd8" d="M-17-4H17"/><path stroke="#e5552a" stroke-width="4" d="M-17-7v6m34-6v6"/>')}
+  ${g.pond?'':many(12,i=>pine(151+i*4,100+rand()*10,.3+rand()*.25,i))}
+  ${sand(left.x,left.y,10)}${sand(right.x,right.y,-13)}
+  ${group(f.x-3,f.y,1,'<ellipse rx="54" ry="32" fill="#69b450"/><ellipse rx="49" ry="28" fill="#95d258"/><ellipse rx="42" ry="23" fill="#d8ef77"/><ellipse rx="33" ry="18" fill="#c5e96e"/>')}
+  ${group(t.x,t.y,1,'<rect x="-22" y="-11" width="44" height="22" rx="5" fill="#cce97a" stroke="#72b94d" stroke-width="2"/><path stroke="#fffcd8" d="M-17-4H17"/><path stroke="#e5552a" stroke-width="4" d="M-17-7v6m34-6v6"/>')}
   ${many(6,i=>pine(386+i*3,122+rand()*27,.7+rand()*.7,i))}
   ${many(theme===1?58:26,i=>{const x=rand()*410-10;return (x>175&&x<252)?'':pine(x,241+rand()*35,.6+rand()*.73,i)})}
-  ${many(24,i=>group(rand()*390,218+rand()*42,.6+rand()*.6,`<path stroke="#96c65a" stroke-width="2" d="M0 0l-4-9m6 8 3-12"/><circle cx="-4" cy="-9" r="2" fill="#ffd351"/><circle cx="5" cy="-13" r="2" fill="#fff6be"/>`))}
+  <g class="wildgrass">${many(24,i=>group(rand()*390,218+rand()*42,.6+rand()*.6,`<path stroke="#96c65a" stroke-width="2" d="M0 0l-4-9m6 8 3-12"/><circle cx="-4" cy="-9" r="2" fill="#ffd351"/><circle cx="5" cy="-13" r="2" fill="#fff6be"/>`))}
+  </g>
+  <path class="cloud-shade" d="M-40 120Q50 99 123 135T315 144Q373 171 310 178T132 168Q36 168-40 142Z" fill="#083854"/>
+  ${theme===6||theme===8?'<rect width="390" height="260" fill="#11224f" opacity=".32"/>':''}
+  ${weather(theme)}
   <rect width="390" height="260" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/>`;
 }
 
-export function renderMap(g,stops,{tee,hole,holed}) {
-  const f=g.at(1), s=g.at(0), last=stops.at(-1), prev=stops.at(-2);
+export function renderMap(g,stops,{tee,hole,holed,overlay=false}) {
+  const f=g.at(1), s=g.at(0), last=stops.at(-1),prev=stops.at(-2);
   const used=[...stops.map(p=>({...p,w:25})),{x:f.x+14,y:f.y-32,w:59},{...f,w:23}];
   function tag(p,word,dy,active=false,fixed=false) {
     const w=word.length*10+18;
@@ -147,32 +154,34 @@ export function renderMap(g,stops,{tee,hole,holed}) {
     if (active) return tag(p,word,-42,true,true);
     return '';
   }
-  const coords=stops.map(p=>p.x+','+p.y).join(' ');
+  const coords=stops.slice(0,-1).map(p=>p.x+','+p.y).join(' ');
   const labels=tag(f,holed&&last.word!==hole?last.word+' '+hole:hole,33,false,true)+tag(s,tee,31,stops.length===1,true)+
     stops.slice(1).reverse().map(p=>p.lie==='holed'?'':tag(p,p.word,p.y<150?-34:34,p.current)).join('');
-  const flying=last.justMoved&&prev;
-  const fx=flying?prev.x-last.x:0, fy=flying?prev.y-last.y:0;
-  const rise=Math.min(55,Math.hypot(fx,fy)*.46);
   const splash=last.lie==='water', grit=last.lie==='bunker';
   const spray=many(8,i=>`<circle r="${i%2+1.5}" fill="${splash?'#d5fffa':grit?'#ffe49f':'#548b33'}" style="--dx:${(i-3.5)*6}px;--dy:${-10-i%3*7}px"/>`);
-  return `<svg viewBox="0 0 390 260" role="img" aria-label="${esc(tee)} to ${esc(hole)}. ${holed?'Finished':'Playing from '+esc(last.word)}" xmlns="http://www.w3.org/2000/svg">
-  ${g.art??=landscape(g)}
-  <g fill="none" stroke-linecap="round"><polyline points="${coords}" stroke="#295838" opacity=".52" stroke-width="5"/><polyline points="${coords}" stroke="#fffbe8" stroke-width="3.3" stroke-dasharray="1 7"/></g>
-  ${labels}
-  ${stops.slice(0,-1).map(p=>group(p.x,p.y,1,'<circle r="4" fill="#fcfff3" stroke="#1c513f" stroke-width="2"/>')).join('')}
- ${group(f.x,f.y,1,`<g class="flag-group"><path d="M0 0l23 6 9-1-8 4-24-6" fill="#538e39" opacity=".6"/><ellipse rx="9" ry="4.4" fill="#174333" stroke="#f6ffcf" stroke-width="1.5"/><path d="M0 0V-46" stroke="#15493d" stroke-width="4"/><path d="M0 0V-46" stroke="#fffbe9" stroke-width="2"/><g class="cloth"><path fill="#fb4727" stroke="#fff5ca" stroke-width="1" d="M1-45Q13-50 21-45T38-45L32-35 38-28Q29-24 19-28T1-27Z"/><path d="M18-46q8 5 18 2l-5 9 5 6q-8 3-16 0z" fill="#c93621"/></g></g>`)}
-
-  ${group(last.x,last.y,1,`<g class="${flying?'flying':''} ${holed?'in-hole':''}" style="--fx:${fx}px;--fy:${fy}px;--rise:${-rise}px">
-    ${splash?'<ellipse class="splash-ring" rx="13" ry="5" fill="none" stroke="#e7fffa" stroke-width="2"/>':''}
-    <g class="landing">${spray}</g>
-    <g class="flight">
-      <ellipse cx="3" cy="5" rx="10" ry="5" fill="#124927" opacity=".45"/>
-      <g class="lift">
-        <circle r="14" fill="none" stroke="#fffde9" stroke-width="2"/>
-        <circle r="10" fill="url(#pearl)" stroke="#245e42" stroke-width="1.2"/>
-        <path d="M2 4h1m1-3h1m-6 5h1" stroke="#b6c8ba" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
+  const route=`<g class="markers">
+    <g fill="none" stroke-linecap="round"><polyline points="${coords}" stroke="#295838" opacity=".52" stroke-width="5"/><polyline points="${coords}" stroke="#fffbe8" stroke-width="3.3" stroke-dasharray="1 7"/></g>
+    ${prev?`<g class="next-leg" fill="none" stroke-linecap="round">
+      <path d="M${prev.x} ${prev.y}L${last.x} ${last.y}" stroke="#295838" opacity=".52" stroke-width="5"/>
+      <path d="M${prev.x} ${prev.y}L${last.x} ${last.y}" stroke="#fffbe8" stroke-width="3.3" stroke-dasharray="1 7"/>
+    </g>`:''}
+    ${labels}
+    ${stops.slice(0,-1).map(p=>group(p.x,p.y,1,'<circle r="4" fill="#fcfff3" stroke="#1c513f" stroke-width="2"/>')).join('')}
+  </g>
+  <path class="arc" stroke="#fffada" stroke-width="2.7" fill="none" opacity="0" stroke-linecap="round"/>
+  ${group(last.x,last.y,1,`<g class="ball-stop ${holed?'sunk':''}">
+    <g class="impact">${splash?'<ellipse class="wake" rx="13" ry="5" fill="none" stroke="#e7fffa" stroke-width="2"/>':''}${spray}</g>
+    <ellipse class="shadow" cx="3" cy="5" rx="10" ry="5" fill="#124927" opacity=".45"/>
+    <g class="ball">
+      <circle r="14" fill="none" stroke="#fffde9" stroke-width="2"/>
+      <circle r="10" fill="url(#pearl)" stroke="#245e42" stroke-width="1.2"/>
+      <path d="M2 4h1m1-3h1m-6 5h1" stroke="#b6c8ba" stroke-width="1.5" stroke-linecap="round"/>
     </g>
-  </g>`)}
-  </svg>`;
+  </g>`)}`;
+  if(overlay)return route;
+  return `<svg viewBox="0 0 390 260" role="img" aria-label="${esc(tee)} to ${esc(hole)}" xmlns="http://www.w3.org/2000/svg">
+  <g class="world">${g.art??=landscape(g)}
+   ${group(f.x,f.y,1,`<g class="flag-group"><path d="M0 0l23 6 9-1-8 4-24-6" fill="#538e39" opacity=".6"/><ellipse rx="9" ry="4.4" fill="#174333" stroke="#f6ffcf" stroke-width="1.5"/><path d="M0 0V-46" stroke="#15493d" stroke-width="4"/><path d="M0 0V-46" stroke="#fffbe9" stroke-width="2"/><g class="cloth"><path fill="#fb4727" stroke="#fff5ca" stroke-width="1" d="M1-45Q13-50 21-45T38-45L32-35 38-28Q29-24 19-28T1-27Z"/><path d="M18-46q8 5 18 2l-5 9 5 6q-8 3-16 0z" fill="#c93621"/></g></g>`)}
+
+  <g class="shots">${route}</g></g></svg>`;
 }

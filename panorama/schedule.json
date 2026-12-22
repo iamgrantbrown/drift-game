@@ -4,1827 +4,3975 @@
   {
    "tee": "corner",
    "hole": "key",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "shop",
+    "door"
+   ]
   },
   {
    "tee": "show",
    "hole": "guard",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "business",
+    "school",
+    "crossing"
+   ]
   },
   {
    "tee": "rest",
    "hole": "dream",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "game",
+    "day"
+   ]
   },
   {
    "tee": "arm",
    "hole": "salt",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "band",
+    "practice",
+    "time",
+    "table"
+   ]
   },
   {
    "tee": "pine",
    "hole": "card",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "house",
+    "key"
+   ]
   },
   {
    "tee": "mail",
    "hole": "point",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "bag",
+    "check"
+   ]
   },
   {
    "tee": "finger",
    "hole": "shift",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "food",
+    "market",
+    "day"
+   ]
   },
   {
    "tee": "flower",
    "hole": "game",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "garden",
+    "party"
+   ]
   },
   {
    "tee": "guitar",
    "hole": "code",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "shop",
+    "sign",
+    "post"
+   ]
   },
   {
    "tee": "ground",
    "hole": "truck",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "coffee",
+    "house",
+    "fire"
+   ]
   },
   {
    "tee": "church",
    "hole": "money",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "hall",
+    "way",
+    "side",
+    "pocket"
+   ]
   },
   {
    "tee": "touch",
    "hole": "fall",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "football",
+    "game",
+    "night"
+   ]
   },
   {
    "tee": "field",
    "hole": "teacher",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "work",
+    "sheet",
+    "music"
+   ]
   },
   {
    "tee": "rock",
    "hole": "waiting",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "music",
+    "video",
+    "call"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "door",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "box",
+    "car"
+   ]
   },
   {
    "tee": "football",
    "hole": "jack",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "team",
+    "sports",
+    "car"
+   ]
   },
   {
    "tee": "bed",
    "hole": "pipe",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "rock",
+    "hard",
+    "water"
+   ]
   },
   {
    "tee": "rail",
    "hole": "meat",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "road",
+    "show",
+    "business",
+    "lunch"
+   ]
   },
   {
    "tee": "steam",
    "hole": "video",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "boat",
+    "club",
+    "music"
+   ]
   },
   {
    "tee": "run",
    "hole": "meeting",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "down",
+    "town"
+   ]
   },
   {
    "tee": "gold",
    "hole": "guest",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fish",
+    "farm",
+    "house"
+   ]
   },
   {
    "tee": "stop",
    "hole": "boat",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "light",
+    "show"
+   ]
   },
   {
    "tee": "pay",
    "hole": "session",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "phone",
+    "case",
+    "study"
+   ]
   },
   {
    "tee": "practice",
    "hole": "bus",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "test",
+    "flight",
+    "school"
+   ]
   },
   {
    "tee": "ball",
    "hole": "apple",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "pit",
+    "stop",
+    "light",
+    "green"
+   ]
   },
   {
    "tee": "back",
    "hole": "ear",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "room",
+    "service",
+    "dog"
+   ]
   },
   {
    "tee": "farm",
    "hole": "frame",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "life",
+    "time"
+   ]
   },
   {
    "tee": "tool",
    "hole": "market",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "office",
+    "job"
+   ]
   },
   {
    "tee": "corner",
    "hole": "music",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "office",
+    "party"
+   ]
   },
   {
    "tee": "rest",
    "hole": "side",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "run",
+    "way"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "floor",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "street",
+    "fair",
+    "ground"
+   ]
   },
   {
    "tee": "boot",
    "hole": "style",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "camp",
+    "bed",
+    "side",
+    "street"
+   ]
   },
   {
    "tee": "post",
    "hole": "drop",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "code",
+    "red",
+    "eye"
+   ]
   },
   {
    "tee": "master",
    "hole": "bag",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "key",
+    "note",
+    "book"
+   ]
   },
   {
    "tee": "ground",
    "hole": "tag",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "coffee",
+    "house",
+    "price"
+   ]
   },
   {
    "tee": "show",
    "hole": "way",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "dog",
+    "walk"
+   ]
   },
   {
    "tee": "arm",
    "hole": "ride",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "band",
+    "wagon",
+    "train"
+   ]
   },
   {
    "tee": "support",
    "hole": "word",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "staff",
+    "room",
+    "key"
+   ]
   },
   {
    "tee": "church",
    "hole": "alarm",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "service",
+    "road",
+    "race",
+    "car"
+   ]
   },
   {
    "tee": "fun",
    "hole": "step",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "cat",
+    "door"
+   ]
   },
   {
    "tee": "middle",
    "hole": "service",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "class",
+    "room"
+   ]
   },
   {
    "tee": "mail",
    "hole": "drive",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "dog",
+    "food"
+   ]
   },
   {
    "tee": "bed",
    "hole": "point",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "clothes",
+    "pin"
+   ]
   },
   {
    "tee": "pine",
    "hole": "hall",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "house",
+    "music"
+   ]
   },
   {
    "tee": "football",
    "hole": "land",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "field",
+    "day",
+    "dream"
+   ]
   },
   {
    "tee": "state",
    "hole": "window",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "capital",
+    "city",
+    "bus",
+    "ticket"
+   ]
   },
   {
    "tee": "finger",
    "hole": "machine",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "print",
+    "run",
+    "time"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "card",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "game",
+    "face"
+   ]
   },
   {
    "tee": "rock",
    "hole": "meat",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "show",
+    "business",
+    "lunch"
+   ]
   },
   {
    "tee": "flower",
    "hole": "band",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "bed",
+    "cover"
+   ]
   },
   {
    "tee": "back",
    "hole": "partner",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "porch",
+    "swing",
+    "dance"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "horse",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "box",
+    "office",
+    "work"
+   ]
   },
   {
    "tee": "pay",
    "hole": "therapy",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "phone",
+    "screen",
+    "play",
+    "group"
+   ]
   },
   {
    "tee": "corner",
    "hole": "player",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "shop",
+    "door",
+    "key"
+   ]
   },
   {
    "tee": "box",
    "hole": "ticket",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "car",
+    "show"
+   ]
   },
   {
    "tee": "boot",
    "hole": "office",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "camp",
+    "bed",
+    "post"
+   ]
   },
   {
    "tee": "rail",
    "hole": "day",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "road",
+    "race"
+   ]
   },
   {
    "tee": "toy",
    "hole": "group",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "boat",
+    "club",
+    "music"
+   ]
   },
   {
    "tee": "ball",
    "hole": "lamp",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "game",
+    "time",
+    "table"
+   ]
   },
   {
    "tee": "city",
    "hole": "file",
-   "par": 5
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "street",
+    "food",
+    "court",
+    "case"
+   ]
   },
   {
    "tee": "storm",
    "hole": "book",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "cloud",
+    "cover",
+    "story"
+   ]
   },
   {
    "tee": "gold",
    "hole": "yard",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "star",
+    "ship"
+   ]
   },
   {
    "tee": "rest",
    "hole": "fan",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "team",
+    "sports"
+   ]
   },
   {
    "tee": "fun",
    "hole": "list",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "fact",
+    "check"
+   ]
   },
   {
    "tee": "stop",
    "hole": "engine",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "light",
+    "house",
+    "fire"
+   ]
   },
   {
    "tee": "steam",
    "hole": "stand",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "bath",
+    "house",
+    "music"
+   ]
   },
   {
    "tee": "run",
    "hole": "battle",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "down",
+    "town",
+    "square",
+    "dance"
+   ]
   },
   {
    "tee": "post",
    "hole": "rack",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "office",
+    "party",
+    "hat"
+   ]
   },
   {
    "tee": "bottle",
    "hole": "work",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "brush",
+    "fire"
+   ]
   },
   {
    "tee": "pine",
    "hole": "store",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "needle",
+    "work",
+    "book"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "door",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "center",
+    "stage"
+   ]
   },
   {
    "tee": "bag",
    "hole": "building",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "pipe",
+    "dream",
+    "team"
+   ]
   },
   {
    "tee": "court",
    "hole": "top",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "cat",
+    "tree"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "blue",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "memory",
+    "game",
+    "night",
+    "light"
+   ]
   },
   {
    "tee": "club",
    "hole": "wash",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "music",
+    "box",
+    "car"
+   ]
   },
   {
    "tee": "back",
    "hole": "tone",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "room",
+    "key",
+    "ring"
+   ]
   },
   {
    "tee": "flower",
    "hole": "track",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "show",
+    "boat",
+    "race"
+   ]
   },
   {
    "tee": "middle",
    "hole": "size",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "ear",
+    "ring"
+   ]
   },
   {
    "tee": "ground",
    "hole": "festival",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "water",
+    "main",
+    "street"
+   ]
   },
   {
    "tee": "show",
    "hole": "street",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "ticket",
+    "window",
+    "shopping"
+   ]
   },
   {
    "tee": "touch",
    "hole": "security",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "football",
+    "field",
+    "day",
+    "job"
+   ]
   },
   {
    "tee": "bed",
    "hole": "deal",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "cover",
+    "story",
+    "book"
+   ]
   },
   {
    "tee": "football",
    "hole": "place",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "team",
+    "meeting"
+   ]
   },
   {
    "tee": "corner",
    "hole": "member",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "pocket",
+    "watch",
+    "band"
+   ]
   },
   {
    "tee": "guitar",
    "hole": "line",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "store",
+    "credit"
+   ]
   },
   {
    "tee": "rock",
    "hole": "alarm",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "wall",
+    "street",
+    "car"
+   ]
   },
   {
    "tee": "ball",
    "hole": "end",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "pit",
+    "fall",
+    "back"
+   ]
   },
   {
    "tee": "rest",
    "hole": "hook",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "home",
+    "movie",
+    "star",
+    "fish"
+   ]
   },
   {
    "tee": "rail",
    "hole": "weight",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "road",
+    "construction",
+    "paper"
+   ]
   },
   {
    "tee": "stop",
    "hole": "hair",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "light",
+    "brown"
+   ]
   },
   {
    "tee": "steam",
    "hole": "space",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "power",
+    "house",
+    "work"
+   ]
   },
   {
    "tee": "gold",
    "hole": "service",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "fish",
+    "food"
+   ]
   },
   {
    "tee": "face",
    "hole": "guide",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "paint",
+    "ball",
+    "field"
+   ]
   },
   {
    "tee": "post",
    "hole": "doctor",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "code",
+    "red",
+    "eye"
+   ]
   },
   {
    "tee": "storm",
    "hole": "bike",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "door",
+    "way",
+    "side",
+    "road"
+   ]
   },
   {
    "tee": "master",
    "hole": "team",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "list",
+    "price",
+    "tag"
+   ]
   },
   {
    "tee": "tool",
    "hole": "break",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "box",
+    "spring"
+   ]
   },
   {
    "tee": "church",
    "hole": "plant",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "dog",
+    "house"
+   ]
   },
   {
    "tee": "club",
    "hole": "point",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "music",
+    "stand"
+   ]
   },
   {
    "tee": "pay",
    "hole": "stage",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "phone",
+    "call",
+    "center"
+   ]
   },
   {
    "tee": "arm",
    "hole": "book",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "rest",
+    "home",
+    "school"
+   ]
   },
   {
    "tee": "run",
    "hole": "blind",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "time",
+    "machine",
+    "shop",
+    "window"
+   ]
   },
   {
    "tee": "pine",
    "hole": "bag",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "apple",
+    "jelly",
+    "bean"
+   ]
   },
   {
    "tee": "middle",
    "hole": "show",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "name",
+    "game"
+   ]
   },
   {
    "tee": "boot",
    "hole": "road",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "camp",
+    "bed",
+    "side"
+   ]
   },
   {
    "tee": "back",
    "hole": "chain",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "wall",
+    "paper"
+   ]
   },
   {
    "tee": "finger",
    "hole": "tag",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "nail",
+    "file",
+    "name"
+   ]
   },
   {
    "tee": "fun",
    "hole": "guard",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "plant",
+    "life"
+   ]
   },
   {
    "tee": "security",
    "hole": "path",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "force",
+    "field",
+    "test",
+    "flight"
+   ]
   },
   {
    "tee": "football",
    "hole": "fee",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "practice",
+    "room",
+    "service"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "cap",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "meat",
+    "ball"
+   ]
   },
   {
    "tee": "ball",
    "hole": "wheel",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "boy",
+    "band",
+    "wagon"
+   ]
   },
   {
    "tee": "box",
    "hole": "plan",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "car",
+    "payment"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "top",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "day",
+    "time",
+    "table"
+   ]
   },
   {
    "tee": "flower",
    "hole": "video",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "garden",
+    "party",
+    "music"
+   ]
   },
   {
    "tee": "farm",
    "hole": "tip",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "house",
+    "cat",
+    "fish",
+    "finger"
+   ]
   },
   {
    "tee": "bed",
    "hole": "color",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "bug",
+    "spray",
+    "paint"
+   ]
   },
   {
    "tee": "rest",
    "hole": "band",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "stop",
+    "watch"
+   ]
   },
   {
    "tee": "guitar",
    "hole": "site",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "music",
+    "school",
+    "building"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "time",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "memory",
+    "game"
+   ]
   },
   {
    "tee": "touch",
    "hole": "project",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "screen",
+    "play",
+    "group"
+   ]
   },
   {
    "tee": "rail",
    "hole": "money",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "road",
+    "construction",
+    "paper"
+   ]
   },
   {
    "tee": "corner",
    "hole": "mouse",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "office",
+    "work",
+    "out",
+    "field"
+   ]
   },
   {
    "tee": "ground",
    "hole": "bone",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "water",
+    "fall",
+    "back"
+   ]
   },
   {
    "tee": "post",
    "hole": "music",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "office",
+    "party"
+   ]
   },
   {
    "tee": "church",
    "hole": "case",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "desk",
+    "phone"
+   ]
   },
   {
    "tee": "steam",
    "hole": "stick",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "ship",
+    "yard"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "door",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "game",
+    "store",
+    "front"
+   ]
   },
   {
    "tee": "show",
    "hole": "watch",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "dog",
+    "whistle",
+    "stop"
+   ]
   },
   {
    "tee": "boot",
    "hole": "building",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "camp",
+    "bed",
+    "post",
+    "office"
+   ]
   },
   {
    "tee": "gold",
    "hole": "school",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "star",
+    "sign",
+    "language"
+   ]
   },
   {
    "tee": "run",
    "hole": "house",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "down",
+    "town"
+   ]
   },
   {
    "tee": "club",
    "hole": "cake",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "cat",
+    "fish"
+   ]
   },
   {
    "tee": "back",
    "hole": "player",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "hand",
+    "ball"
+   ]
   },
   {
    "tee": "middle",
    "hole": "bike",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "school",
+    "paper",
+    "trail"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "guide",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "time",
+    "out",
+    "field"
+   ]
   },
   {
    "tee": "arm",
    "hole": "bottle",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "band",
+    "name",
+    "plate",
+    "glass"
+   ]
   },
   {
    "tee": "court",
    "hole": "code",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "paint",
+    "color"
+   ]
   },
   {
    "tee": "pine",
    "hole": "space",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "needle",
+    "work"
+   ]
   },
   {
    "tee": "fun",
    "hole": "front",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fair",
+    "ground",
+    "water"
+   ]
   },
   {
    "tee": "stop",
    "hole": "game",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "watch",
+    "party"
+   ]
   },
   {
    "tee": "box",
    "hole": "trade",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "office",
+    "job",
+    "fair"
+   ]
   },
   {
    "tee": "field",
    "hole": "stroke",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "day",
+    "shift",
+    "key"
+   ]
   },
   {
    "tee": "security",
    "hole": "ski",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "deposit",
+    "box",
+    "spring",
+    "water"
+   ]
   },
   {
    "tee": "farm",
    "hole": "start",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "life",
+    "boat",
+    "race"
+   ]
   },
   {
    "tee": "finger",
    "hole": "time",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "print",
+    "run"
+   ]
   },
   {
    "tee": "rest",
    "hole": "report",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "school",
+    "book"
+   ]
   },
   {
    "tee": "tool",
    "hole": "fast",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "box",
+    "spring",
+    "break"
+   ]
   },
   {
    "tee": "rail",
    "hole": "captain",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "car",
+    "racing",
+    "team"
+   ]
   },
   {
    "tee": "touch",
    "hole": "bar",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "screen",
+    "door",
+    "handle"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "mill",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "memory",
+    "card",
+    "table",
+    "saw"
+   ]
   },
   {
    "tee": "steam",
    "hole": "fish",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "train",
+    "track",
+    "star"
+   ]
   },
   {
    "tee": "city",
    "hole": "order",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "bus",
+    "pass",
+    "word"
+   ]
   },
   {
    "tee": "mother",
    "hole": "horse",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "goose",
+    "egg",
+    "white"
+   ]
   },
   {
    "tee": "rock",
    "hole": "bus",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "garden",
+    "party"
+   ]
   },
   {
    "tee": "bed",
    "hole": "window",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "rock",
+    "concert",
+    "ticket"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "master",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "room",
+    "key",
+    "ring"
+   ]
   },
   {
    "tee": "storm",
    "hole": "animal",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "door",
+    "stop",
+    "watch",
+    "party"
+   ]
   },
   {
    "tee": "football",
    "hole": "prize",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "ticket",
+    "office",
+    "door"
+   ]
   },
   {
    "tee": "back",
    "hole": "boat",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "side",
+    "show"
+   ]
   },
   {
    "tee": "church",
    "hole": "cover",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "dog",
+    "bed"
+   ]
   },
   {
    "tee": "ball",
    "hole": "station",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "park",
+    "ranger"
+   ]
   },
   {
    "tee": "middle",
    "hole": "home",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "school",
+    "day",
+    "care"
+   ]
   },
   {
    "tee": "court",
    "hole": "project",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "case",
+    "study",
+    "group"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "white",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "date",
+    "night",
+    "light",
+    "snow"
+   ]
   },
   {
    "tee": "state",
    "hole": "bag",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fair",
+    "play",
+    "book"
+   ]
   },
   {
    "tee": "stop",
    "hole": "walk",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "sign",
+    "board"
+   ]
   },
   {
    "tee": "mail",
    "hole": "girl",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "spring",
+    "flower"
+   ]
   },
   {
    "tee": "flower",
    "hole": "music",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "bed",
+    "sheet"
+   ]
   },
   {
    "tee": "practice",
    "hole": "hair",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "area",
+    "code",
+    "red"
+   ]
   },
   {
    "tee": "finger",
    "hole": "travel",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "print",
+    "run",
+    "time"
+   ]
   },
   {
    "tee": "post",
    "hole": "moon",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "code",
+    "name",
+    "brand",
+    "new"
+   ]
   },
   {
    "tee": "rest",
    "hole": "stage",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "town",
+    "center"
+   ]
   },
   {
    "tee": "pay",
    "hole": "show",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "day",
+    "light"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "lift",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "memory",
+    "game",
+    "face"
+   ]
   },
   {
    "tee": "run",
    "hole": "hall",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "down",
+    "town"
+   ]
   },
   {
    "tee": "arm",
    "hole": "seat",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "pit",
+    "fall",
+    "back"
+   ]
   },
   {
    "tee": "support",
    "hole": "flight",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "team",
+    "work",
+    "space"
+   ]
   },
   {
    "tee": "boot",
    "hole": "ride",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "camp",
+    "fire",
+    "house",
+    "boat"
+   ]
   },
   {
    "tee": "bed",
    "hole": "sports",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "rock",
+    "salt",
+    "water"
+   ]
   },
   {
    "tee": "touch",
    "hole": "room",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "football",
+    "practice"
+   ]
   },
   {
    "tee": "farm",
    "hole": "track",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "life",
+    "boat",
+    "race"
+   ]
   },
   {
    "tee": "rail",
    "hole": "area",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "road",
+    "surface"
+   ]
   },
   {
    "tee": "fun",
    "hole": "dance",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fair",
+    "trade",
+    "school"
+   ]
   },
   {
    "tee": "starting",
    "hole": "table",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "gate",
+    "way",
+    "side"
+   ]
   },
   {
    "tee": "corner",
    "hole": "fast",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "office",
+    "work",
+    "day",
+    "break"
+   ]
   },
   {
    "tee": "field",
    "hole": "car",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "guide",
+    "dog",
+    "toy"
+   ]
   },
   {
    "tee": "ball",
    "hole": "life",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "game",
+    "night"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "dog",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "street",
+    "smart",
+    "watch"
+   ]
   },
   {
    "tee": "steam",
    "hole": "piece",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "bath",
+    "time"
+   ]
   },
   {
    "tee": "bottle",
    "hole": "shift",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "brush",
+    "fire",
+    "work"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "star",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "break",
+    "fast",
+    "track"
+   ]
   },
   {
    "tee": "tool",
    "hole": "tennis",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "box",
+    "car",
+    "pool",
+    "table"
+   ]
   },
   {
    "tee": "mail",
    "hole": "glass",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "road",
+    "safety"
+   ]
   },
   {
    "tee": "stop",
    "hole": "member",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "sign",
+    "board"
+   ]
   },
   {
    "tee": "middle",
    "hole": "style",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "school",
+    "night",
+    "life"
+   ]
   },
   {
    "tee": "football",
    "hole": "chair",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "ticket",
+    "office"
+   ]
   },
   {
    "tee": "show",
    "hole": "perfect",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "ticket",
+    "sales",
+    "pitch"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "meeting",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "memory",
+    "card",
+    "board"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "engine",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "area",
+    "code",
+    "word",
+    "search"
+   ]
   },
   {
    "tee": "arm",
    "hole": "center",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "band",
+    "practice",
+    "test"
+   ]
   },
   {
    "tee": "practice",
    "hole": "floor",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "swing",
+    "dance"
+   ]
   },
   {
    "tee": "storm",
    "hole": "job",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "drain",
+    "pipe",
+    "dream"
+   ]
   },
   {
    "tee": "gold",
    "hole": "door",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "dust",
+    "storm"
+   ]
   },
   {
    "tee": "rest",
    "hole": "hair",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "stop",
+    "light",
+    "brown"
+   ]
   },
   {
    "tee": "guitar",
    "hole": "down",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "music",
+    "hall",
+    "mark"
+   ]
   },
   {
    "tee": "support",
    "hole": "fishing",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "team",
+    "work",
+    "horse",
+    "fly"
+   ]
   },
   {
    "tee": "boot",
    "hole": "story",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "camp",
+    "bed",
+    "cover"
+   ]
   },
   {
    "tee": "touch",
    "hole": "music",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "football",
+    "club"
+   ]
   },
   {
    "tee": "post",
    "hole": "power",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "box",
+    "spring",
+    "water"
+   ]
   },
   {
    "tee": "box",
    "hole": "travel",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "office",
+    "space"
+   ]
   },
   {
    "tee": "security",
    "hole": "stick",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "guard",
+    "rail",
+    "yard"
+   ]
   },
   {
    "tee": "rock",
    "hole": "basket",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "candy",
+    "corn",
+    "bread"
+   ]
   },
   {
    "tee": "state",
    "hole": "rain",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "capital",
+    "city",
+    "street",
+    "light"
+   ]
   },
   {
    "tee": "run",
    "hole": "guest",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "down",
+    "town",
+    "house"
+   ]
   },
   {
    "tee": "farm",
    "hole": "game",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "house",
+    "party"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "bank",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "break",
+    "fast",
+    "food"
+   ]
   },
   {
    "tee": "mail",
    "hole": "line",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "bag",
+    "pipe"
+   ]
   },
   {
    "tee": "back",
    "hole": "age",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "ground",
+    "floor",
+    "space"
+   ]
   },
   {
    "tee": "city",
    "hole": "clothes",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "center",
+    "field",
+    "work"
+   ]
   },
   {
    "tee": "fun",
    "hole": "pool",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "house",
+    "cat",
+    "toy",
+    "car"
+   ]
   },
   {
    "tee": "pine",
    "hole": "piece",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "ring",
+    "master"
+   ]
   },
   {
    "tee": "steam",
    "hole": "cat",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "power",
+    "house"
+   ]
   },
   {
    "tee": "club",
    "hole": "neck",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "soda",
+    "pop",
+    "bottle"
+   ]
   },
   {
    "tee": "corner",
    "hole": "life",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "store",
+    "shelf"
+   ]
   },
   {
    "tee": "stop",
    "hole": "night",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "sign",
+    "language",
+    "school"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "jacket",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "street",
+    "light",
+    "rain"
+   ]
   },
   {
    "tee": "bed",
    "hole": "cabinet",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "rock",
+    "show",
+    "case",
+    "file"
+   ]
   },
   {
    "tee": "gold",
    "hole": "mirror",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "rush",
+    "hour",
+    "hand"
+   ]
   },
   {
    "tee": "rail",
    "hole": "case",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "road",
+    "show"
+   ]
   },
   {
    "tee": "show",
    "hole": "dream",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "boat",
+    "race",
+    "day"
+   ]
   },
   {
    "tee": "ball",
    "hole": "center",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "field",
+    "test"
+   ]
   },
   {
    "tee": "pay",
    "hole": "ring",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "day",
+    "shift",
+    "key"
+   ]
   },
   {
    "tee": "rest",
    "hole": "food",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "stop",
+    "watch",
+    "dog"
+   ]
   },
   {
    "tee": "court",
    "hole": "pack",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "house",
+    "fly",
+    "paper",
+    "back"
+   ]
   },
   {
    "tee": "football",
    "hole": "tree",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "shirt",
+    "pocket",
+    "money"
+   ]
   },
   {
    "tee": "field",
    "hole": "page",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "day",
+    "care",
+    "home"
+   ]
   },
   {
    "tee": "support",
    "hole": "fair",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "group",
+    "photo",
+    "book"
+   ]
   },
   {
    "tee": "touch",
    "hole": "book",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "screen",
+    "play"
+   ]
   },
   {
    "tee": "middle",
    "hole": "frame",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "school",
+    "lunch",
+    "time"
+   ]
   },
   {
    "tee": "flower",
    "hole": "proof",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "box",
+    "spring",
+    "water"
+   ]
   },
   {
    "tee": "storm",
    "hole": "slide",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "drain",
+    "pipe",
+    "dream",
+    "land"
+   ]
   },
   {
    "tee": "arm",
    "hole": "table",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "band",
+    "practice",
+    "round"
+   ]
   },
   {
    "tee": "tool",
    "hole": "clock",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "box",
+    "car",
+    "alarm"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "snow",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "date",
+    "night",
+    "light"
+   ]
   },
   {
    "tee": "video",
    "hole": "letter",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "chat",
+    "show",
+    "business"
+   ]
   },
   {
    "tee": "guitar",
    "hole": "face",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "pick",
+    "pocket",
+    "watch"
+   ]
   },
   {
    "tee": "church",
    "hole": "car",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "service",
+    "dog",
+    "toy"
+   ]
   },
   {
    "tee": "state",
    "hole": "salt",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "fair",
+    "ground",
+    "coffee",
+    "table"
+   ]
   },
   {
    "tee": "box",
    "hole": "master",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "car",
+    "key",
+    "ring"
+   ]
   },
   {
    "tee": "toy",
    "hole": "call",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "train",
+    "service"
+   ]
   },
   {
    "tee": "mail",
    "hole": "tower",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "truck",
+    "stop",
+    "watch"
+   ]
   },
   {
    "tee": "corner",
    "hole": "end",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "store",
+    "front"
+   ]
   },
   {
    "tee": "starting",
    "hole": "trip",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "block",
+    "party",
+    "bus"
+   ]
   },
   {
    "tee": "ground",
    "hole": "prize",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "water",
+    "glass",
+    "door"
+   ]
   },
   {
    "tee": "security",
    "hole": "front",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "camera",
+    "phone",
+    "book",
+    "store"
+   ]
   },
   {
    "tee": "rock",
    "hole": "pin",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "solid",
+    "food",
+    "safety"
+   ]
   },
   {
    "tee": "pay",
    "hole": "game",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "phone",
+    "card"
+   ]
   },
   {
    "tee": "mother",
    "hole": "life",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "goose",
+    "egg",
+    "plant"
+   ]
   },
   {
    "tee": "football",
    "hole": "back",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "game",
+    "play"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "hair",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "area",
+    "code",
+    "red"
+   ]
   },
   {
    "tee": "gold",
    "hole": "fee",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fish",
+    "food",
+    "service"
+   ]
   },
   {
    "tee": "ball",
    "hole": "festival",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "field",
+    "test",
+    "paper",
+    "kite"
+   ]
   },
   {
    "tee": "bed",
    "hole": "ride",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "side",
+    "road",
+    "bike"
+   ]
   },
   {
    "tee": "farm",
    "hole": "tag",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "house",
+    "price"
+   ]
   },
   {
    "tee": "middle",
    "hole": "bowl",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "name",
+    "plate",
+    "glass"
+   ]
   },
   {
    "tee": "rest",
    "hole": "word",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "room",
+    "key"
+   ]
   },
   {
    "tee": "pine",
    "hole": "rack",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "top",
+    "coat"
+   ]
   },
   {
    "tee": "tool",
    "hole": "bottle",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "spring",
+    "water"
+   ]
   },
   {
    "tee": "stop",
    "hole": "oil",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "light",
+    "blue",
+    "bird",
+    "bath"
+   ]
   },
   {
    "tee": "touch",
    "hole": "video",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "football",
+    "club",
+    "music"
+   ]
   },
   {
    "tee": "show",
    "hole": "sheet",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "dog",
+    "bed"
+   ]
   },
   {
    "tee": "run",
    "hole": "ticket",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "way",
+    "side",
+    "show"
+   ]
   },
   {
    "tee": "flower",
    "hole": "card",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "bed",
+    "post"
+   ]
   },
   {
    "tee": "fun",
    "hole": "jam",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "house",
+    "fly",
+    "paper"
+   ]
   },
   {
    "tee": "arm",
    "hole": "camp",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "rest",
+    "home",
+    "base"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "year",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "memory",
+    "game",
+    "night",
+    "school"
+   ]
   },
   {
    "tee": "finger",
    "hole": "stand",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "tip",
+    "top",
+    "hat"
+   ]
   },
   {
    "tee": "box",
    "hole": "player",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "car",
+    "horn"
+   ]
   },
   {
    "tee": "post",
    "hole": "tower",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "office",
+    "door",
+    "bell"
+   ]
   },
   {
    "tee": "support",
    "hole": "place",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "staff",
+    "meeting"
+   ]
   },
   {
    "tee": "front",
    "hole": "team",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "desk",
+    "phone",
+    "tag"
+   ]
   },
   {
    "tee": "court",
    "hole": "pass",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "case",
+    "study",
+    "hall"
+   ]
   },
   {
    "tee": "mail",
    "hole": "apple",
-   "par": 5
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "truck",
+    "stop",
+    "light",
+    "green"
+   ]
   },
   {
    "tee": "storm",
    "hole": "party",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "door",
+    "stop",
+    "watch"
+   ]
   },
   {
    "tee": "back",
    "hole": "top",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "side",
+    "table"
+   ]
   },
   {
    "tee": "gold",
    "hole": "music",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fish",
+    "cake",
+    "pop"
+   ]
   },
   {
    "tee": "church",
    "hole": "machine",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "choir",
+    "practice",
+    "time"
+   ]
   },
   {
    "tee": "corner",
    "hole": "farm",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "pocket",
+    "money",
+    "tree"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "jacket",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "hour",
+    "hand",
+    "book"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "wind",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "area",
+    "code",
+    "red",
+    "head"
+   ]
   },
   {
    "tee": "rail",
    "hole": "end",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "car",
+    "seat",
+    "back"
+   ]
   },
   {
    "tee": "football",
    "hole": "space",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "team",
+    "work"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "step",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "day",
+    "break",
+    "dance"
+   ]
   },
   {
    "tee": "rock",
    "hole": "call",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "music",
+    "video"
+   ]
   },
   {
    "tee": "rest",
    "hole": "ground",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "home",
+    "base",
+    "camp"
+   ]
   },
   {
    "tee": "pay",
    "hole": "face",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "phone",
+    "card",
+    "game"
+   ]
   },
   {
    "tee": "touch",
    "hole": "soap",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "screen",
+    "play",
+    "back",
+    "hand"
+   ]
   },
   {
    "tee": "middle",
    "hole": "word",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "school",
+    "bus",
+    "pass"
+   ]
   },
   {
    "tee": "field",
    "hole": "mark",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "study",
+    "hall"
+   ]
   },
   {
    "tee": "stop",
    "hole": "market",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "watch",
+    "dog",
+    "food"
+   ]
   },
   {
    "tee": "flower",
    "hole": "manager",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "box",
+    "office"
+   ]
   },
   {
    "tee": "starting",
    "hole": "piece",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "block",
+    "party",
+    "time"
+   ]
   },
   {
    "tee": "bottle",
    "hole": "horse",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "brush",
+    "fire",
+    "work"
+   ]
   },
   {
    "tee": "city",
    "hole": "tape",
-   "par": 5
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "block",
+    "party",
+    "music",
+    "video"
+   ]
   },
   {
    "tee": "tool",
    "hole": "ticket",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "shed",
+    "light",
+    "show"
+   ]
   },
   {
    "tee": "bed",
    "hole": "shop",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "rock",
+    "candy"
+   ]
   },
   {
    "tee": "park",
    "hole": "bar",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "gate",
+    "way",
+    "side"
+   ]
   },
   {
    "tee": "post",
    "hole": "window",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "box",
+    "car"
+   ]
   },
   {
    "tee": "practice",
    "hole": "order",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "area",
+    "code",
+    "word"
+   ]
   },
   {
    "tee": "boot",
    "hole": "game",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "camp",
+    "fire",
+    "ball"
+   ]
   },
   {
    "tee": "church",
    "hole": "basket",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "bell",
+    "pepper",
+    "corn",
+    "bread"
+   ]
   },
   {
    "tee": "corner",
    "hole": "guard",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "store",
+    "shelf",
+    "life"
+   ]
   },
   {
    "tee": "ball",
    "hole": "book",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "field",
+    "guide"
+   ]
   },
   {
    "tee": "pine",
    "hole": "ear",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "top",
+    "dog"
+   ]
   },
   {
    "tee": "steam",
    "hole": "guest",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "power",
+    "house"
+   ]
   },
   {
    "tee": "fun",
    "hole": "tank",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fair",
+    "ground",
+    "water"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "dust",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "hour",
+    "hand",
+    "saw"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "animal",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "street",
+    "smart",
+    "watch",
+    "party"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "boy",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "memory",
+    "game",
+    "ball"
+   ]
   },
   {
    "tee": "rock",
    "hole": "jacket",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "star",
+    "dust"
+   ]
   },
   {
    "tee": "show",
    "hole": "trail",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "business",
+    "school",
+    "paper"
+   ]
   },
   {
    "tee": "rail",
    "hole": "team",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "car",
+    "racing"
+   ]
   },
   {
    "tee": "touch",
    "hole": "ring",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "screen",
+    "door",
+    "key"
+   ]
   },
   {
    "tee": "security",
    "hole": "space",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "deposit",
+    "box",
+    "office"
+   ]
   },
   {
    "tee": "mail",
    "hole": "science",
-   "par": 5
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "car",
+    "model",
+    "rocket"
+   ]
   },
   {
    "tee": "support",
    "hole": "mark",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "group",
+    "photo",
+    "book"
+   ]
   },
   {
    "tee": "rest",
    "hole": "name",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "area",
+    "code"
+   ]
   },
   {
    "tee": "stop",
    "hole": "design",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "sign",
+    "board",
+    "game"
+   ]
   },
   {
    "tee": "back",
    "hole": "case",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "side",
+    "show"
+   ]
   },
   {
    "tee": "pay",
    "hole": "night",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "day",
+    "job",
+    "opening"
+   ]
   },
   {
    "tee": "tool",
    "hole": "horse",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "office",
+    "work"
+   ]
   },
   {
    "tee": "bag",
    "hole": "walk",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "pipe",
+    "dream",
+    "job",
+    "board"
+   ]
   },
   {
    "tee": "middle",
    "hole": "pad",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "class",
+    "room",
+    "key"
+   ]
   },
   {
    "tee": "toy",
    "hole": "post",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "truck",
+    "bed"
+   ]
   },
   {
    "tee": "state",
    "hole": "table",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "fair",
+    "ground",
+    "coffee"
+   ]
   },
   {
    "tee": "corner",
    "hole": "dog",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "pocket",
+    "watch"
+   ]
   },
   {
    "tee": "church",
    "hole": "pin",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "service",
+    "dog",
+    "hair"
+   ]
   },
   {
    "tee": "arm",
    "hole": "place",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "rest",
+    "home",
+    "work"
+   ]
   },
   {
    "tee": "club",
    "hole": "wind",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "house",
+    "cat",
+    "fish",
+    "tail"
+   ]
   },
   {
    "tee": "ball",
    "hole": "music",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "game",
+    "night",
+    "club"
+   ]
   },
   {
    "tee": "practice",
    "hole": "party",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "swing",
+    "dance"
+   ]
   },
   {
    "tee": "lunch",
    "hole": "brown",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "date",
+    "night",
+    "light"
+   ]
   },
   {
    "tee": "city",
    "hole": "word",
-   "par": 3
+   "par": 3,
+   "level": "Classic",
+   "line": [
+    "bus",
+    "pass"
+   ]
   },
   {
    "tee": "bed",
    "hole": "square",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "side",
+    "street",
+    "market"
+   ]
   },
   {
    "tee": "pine",
    "hole": "food",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "tree",
+    "ring",
+    "finger"
+   ]
   },
   {
    "tee": "mother",
    "hole": "carrier",
-   "par": 5
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "ship",
+    "building",
+    "block",
+    "letter"
+   ]
   },
   {
    "tee": "flower",
    "hole": "drop",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "bed",
+    "clothes",
+    "pin"
+   ]
   },
   {
    "tee": "box",
    "hole": "day",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "car",
+    "race"
+   ]
   },
   {
    "tee": "football",
    "hole": "fast",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "practice",
+    "day",
+    "break"
+   ]
   },
   {
    "tee": "ground",
    "hole": "door",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "coffee",
+    "shop"
+   ]
   },
   {
    "tee": "touch",
    "hole": "sign",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "screen",
+    "print",
+    "shop"
+   ]
   },
   {
    "tee": "steam",
    "hole": "dress",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "bath",
+    "house",
+    "party"
+   ]
   },
   {
    "tee": "waiting",
    "hole": "start",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "area",
+    "code",
+    "red",
+    "head"
+   ]
   },
   {
    "tee": "stop",
    "hole": "girl",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "sign",
+    "language",
+    "school"
+   ]
   },
   {
    "tee": "support",
    "hole": "chain",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "staff",
+    "room",
+    "key"
+   ]
   },
   {
    "tee": "video",
    "hole": "building",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "recording",
+    "studio",
+    "apartment"
+   ]
   },
   {
    "tee": "rail",
    "hole": "call",
-   "par": 3
+   "par": 3,
+   "level": "Easy",
+   "line": [
+    "car",
+    "service"
+   ]
   },
   {
    "tee": "shopping",
    "hole": "member",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "center",
+    "stage",
+    "crew"
+   ]
   },
   {
    "tee": "post",
    "hole": "jacket",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "office",
+    "space",
+    "suit"
+   ]
   },
   {
    "tee": "toy",
    "hole": "audience",
-   "par": 5
+   "par": 5,
+   "level": "Hard",
+   "line": [
+    "train",
+    "set",
+    "design",
+    "studio"
+   ]
   },
   {
    "tee": "tool",
    "hole": "zone",
-   "par": 4
+   "par": 5,
+   "level": "Expert",
+   "line": [
+    "box",
+    "spring",
+    "time"
+   ]
   },
   {
    "tee": "muscle",
    "hole": "school",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "memory",
+    "game",
+    "night"
+   ]
   },
   {
    "tee": "pay",
    "hole": "paper",
-   "par": 4
+   "par": 4,
+   "level": "Classic",
+   "line": [
+    "phone",
+    "screen",
+    "test"
+   ]
   },
   {
    "tee": "back",
    "hole": "dog",
-   "par": 3
+   "par": 4,
+   "level": "Expert",
+   "line": [
+    "pocket",
+    "watch"
+   ]
   }
  ],
  "practice": [
@@ -1832,1104 +3980,2412 @@
    {
     "tee": "rock",
     "hole": "service",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "music",
+     "room"
+    ]
    },
    {
-    "tee": "middle",
-    "hole": "key",
-    "par": 3
-   },
-   {
-    "tee": "rail",
-    "hole": "press",
-    "par": 4
-   },
-   {
-    "tee": "show",
-    "hole": "player",
-    "par": 3
-   },
-   {
-    "tee": "bed",
-    "hole": "stage",
-    "par": 4
-   },
-   {
-    "tee": "rest",
-    "hole": "wash",
-    "par": 4
+    "tee": "steam",
+    "hole": "fly",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "power",
+     "house"
+    ]
    },
    {
     "tee": "mail",
-    "hole": "cup",
-    "par": 5
+    "hole": "color",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "service",
+     "dog",
+     "hair"
+    ]
    },
    {
-    "tee": "touch",
-    "hole": "mill",
-    "par": 4
+    "tee": "flower",
+    "hole": "zone",
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "bed",
+     "time"
+    ]
    },
    {
-    "tee": "football",
-    "hole": "base",
-    "par": 5
+    "tee": "support",
+    "hole": "list",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "team",
+     "photo",
+     "book"
+    ]
    },
    {
-    "tee": "box",
-    "hole": "team",
-    "par": 3
+    "tee": "tool",
+    "hole": "day",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "box",
+     "car",
+     "race"
+    ]
+   },
+   {
+    "tee": "farm",
+    "hole": "pack",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "fresh",
+     "water",
+     "fall",
+     "back"
+    ]
+   },
+   {
+    "tee": "stop",
+    "hole": "manager",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "light",
+     "snow",
+     "bank"
+    ]
+   },
+   {
+    "tee": "park",
+    "hole": "bike",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "gate",
+     "way",
+     "side",
+     "road"
+    ]
+   },
+   {
+    "tee": "club",
+    "hole": "door",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "sandwich",
+     "shop"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "master",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "break",
+     "dance",
+     "school"
+    ]
    },
    {
-    "tee": "run",
-    "hole": "paint",
-    "par": 4
+    "tee": "pay",
+    "hole": "hall",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "phone",
+     "case",
+     "study"
+    ]
    },
    {
     "tee": "storm",
     "hole": "root",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "door",
+     "prize",
+     "money",
+     "tree"
+    ]
    },
    {
-    "tee": "guitar",
-    "hole": "entrance",
-    "par": 4
+    "tee": "post",
+    "hole": "section",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "office",
+     "party",
+     "horn"
+    ]
    },
    {
     "tee": "state",
-    "hole": "boy",
-    "par": 4
+    "hole": "boat",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fair",
+     "game",
+     "show"
+    ]
    },
    {
     "tee": "corner",
     "hole": "jack",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "store",
+     "house",
+     "cat",
+     "flap"
+    ]
    },
    {
-    "tee": "steam",
-    "hole": "bus",
-    "par": 4
+    "tee": "waiting",
+    "hole": "deck",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "game",
+     "face",
+     "card"
+    ]
    },
    {
     "tee": "pine",
-    "hole": "guide",
-    "par": 5
+    "hole": "captain",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "needle",
+     "work",
+     "space",
+     "ship"
+    ]
    }
   ],
   [
    {
     "tee": "football",
     "hole": "tag",
-    "par": 3
-   },
-   {
-    "tee": "rest",
-    "hole": "face",
-    "par": 3
-   },
-   {
-    "tee": "rail",
-    "hole": "waiting",
-    "par": 4
-   },
-   {
-    "tee": "bed",
-    "hole": "ball",
-    "par": 3
-   },
-   {
-    "tee": "state",
-    "hole": "front",
-    "par": 4
-   },
-   {
-    "tee": "middle",
-    "hole": "trade",
-    "par": 4
-   },
-   {
-    "tee": "boot",
-    "hole": "press",
-    "par": 5
-   },
-   {
-    "tee": "touch",
-    "hole": "level",
-    "par": 4
-   },
-   {
-    "tee": "post",
-    "hole": "bread",
-    "par": 5
-   },
-   {
-    "tee": "box",
-    "hole": "table",
-    "par": 3
-   },
-   {
-    "tee": "stop",
-    "hole": "group",
-    "par": 4
-   },
-   {
-    "tee": "support",
-    "hole": "floor",
-    "par": 4
-   },
-   {
-    "tee": "fun",
-    "hole": "crash",
-    "par": 5
-   },
-   {
-    "tee": "lunch",
-    "hole": "rack",
-    "par": 4
-   },
-   {
-    "tee": "court",
-    "hole": "mark",
-    "par": 4
-   },
-   {
-    "tee": "security",
-    "hole": "age",
-    "par": 5
-   },
-   {
-    "tee": "arm",
-    "hole": "trip",
-    "par": 4
-   },
-   {
-    "tee": "show",
-    "hole": "world",
-    "par": 5
-   }
-  ],
-  [
-   {
-    "tee": "stop",
-    "hole": "mark",
-    "par": 3
-   },
-   {
-    "tee": "middle",
-    "hole": "shop",
-    "par": 3
-   },
-   {
-    "tee": "rail",
-    "hole": "store",
-    "par": 4
-   },
-   {
-    "tee": "steam",
-    "hole": "paint",
-    "par": 3
-   },
-   {
-    "tee": "storm",
-    "hole": "game",
-    "par": 4
-   },
-   {
-    "tee": "rest",
-    "hole": "bar",
-    "par": 4
-   },
-   {
-    "tee": "flower",
-    "hole": "fox",
-    "par": 5
-   },
-   {
-    "tee": "ball",
-    "hole": "jam",
-    "par": 4
-   },
-   {
-    "tee": "field",
-    "hole": "cold",
-    "par": 5
-   },
-   {
-    "tee": "rock",
-    "hole": "lunch",
-    "par": 3
-   },
-   {
-    "tee": "run",
-    "hole": "camp",
-    "par": 4
-   },
-   {
-    "tee": "football",
-    "hole": "wheel",
-    "par": 4
-   },
-   {
-    "tee": "boot",
-    "hole": "shoe",
-    "par": 5
-   },
-   {
-    "tee": "bed",
-    "hole": "report",
-    "par": 4
-   },
-   {
-    "tee": "court",
-    "hole": "bank",
-    "par": 4
-   },
-   {
-    "tee": "toy",
-    "hole": "tail",
-    "par": 5
-   },
-   {
-    "tee": "muscle",
-    "hole": "list",
-    "par": 4
-   },
-   {
-    "tee": "bag",
-    "hole": "dress",
-    "par": 5
-   }
-  ],
-  [
-   {
-    "tee": "middle",
-    "hole": "store",
-    "par": 3
-   },
-   {
-    "tee": "rail",
-    "hole": "site",
-    "par": 3
-   },
-   {
-    "tee": "corner",
-    "hole": "code",
-    "par": 4
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "team",
+     "name"
+    ]
    },
    {
     "tee": "rest",
     "hole": "board",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "stop",
+     "sign"
+    ]
    },
    {
-    "tee": "practice",
-    "hole": "glass",
-    "par": 4
+    "tee": "rail",
+    "hole": "waiting",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "car",
+     "service",
+     "call"
+    ]
+   },
+   {
+    "tee": "bed",
+    "hole": "ball",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "side",
+     "mirror"
+    ]
+   },
+   {
+    "tee": "storm",
+    "hole": "game",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "door",
+     "key",
+     "card"
+    ]
+   },
+   {
+    "tee": "state",
+    "hole": "walk",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fair",
+     "game",
+     "board"
+    ]
+   },
+   {
+    "tee": "boot",
+    "hole": "press",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "camp",
+     "fire",
+     "work",
+     "bench"
+    ]
    },
    {
     "tee": "touch",
-    "hole": "word",
-    "par": 4
+    "hole": "level",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "play",
+     "ground"
+    ]
    },
    {
-    "tee": "court",
-    "hole": "beer",
-    "par": 5
+    "tee": "pine",
+    "hole": "machine",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "tree",
+     "farm",
+     "life",
+     "time"
+    ]
    },
    {
-    "tee": "ball",
-    "hole": "support",
-    "par": 4
+    "tee": "box",
+    "hole": "table",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "spring",
+     "time"
+    ]
    },
    {
-    "tee": "toy",
-    "hole": "question",
-    "par": 5
-   },
-   {
-    "tee": "club",
-    "hole": "door",
-    "par": 3
-   },
-   {
-    "tee": "rock",
-    "hole": "cabinet",
-    "par": 4
+    "tee": "run",
+    "hole": "paint",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "down",
+     "town",
+     "house"
+    ]
    },
    {
     "tee": "stop",
-    "hole": "manager",
-    "par": 4
+    "hole": "group",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "watch",
+     "party",
+     "music"
+    ]
    },
    {
-    "tee": "bottle",
-    "hole": "coffee",
-    "par": 5
+    "tee": "fun",
+    "hole": "crash",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "house",
+     "boat",
+     "race",
+     "car"
+    ]
    },
    {
     "tee": "lunch",
-    "hole": "fight",
-    "par": 4
+    "hole": "rack",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "hour",
+     "hand",
+     "towel"
+    ]
+   },
+   {
+    "tee": "court",
+    "hole": "mark",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "case",
+     "study",
+     "hall"
+    ]
+   },
+   {
+    "tee": "security",
+    "hole": "age",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "deposit",
+     "box",
+     "office",
+     "space"
+    ]
+   },
+   {
+    "tee": "gold",
+    "hole": "site",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "star",
+     "ship",
+     "building"
+    ]
+   },
+   {
+    "tee": "show",
+    "hole": "world",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "ticket",
+     "sales",
+     "pitch",
+     "perfect"
+    ]
+   }
+  ],
+  [
+   {
+    "tee": "stop",
+    "hole": "mark",
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "sign",
+     "post"
+    ]
+   },
+   {
+    "tee": "middle",
+    "hole": "shop",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "school",
+     "book"
+    ]
+   },
+   {
+    "tee": "rail",
+    "hole": "press",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "car",
+     "park",
+     "bench"
+    ]
+   },
+   {
+    "tee": "steam",
+    "hole": "card",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "bath",
+     "time"
+    ]
+   },
+   {
+    "tee": "security",
+    "hole": "party",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "guard",
+     "dog",
+     "house"
+    ]
+   },
+   {
+    "tee": "rest",
+    "hole": "bar",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "home",
+     "office",
+     "space"
+    ]
+   },
+   {
+    "tee": "post",
+    "hole": "bread",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "box",
+     "fan",
+     "club",
+     "sandwich"
+    ]
+   },
+   {
+    "tee": "guitar",
+    "hole": "entrance",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "class",
+     "room",
+     "service"
+    ]
+   },
+   {
+    "tee": "arm",
+    "hole": "battle",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "band",
+     "practice",
+     "swing",
+     "dance"
+    ]
+   },
+   {
+    "tee": "rock",
+    "hole": "lunch",
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "show",
+     "business"
+    ]
+   },
+   {
+    "tee": "ball",
+    "hole": "jam",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "field",
+     "test",
+     "paper"
+    ]
+   },
+   {
+    "tee": "bed",
+    "hole": "glass",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "side",
+     "road",
+     "safety"
+    ]
+   },
+   {
+    "tee": "boot",
+    "hole": "carrier",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "camp",
+     "bed",
+     "cover",
+     "letter"
+    ]
    },
    {
     "tee": "master",
     "hole": "top",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "key",
+     "card",
+     "table"
+    ]
+   },
+   {
+    "tee": "court",
+    "hole": "plate",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "case",
+     "file",
+     "name"
+    ]
+   },
+   {
+    "tee": "toy",
+    "hole": "tail",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "chest",
+     "nut",
+     "shell",
+     "fish"
+    ]
+   },
+   {
+    "tee": "muscle",
+    "hole": "list",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "memory",
+     "game",
+     "play"
+    ]
+   },
+   {
+    "tee": "bag",
+    "hole": "dress",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "pipe",
+     "dream",
+     "house",
+     "party"
+    ]
+   }
+  ],
+  [
+   {
+    "tee": "middle",
+    "hole": "store",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "name",
+     "game"
+    ]
+   },
+   {
+    "tee": "rail",
+    "hole": "site",
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "road",
+     "construction"
+    ]
+   },
+   {
+    "tee": "corner",
+    "hole": "video",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "office",
+     "party",
+     "music"
+    ]
+   },
+   {
+    "tee": "rest",
+    "hole": "face",
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "stop",
+     "watch"
+    ]
+   },
+   {
+    "tee": "security",
+    "hole": "water",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "deposit",
+     "box",
+     "spring"
+    ]
+   },
+   {
+    "tee": "bed",
+    "hole": "report",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "cover",
+     "story",
+     "book"
+    ]
+   },
+   {
+    "tee": "court",
+    "hole": "beer",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "house",
+     "cat",
+     "tree",
+     "root"
+    ]
+   },
+   {
+    "tee": "ball",
+    "hole": "support",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "game",
+     "night",
+     "life"
+    ]
+   },
+   {
+    "tee": "football",
+    "hole": "base",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "field",
+     "day",
+     "care",
+     "home"
+    ]
+   },
+   {
+    "tee": "box",
+    "hole": "team",
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "car",
+     "race"
+    ]
+   },
+   {
+    "tee": "rock",
+    "hole": "cabinet",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "show",
+     "case",
+     "file"
+    ]
+   },
+   {
+    "tee": "club",
+    "hole": "step",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "house",
+     "fire",
+     "side"
+    ]
+   },
+   {
+    "tee": "bottle",
+    "hole": "coffee",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "rocket",
+     "science",
+     "fair",
+     "ground"
+    ]
+   },
+   {
+    "tee": "lunch",
+    "hole": "fight",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "break",
+     "fast",
+     "food"
+    ]
+   },
+   {
+    "tee": "touch",
+    "hole": "word",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "door",
+     "key"
+    ]
    },
    {
     "tee": "arm",
     "hole": "waiting",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "rest",
+     "room",
+     "service",
+     "call"
+    ]
    },
    {
     "tee": "church",
     "hole": "paint",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "bell",
+     "pepper",
+     "spray"
+    ]
    },
    {
-    "tee": "park",
-    "hole": "bike",
-    "par": 5
+    "tee": "toy",
+    "hole": "question",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "store",
+     "credit",
+     "card",
+     "trick"
+    ]
    }
   ],
   [
    {
     "tee": "box",
     "hole": "dance",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "spring",
+     "break"
+    ]
    },
    {
     "tee": "football",
     "hole": "key",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "practice",
+     "room"
+    ]
    },
    {
-    "tee": "show",
-    "hole": "photo",
-    "par": 4
+    "tee": "state",
+    "hole": "front",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fair",
+     "ground",
+     "water"
+    ]
    },
    {
     "tee": "steam",
-    "hole": "card",
-    "par": 3
+    "hole": "paint",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "bath",
+     "oil"
+    ]
    },
    {
-    "tee": "fun",
-    "hole": "meeting",
-    "par": 4
+    "tee": "rail",
+    "hole": "store",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "car",
+     "racing",
+     "game"
+    ]
    },
    {
-    "tee": "ball",
-    "hole": "phone",
-    "par": 4
+    "tee": "touch",
+    "hole": "yard",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "play",
+     "back"
+    ]
    },
    {
     "tee": "middle",
     "hole": "shopping",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "school",
+     "bus",
+     "ticket",
+     "window"
+    ]
    },
    {
     "tee": "toy",
-    "hole": "dust",
-    "par": 4
+    "hole": "lift",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "box",
+     "office",
+     "chair"
+    ]
    },
    {
     "tee": "corner",
     "hole": "editor",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "stone",
+     "age",
+     "group",
+     "photo"
+    ]
    },
    {
     "tee": "club",
     "hole": "ride",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "house",
+     "boat"
+    ]
    },
    {
     "tee": "support",
     "hole": "cover",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "team",
+     "work",
+     "book"
+    ]
    },
    {
     "tee": "run",
     "hole": "window",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "time",
+     "machine",
+     "shop"
+    ]
    },
    {
-    "tee": "storm",
-    "hole": "dress",
-    "par": 5
+    "tee": "stop",
+    "hole": "first",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "watch",
+     "party",
+     "food",
+     "safety"
+    ]
    },
    {
     "tee": "tool",
     "hole": "tag",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "bar",
+     "code",
+     "name"
+    ]
    },
    {
     "tee": "park",
     "hole": "set",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "bench",
+     "press",
+     "box"
+    ]
    },
    {
-    "tee": "pay",
-    "hole": "link",
-    "par": 5
+    "tee": "ball",
+    "hole": "bill",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "field",
+     "work",
+     "horse",
+     "power"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "plan",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "date",
+     "night",
+     "flight"
+    ]
    },
    {
-    "tee": "pine",
-    "hole": "machine",
-    "par": 5
+    "tee": "mail",
+    "hole": "cup",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "service",
+     "road",
+     "test",
+     "paper"
+    ]
    }
   ],
   [
    {
     "tee": "gold",
     "hole": "rail",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "ring",
+     "light"
+    ]
    },
    {
     "tee": "rock",
     "hole": "game",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "music",
+     "video"
+    ]
    },
    {
-    "tee": "club",
-    "hole": "step",
-    "par": 4
+    "tee": "fun",
+    "hole": "meeting",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "run",
+     "down",
+     "town"
+    ]
    },
    {
     "tee": "corner",
     "hole": "fly",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "store",
+     "house"
+    ]
    },
    {
     "tee": "middle",
     "hole": "down",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "name",
+     "game",
+     "show"
+    ]
    },
    {
     "tee": "touch",
     "hole": "break",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "football",
+     "field",
+     "day"
+    ]
+   },
+   {
+    "tee": "field",
+    "hole": "cold",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "test",
+     "paper",
+     "trail",
+     "head"
+    ]
+   },
+   {
+    "tee": "support",
+    "hole": "floor",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "team",
+     "sports",
+     "shop"
+    ]
    },
    {
     "tee": "starting",
     "hole": "year",
-    "par": 5
-   },
-   {
-    "tee": "ball",
-    "hole": "cover",
-    "par": 4
-   },
-   {
-    "tee": "arm",
-    "hole": "basket",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "block",
+     "party",
+     "music",
+     "school"
+    ]
    },
    {
     "tee": "football",
     "hole": "car",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "match",
+     "box"
+    ]
    },
    {
     "tee": "state",
-    "hole": "boat",
-    "par": 4
+    "hole": "boy",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fair",
+     "play",
+     "ball"
+    ]
    },
    {
-    "tee": "box",
-    "hole": "video",
-    "par": 4
+    "tee": "ball",
+    "hole": "phone",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "room",
+     "service",
+     "desk"
+    ]
    },
    {
     "tee": "waiting",
     "hole": "coat",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "game",
+     "time",
+     "table",
+     "top"
+    ]
    },
    {
     "tee": "steam",
     "hole": "walk",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "room",
+     "key",
+     "board"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "fair",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "hour",
+     "hand",
+     "book"
+    ]
    },
    {
-    "tee": "boot",
-    "hole": "carrier",
-    "par": 5
+    "tee": "shopping",
+    "hole": "head",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "street",
+     "car",
+     "jack",
+     "hammer"
+    ]
    },
    {
     "tee": "rest",
     "hole": "dress",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "area",
+     "code",
+     "red"
+    ]
    },
    {
     "tee": "court",
     "hole": "tower",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "house",
+     "hunting",
+     "ground",
+     "water"
+    ]
    }
   ],
   [
    {
     "tee": "lunch",
     "hole": "fall",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "date",
+     "night"
+    ]
    },
    {
     "tee": "show",
     "hole": "shop",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "ticket",
+     "machine"
+    ]
    },
    {
-    "tee": "pay",
-    "hole": "hall",
-    "par": 4
+    "tee": "steam",
+    "hole": "bus",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "bath",
+     "house",
+     "party"
+    ]
    },
    {
     "tee": "rest",
     "hole": "player",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "home",
+     "team"
+    ]
    },
    {
     "tee": "flower",
     "hole": "sports",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "box",
+     "spring",
+     "water"
+    ]
    },
    {
     "tee": "shopping",
     "hole": "cover",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "street",
+     "car",
+     "seat"
+    ]
    },
    {
     "tee": "church",
     "hole": "route",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "choir",
+     "practice",
+     "test",
+     "paper"
+    ]
    },
    {
-    "tee": "bed",
-    "hole": "glass",
-    "par": 4
+    "tee": "touch",
+    "hole": "stroke",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "play",
+     "back"
+    ]
    },
    {
     "tee": "stop",
     "hole": "root",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "light",
+     "green",
+     "apple",
+     "tree"
+    ]
    },
    {
     "tee": "box",
     "hole": "member",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "fan",
+     "club"
+    ]
    },
    {
     "tee": "back",
     "hole": "practice",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "pocket",
+     "watch",
+     "band"
+    ]
    },
    {
     "tee": "club",
     "hole": "road",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "music",
+     "room",
+     "service"
+    ]
    },
    {
     "tee": "pine",
-    "hole": "captain",
-    "par": 5
+    "hole": "guide",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "needle",
+     "work",
+     "book",
+     "tour"
+    ]
    },
    {
     "tee": "court",
-    "hole": "plate",
-    "par": 4
+    "hole": "bank",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "house",
+     "plant",
+     "food"
+    ]
    },
    {
     "tee": "rail",
     "hole": "ball",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "way",
+     "side",
+     "mirror"
+    ]
    },
    {
     "tee": "waiting",
     "hole": "storm",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "game",
+     "day",
+     "camp",
+     "fire"
+    ]
    },
    {
     "tee": "security",
     "hole": "boat",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "guard",
+     "dog",
+     "toy"
+    ]
    },
    {
     "tee": "toy",
     "hole": "chat",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "truck",
+     "bed",
+     "rock",
+     "group"
+    ]
    }
   ],
   [
    {
     "tee": "church",
     "hole": "show",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "service",
+     "dog"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "work",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "box",
+     "office"
+    ]
    },
    {
     "tee": "support",
     "hole": "window",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "team",
+     "sports",
+     "shop"
+    ]
    },
    {
     "tee": "fun",
     "hole": "tag",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "fair",
+     "price"
+    ]
    },
    {
     "tee": "rail",
     "hole": "round",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "road",
+     "safety",
+     "first"
+    ]
    },
    {
     "tee": "box",
-    "hole": "face",
-    "par": 4
+    "hole": "video",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fan",
+     "club",
+     "music"
+    ]
    },
    {
     "tee": "waiting",
     "hole": "cup",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "game",
+     "play",
+     "ground",
+     "coffee"
+    ]
    },
    {
-    "tee": "touch",
-    "hole": "yard",
-    "par": 4
+    "tee": "bed",
+    "hole": "stage",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "rock",
+     "hard",
+     "back"
+    ]
    },
    {
     "tee": "court",
     "hole": "green",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "house",
+     "guest",
+     "star",
+     "light"
+    ]
    },
    {
     "tee": "rock",
     "hole": "mark",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "concert",
+     "hall"
+    ]
    },
    {
     "tee": "pay",
     "hole": "note",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "day",
+     "shift",
+     "key"
+    ]
    },
    {
     "tee": "rest",
     "hole": "date",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "home",
+     "school",
+     "lunch"
+    ]
    },
    {
-    "tee": "farm",
-    "hole": "pack",
-    "par": 5
+    "tee": "flower",
+    "hole": "fox",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "bed",
+     "post",
+     "code",
+     "red"
+    ]
    },
    {
-    "tee": "security",
-    "hole": "water",
-    "par": 4
+    "tee": "run",
+    "hole": "camp",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "time",
+     "table",
+     "tennis"
+    ]
    },
    {
-    "tee": "mail",
-    "hole": "color",
-    "par": 4
+    "tee": "ball",
+    "hole": "cover",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "field",
+     "guide",
+     "book"
+    ]
    },
    {
-    "tee": "stop",
-    "hole": "first",
-    "par": 5
+    "tee": "storm",
+    "hole": "dress",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "door",
+     "stop",
+     "watch",
+     "party"
+    ]
    },
    {
-    "tee": "post",
-    "hole": "section",
-    "par": 4
+    "tee": "practice",
+    "hole": "glass",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "test",
+     "paper",
+     "plate"
+    ]
    },
    {
-    "tee": "arm",
-    "hole": "club",
-    "par": 5
+    "tee": "boot",
+    "hole": "shoe",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "camp",
+     "fire",
+     "work",
+     "horse"
+    ]
    }
   ],
   [
    {
     "tee": "ball",
     "hole": "sheet",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "field",
+     "work"
+    ]
    },
    {
     "tee": "club",
     "hole": "station",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "house",
+     "fire"
+    ]
    },
    {
     "tee": "rest",
     "hole": "bowl",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "home",
+     "plate",
+     "glass"
+    ]
    },
    {
-    "tee": "steam",
-    "hole": "fly",
-    "par": 3
+    "tee": "lunch",
+    "hole": "park",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "box",
+     "office"
+    ]
+   },
+   {
+    "tee": "touch",
+    "hole": "mill",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "test",
+     "paper"
+    ]
    },
    {
     "tee": "rail",
-    "hole": "list",
-    "par": 4
-   },
-   {
-    "tee": "pine",
-    "hole": "class",
-    "par": 4
+    "hole": "size",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "way",
+     "side",
+     "pocket"
+    ]
    },
    {
     "tee": "arm",
-    "hole": "battle",
-    "par": 5
+    "hole": "basket",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "guard",
+     "dog",
+     "bed",
+     "clothes"
+    ]
    },
    {
     "tee": "stop",
     "hole": "train",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "watch",
+     "band",
+     "wagon"
+    ]
    },
    {
     "tee": "football",
     "hole": "slide",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "game",
+     "ball",
+     "park",
+     "land"
+    ]
    },
    {
-    "tee": "flower",
-    "hole": "zone",
-    "par": 3
+    "tee": "show",
+    "hole": "player",
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "room",
+     "key"
+    ]
    },
    {
     "tee": "gold",
     "hole": "screen",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "ring",
+     "light",
+     "blue"
+    ]
    },
    {
     "tee": "farm",
     "hole": "pin",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "life",
+     "line",
+     "drawing"
+    ]
    },
    {
     "tee": "support",
     "hole": "carrier",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "team",
+     "building",
+     "block",
+     "letter"
+    ]
    },
    {
     "tee": "corner",
     "hole": "bed",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "stone",
+     "cold",
+     "water"
+    ]
    },
    {
-    "tee": "face",
-    "hole": "trip",
-    "par": 4
+    "tee": "box",
+    "hole": "face",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "car",
+     "alarm",
+     "clock"
+    ]
    },
    {
     "tee": "mail",
     "hole": "town",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "bag",
+     "check",
+     "mark",
+     "down"
+    ]
    },
    {
     "tee": "back",
     "hole": "sales",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "road",
+     "show",
+     "ticket"
+    ]
    },
    {
     "tee": "post",
     "hole": "clip",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "code",
+     "red",
+     "hair",
+     "tie"
+    ]
    }
   ],
   [
    {
     "tee": "touch",
     "hole": "card",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "screen",
+     "time"
+    ]
    },
    {
     "tee": "rock",
     "hole": "front",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "candy",
+     "store"
+    ]
    },
    {
     "tee": "arm",
     "hole": "list",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "pit",
+     "stop",
+     "watch"
+    ]
    },
    {
-    "tee": "lunch",
-    "hole": "park",
-    "par": 3
+    "tee": "middle",
+    "hole": "key",
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "school",
+     "house"
+    ]
    },
    {
     "tee": "corner",
-    "hole": "video",
-    "par": 4
+    "hole": "code",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "shop",
+     "sign",
+     "post"
+    ]
    },
    {
     "tee": "fun",
     "hole": "system",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "fact",
+     "check",
+     "point"
+    ]
    },
    {
     "tee": "pine",
     "hole": "meal",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "tree",
+     "ring",
+     "master",
+     "piece"
+    ]
    },
    {
     "tee": "city",
     "hole": "rack",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "block",
+     "party",
+     "hat"
+    ]
    },
    {
     "tee": "court",
     "hole": "leg",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "room",
+     "key",
+     "card",
+     "table"
+    ]
    },
    {
     "tee": "steam",
     "hole": "box",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "power",
+     "tool"
+    ]
    },
    {
     "tee": "post",
     "hole": "color",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "box",
+     "spring",
+     "water"
+    ]
    },
    {
     "tee": "church",
     "hole": "cat",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "service",
+     "dog",
+     "house"
+    ]
    },
    {
     "tee": "football",
     "hole": "root",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "game",
+     "night",
+     "market",
+     "square"
+    ]
    },
    {
-    "tee": "tool",
-    "hole": "day",
-    "par": 4
+    "tee": "rest",
+    "hole": "wash",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "home",
+     "game",
+     "face"
+    ]
    },
    {
     "tee": "shopping",
     "hole": "call",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "street",
+     "smart",
+     "phone"
+    ]
    },
    {
     "tee": "gold",
     "hole": "partner",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "dust",
+     "cover",
+     "band",
+     "practice"
+    ]
    },
    {
     "tee": "rail",
     "hole": "club",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "road",
+     "work",
+     "book"
+    ]
    },
    {
-    "tee": "ball",
-    "hole": "bill",
-    "par": 5
+    "tee": "pay",
+    "hole": "link",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "day",
+     "light",
+     "snow",
+     "chain"
+    ]
    }
   ],
   [
    {
     "tee": "rock",
     "hole": "seat",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "hard",
+     "back"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "light",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "date",
+     "night"
+    ]
    },
    {
     "tee": "football",
     "hole": "file",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "game",
+     "show",
+     "case"
+    ]
    },
    {
     "tee": "farm",
     "hole": "bed",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "fresh",
+     "water"
+    ]
    },
    {
     "tee": "city",
     "hole": "session",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "center",
+     "field",
+     "study"
+    ]
    },
    {
     "tee": "box",
     "hole": "captain",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "office",
+     "space",
+     "ship"
+    ]
    },
    {
     "tee": "tool",
     "hole": "salt",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "box",
+     "truck",
+     "bed",
+     "rock"
+    ]
    },
    {
-    "tee": "security",
-    "hole": "party",
-    "par": 4
+    "tee": "show",
+    "hole": "photo",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "dog",
+     "tag",
+     "team"
+    ]
    },
    {
     "tee": "starting",
     "hole": "basket",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "block",
+     "party",
+     "food",
+     "waste"
+    ]
    },
    {
     "tee": "rest",
     "hole": "card",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "room",
+     "key"
+    ]
    },
    {
     "tee": "run",
     "hole": "call",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "down",
+     "town",
+     "house"
+    ]
    },
    {
-    "tee": "gold",
-    "hole": "site",
-    "par": 4
+    "tee": "arm",
+    "hole": "trip",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "band",
+     "practice",
+     "round"
+    ]
    },
    {
     "tee": "club",
     "hole": "boot",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "house",
+     "work",
+     "horse",
+     "riding"
+    ]
+   },
+   {
+    "tee": "pine",
+    "hole": "class",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "tree",
+     "top",
+     "spin"
+    ]
    },
    {
     "tee": "rail",
-    "hole": "size",
-    "par": 4
-   },
-   {
-    "tee": "waiting",
-    "hole": "deck",
-    "par": 4
+    "hole": "list",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "car",
+     "window",
+     "shopping"
+    ]
    },
    {
     "tee": "steam",
     "hole": "kick",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "train",
+     "service",
+     "road",
+     "side"
+    ]
    },
    {
-    "tee": "state",
-    "hole": "walk",
-    "par": 4
+    "tee": "middle",
+    "hole": "trade",
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "school",
+     "book",
+     "fair"
+    ]
    },
    {
     "tee": "pay",
     "hole": "chat",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "phone",
+     "screen",
+     "play",
+     "group"
+    ]
    }
   ],
   [
    {
     "tee": "steam",
     "hole": "dog",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "boat",
+     "show"
+    ]
    },
    {
     "tee": "rock",
     "hole": "machine",
-    "par": 3
+    "par": 4,
+    "level": "Expert",
+    "line": [
+     "concert",
+     "ticket"
+    ]
    },
    {
-    "tee": "touch",
-    "hole": "stroke",
-    "par": 4
+    "tee": "football",
+    "hole": "wheel",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "game",
+     "store",
+     "front"
+    ]
    },
    {
     "tee": "post",
     "hole": "walk",
-    "par": 3
+    "par": 3,
+    "level": "Easy",
+    "line": [
+     "card",
+     "board"
+    ]
    },
    {
-    "tee": "support",
-    "hole": "list",
-    "par": 4
+    "tee": "face",
+    "hole": "trip",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "paint",
+     "ball",
+     "field"
+    ]
    },
    {
     "tee": "corner",
     "hole": "night",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "office",
+     "job",
+     "opening"
+    ]
    },
    {
     "tee": "rail",
     "hole": "pipe",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "car",
+     "window",
+     "shopping",
+     "bag"
+    ]
    },
    {
     "tee": "farm",
     "hole": "meeting",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "life",
+     "support",
+     "staff"
+    ]
    },
    {
-    "tee": "shopping",
-    "hole": "head",
-    "par": 5
+    "tee": "arm",
+    "hole": "club",
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "rest",
+     "home",
+     "work",
+     "book"
+    ]
    },
    {
     "tee": "box",
     "hole": "clock",
-    "par": 3
+    "par": 3,
+    "level": "Classic",
+    "line": [
+     "car",
+     "alarm"
+    ]
    },
    {
     "tee": "lunch",
     "hole": "program",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "break",
+     "dance",
+     "school"
+    ]
    },
    {
     "tee": "toy",
-    "hole": "lift",
-    "par": 4
+    "hole": "dust",
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "train",
+     "track",
+     "star"
+    ]
    },
    {
     "tee": "pine",
     "hole": "photo",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "tree",
+     "house",
+     "music",
+     "group"
+    ]
    },
    {
     "tee": "ball",
     "hole": "letter",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "room",
+     "key",
+     "chain"
+    ]
    },
    {
     "tee": "stop",
     "hole": "cup",
-    "par": 4
+    "par": 5,
+    "level": "Expert",
+    "line": [
+     "light",
+     "green",
+     "tea"
+    ]
    },
    {
     "tee": "starting",
     "hole": "square",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "block",
+     "party",
+     "food",
+     "market"
+    ]
    },
    {
     "tee": "mail",
     "hole": "front",
-    "par": 4
+    "par": 4,
+    "level": "Classic",
+    "line": [
+     "box",
+     "spring",
+     "water"
+    ]
    },
    {
     "tee": "rest",
     "hole": "engine",
-    "par": 5
+    "par": 5,
+    "level": "Hard",
+    "line": [
+     "area",
+     "code",
+     "word",
+     "search"
+    ]
    }
   ]
  ],

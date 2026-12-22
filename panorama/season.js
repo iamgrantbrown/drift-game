@@ -78,7 +78,11 @@ export function tip(state,course) {
   const d=distances(course,state.hole,state.path.slice(0,-1));
   const route=rankedRoutes(course,here,state.hole,d)[0];
   if (!route) return null;
-  const word=route.path[1];
+  // Follow the reviewed route until the player takes a different line.
+  const planned=state.line?.[state.path.length-1];
+  const onLine=planned && state.path.slice(1).every((w,i)=>w===state.line[i]);
+  const word=onLine && course.shot(here,planned) && d.get(planned)===d.get(here)-1
+    ? planned : route.path[1];
   return {word, phrase:course.shot(here,word), after:d.get(word),
     finish:course.shot(word,state.hole)};
 }
@@ -96,7 +100,7 @@ export function resumeSpec(scheduled, saved, course) {
   if (!/^[a-z]+\|[a-z]+$/.test(saved.hole) || !Array.isArray(saved.path)) return scheduled;
   const [tee,hole]=saved.hole.split('|');
   if (saved.path[0]!==tee || !course.next.has(tee) || !Number.isInteger(saved.par)) return scheduled;
-  return {tee,hole,par:saved.par};
+  return tee===scheduled.tee && hole===scheduled.hole ? {...scheduled,par:saved.par} : {tee,hole,par:saved.par};
 }
 
 export function archiveSpec(schedule, original) {

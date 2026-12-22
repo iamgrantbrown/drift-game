@@ -16,19 +16,24 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b7440'/%3E%3Crect x='14' y='6' width='2' height='18' fill='%23fbfbf7'/%3E%3Cpath d='M16 6 L26 10 L16 14 Z' fill='%23d8402b'/%3E%3Ccircle cx='15' cy='25' r='3' fill='%23fbfbf7'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="../css/links.css?v=20260904h">
-  <link rel="stylesheet" href="./panorama.css?v=club2">
+  <link rel="stylesheet" href="./panorama.css?v=glade">
   </head>
 <body>
   <main class="course">
 <header class="top"><h1><svg viewBox="0 0 48 52" width="45" height="48" aria-hidden="true"><ellipse cx="21" cy="41" rx="20" ry="7" fill="#68a350"/><ellipse cx="20" cy="40" rx="7" ry="3" fill="#103f32"/><path d="M20 40V3" stroke="#163f32" stroke-width="2.8"/><path d="M21 4C30 0 35 13 47 7L42 16 46 24C34 29 29 16 21 21Z" fill="#ea512e"/><circle cx="9" cy="36" r="4" fill="white" stroke="#103f32"/></svg>Links</h1><span class="tagline">Daily word golf</span><div class="club-tools"><button id="scorebook-btn" type="button" aria-label="Open scorebook"><span id="streak">Scorebook</span></button><button id="sound-btn" type="button" aria-pressed="false">Sound off</button><button id="howto-btn" type="button" aria-label="How to play">?</button></div></header>
 <div class="spread">
-<nav class="modes" aria-label="Game mode"><a id="daily-tab" href="./">Daily</a><a id="tour-tab" href="?round=1&amp;hole=1">Practice · 18</a><button id="archive-btn" type="button">Archive</button></nav>
+<nav class="modes" aria-label="Game mode"><a id="daily-tab" href="./">Daily</a><button type="button" id="tour-tab">Play a round</button><button id="archive-btn" type="button">Archive</button></nav>
 <a class="go" href="./" id="new-day" hidden>Today’s hole is ready →</a>
 <p id="storage-note" hidden>Browser storage is unavailable. Keep this page open to keep playing.</p>
-<div class="heading"><span id="location"></span><span id="hole-num"></span><h2 class="rule" id="rule"></h2></div>
+<div class="heading"><span id="location"></span><span class="event"><span id="level"></span><span id="hole-num"></span></span><h2 class="rule" id="rule"></h2></div>
 <div class="board">
 <div class="stats"><div id="chip-hole"></div><div id="chip-score"></div></div>
-<section class="hole" id="hole-view" aria-label="The hole"><div class="map" id="map"></div></section>
+<section class="hole" id="hole-view" aria-label="The hole"><div class="map" id="map"></div><div id="finish-bird" aria-hidden="true"></div><div id="rays" aria-hidden="true"></div></section>
+<section id="finish-stage" aria-live="polite" hidden>
+  <button id="finish-close" class="finish-close" type="button" aria-label="Skip celebration">×</button>
+  <p class="finish-kicker"></p><h2 id="finish-title"></h2><p id="finish-subtitle"></p><strong id="finish-phrase"></strong>
+  <button id="finish-continue" class="primary" type="button">View score →</button>
+</section>
 <div class="play-area" id="play-area">
       <div class="feedback">
         <p class="status" id="status" role="status"></p>
@@ -55,13 +60,15 @@
       <h2 id="end-title" tabindex="-1"></h2>
       <p id="end-body"></p>
       </div>
+      <p id="comparison" hidden></p>
       <div id="round-final" hidden></div>
       <div id="journey"></div>
       <p id="personal"></p>
       <a class="go" id="next-hole"></a>
       <small id="next-caption"></small>
+      <button type="button" id="milestone"></button>
       <a id="back-daily" href="./">Back to today’s hole</a>
-      <details id="other-routes"><summary>Other birdie routes</summary><div id="alternatives"></div></details>
+      <details id="other-routes"><summary>Other short routes</summary><div id="alternatives"></div></details>
       <details class="souvenir"><summary>Your shareable scorecard</summary>
       <canvas id="share-image" class="scorecard-image" role="img" aria-label="Your golf scorecard"></canvas>
       </details><details class="private-route"><summary>Your word route</summary><ol class="route" id="route"></ol><div id="route-notes"></div></details>
@@ -69,10 +76,21 @@
       <details class="text-card"><summary>Text version</summary><pre class="share-card" id="share-text"></pre></details>
       <button type="button" class="share-btn" id="share-btn">Share scorecard</button>
       <button type="button" class="replay-btn" id="download-card">Save image</button>
-      <button type="button" class="replay-btn" id="copy-card">Copy text</button>
+      <button type="button" class="replay-btn" id="copy-card">Copy challenge</button>
       <button type="button" class="replay-btn" id="replay-btn">Watch that again</button>
+      <small class="vs-note">Copy challenge to compare scores with a friend after they play.</small>
+      <details id="feedback" hidden>
+        <summary>How did the three holes feel?</summary>
+        <label>Which shot felt best?<input id="best-moment" maxlength="240" autocomplete="off"></label>
+        <label>Where did you get stuck?<input id="friction" maxlength="240" autocomplete="off"></label>
+        <label>Would you play again tomorrow?<select id="returning"><option>Not sure</option><option>Yes</option><option>No</option></select></label>
+        <small>Copy your answers and round score to send to the person who invited you. Nothing is sent automatically.</small>
+        <button id="copy-feedback" class="replay-btn" type="button">Copy feedback</button>
+        <p id="feedback-status" role="status"></p>
+      </details>
       <p id="share-status" role="status"></p>
     </section>
+    <a id="quick-round" href="?play=quick">Play three holes <span>Casual round →</span></a>
     <section id="weekly" hidden></section>
 </div></div>
 <footer>New daily at midnight Pacific <span>✦</span> <button id="view-suggestions">Saved phrases</button></footer>
@@ -81,18 +99,21 @@
     <button type="button" class="dialog-close" id="howto-close" aria-label="Close">×</button>
     <h2 id="howto-title">How to play</h2>
     <div id="lesson"></div>
+    <label class="pace"><input type="checkbox" id="quick-mode"> Quick shots and celebrations</label>
     <details class="rules"><summary>Scoring, hints and drops</summary>
     <p>Read each pair forwards. You can play the flag itself if it makes a phrase. If your word pairs with the flag word, the last link is automatic. You can’t use a word twice on one path.</p>
-    <p>Par is the target. The shortest route earns a birdie. “3 out” means you can finish in three more shots.</p>
-    <p>Unknown words cost nothing. Undo erases your last shot once per hole. A drop moves you back one word and adds a penalty stroke.</p>
-    <p>Your first clue per word is free. Reveal can also explain the phrase. A letter or a reveal adds one hint. Using the caddie or reading the green marks a round as assisted. Neither costs strokes.</p></details>
+    <p>Par is the target. One under earns a birdie. On selected tricky holes a shorter route earns an eagle. “3 out” means you can finish in three more shots.</p>
+    <p>Unknown words cost nothing. In Casual, Undo erases your last shot once per hole. A drop moves you back one word and adds a penalty stroke.</p>
+    <p>In Casual your first clue per word is free. Reveal can also explain the phrase. A letter or a reveal adds one hint. Using the caddie or reading the green marks a round as assisted. Championship allows one length clue per hole for one stroke. No undo or green guide.</p></details>
     <button type="button" class="primary" id="howto-play">Tee off</button>
   </dialog>
-  <dialog id="finish-stage" class="finish-stage" aria-labelledby="finish-title">
-    <button id="finish-close" class="finish-close" type="button" aria-label="Skip animation and view scorecard">×</button>
-    <div class="finish-scene" aria-hidden="true"><div class="finish-green"></div><div class="finish-cup"></div><div class="finish-pole"><span></span></div><div class="finish-ball"></div><div id="finish-bird" class="finish-bird"></div><span class="finish-spark spark-one">✦</span><span class="finish-spark spark-two">✦</span></div>
-    <div class="finish-copy"><p class="finish-kicker">A LITTLE MOMENT OF GLORY</p><h2 id="finish-title"></h2><p id="finish-subtitle"></p><p id="finish-phrase"></p></div>
-    <button id="finish-continue" class="primary" type="button">View score</button>
+  <dialog class="howto" id="rounds" aria-labelledby="rounds-title">
+    <button id="rounds-close" type="button" class="dialog-close" aria-label="Close rounds">×</button>
+    <h2 id="rounds-title">Choose a round</h2>
+    <div id="round-choices"></div>
+    <label for="venue">Practice scenery</label>
+    <select id="venue"></select>
+    <small>Each format saves your place. Bonus courses unlock after 3 and 9 finishes.</small>
   </dialog>
   <dialog id="scorebook" class="howto scorebook" aria-labelledby="scorebook-title"><button id="scorebook-close" class="dialog-close" type="button" aria-label="Close scorebook">×</button><h2 id="scorebook-title">Your scorebook</h2><p class="scorebook-note">Your finished rounds, kept on this browser.</p><div id="scorebook-content"></div></dialog>
 <dialog class="howto" id="suggestions-modal" aria-labelledby="suggestions-title">
@@ -102,6 +123,6 @@
   <pre id="suggestions"></pre>
   <button class="primary" id="copy-suggestions">Copy phrases</button>
 </dialog>
-<script type="module" src="./play.js?v=club2"></script>
+<script type="module" src="./play.js?v=glade"></script>
 </body>
 </html>

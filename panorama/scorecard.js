@@ -13,8 +13,8 @@ export function drawScorecard(ctx, { state, puzzleNumber, date, game, help, venu
   ctx.fillStyle = '#264d3b'; ctx.fillRect(24, 24, W - 48, 152);
   text('Links', 60, 113, 76, '#fff8e5', 'left', 'bold', 'Georgia');
   text('DAILY WORD GOLF', 778, 83, 19, '#fff8e5', 'right');
-  text(game.practice?'PRACTICE · ROUND '+game.round:'DAILY SCORECARD', 778, 120, 16, '#cdddba', 'right');
-  text(venue+' · '+(game.practice?'HOLE '+game.n+' OF 18':date), 60, 220, 19, '#60735b', 'left', 'normal', 'monospace');
+  text(game.practice?game.kind.toUpperCase()+' · ROUND '+game.round:'DAILY SCORECARD', 778, 120, 16, '#cdddba', 'right');
+  text(venue+' · '+(game.practice?'HOLE '+game.n+' OF '+game.size:date), 60, 220, 19, '#60735b', 'left', 'normal', 'monospace');
   text(`${state.tee.toUpperCase()}  →  ${state.hole.toUpperCase()}`, 60, 268, 29, '#264d3b', 'left', 'bold');
   const xs = [60, 300, 540, 780];
   ctx.fillStyle = '#e4e9d1'; ctx.fillRect(60, 308, 720, 58);
@@ -44,7 +44,7 @@ export function drawScorecard(ctx, { state, puzzleNumber, date, game, help, venu
     ctx.fillStyle = '#dc9051'; ctx.beginPath();ctx.moveTo(668,732);ctx.lineTo(716,747);ctx.lineTo(668,765);ctx.fill();
     ctx.drawImage(bird, 569, 543, 205, 205);
   }
-  text(`iamgrantbrown.github.io/drift-game/panorama/${game.url}`,420,847,16,'#60735b','center','normal','monospace');
+  text(`iamgrantbrown.github.io/drift-game/panorama/${game.url}`,420,847,14,'#60735b','center','normal','monospace');
 }
 
 let birdPromise;
