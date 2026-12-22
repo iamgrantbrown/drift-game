@@ -76,6 +76,22 @@ export function placeStop(g,lie,t,i=0) {
   return p;
 }
 
+// The tee line runs across the shot. Leave room behind it for the ball.
+function teeBox(start,pin){
+  const angle=Math.atan2(pin.y-start.y,pin.x-start.x)*180/Math.PI;
+  return group(start.x,start.y,1,`<g class="tee-box" transform="rotate(${round(angle)})">
+    <rect x="-19" y="-21" width="37" height="44" rx="7" fill="#367537" opacity=".55"/>
+    <rect x="-19" y="-22" width="37" height="43" rx="6" fill="#cbe777" stroke="#72b94d" stroke-width="2"/>
+    <path d="M-10-20V19M5-20V19" stroke="#b5d961" stroke-width="7"/>
+    <path d="M11-17V17" stroke="#fffcd8" stroke-width="1.5"/>
+    ${[-17,17].map(y=>group(11,y,1,`<g class="tee-marker">
+      <ellipse cx="1" cy="2.5" rx="4.5" ry="2.6" fill="#407130" opacity=".6"/>
+      <rect x="-4" y="-2" width="8" height="5.5" rx="1.8" fill="#ad3926" stroke="#fffae0"/>
+      <rect x="-4" y="-3" width="8" height="4" rx="1.4" fill="#f45a32" stroke="#fffae0"/>
+    </g>`)).join('')}
+  </g>`);
+}
+
 function landscape(g) {
   const theme=g.theme??0;
   const {sky,ground,turf}=courses[theme];
@@ -121,7 +137,7 @@ function landscape(g) {
   ${g.pond?'':many(12,i=>pine(151+i*4,100+rand()*10,.3+rand()*.25,i))}
   ${sand(left.x,left.y,10)}${sand(right.x,right.y,-13)}
   ${group(f.x-3,f.y,1,'<ellipse rx="54" ry="32" fill="#69b450"/><ellipse rx="49" ry="28" fill="#95d258"/><ellipse rx="42" ry="23" fill="#d8ef77"/><ellipse rx="33" ry="18" fill="#c5e96e"/>')}
-  ${group(t.x,t.y,1,'<rect x="-22" y="-11" width="44" height="22" rx="5" fill="#cce97a" stroke="#72b94d" stroke-width="2"/><path stroke="#fffcd8" d="M-17-4H17"/><path stroke="#e5552a" stroke-width="4" d="M-17-7v6m34-6v6"/>')}
+  ${teeBox(t,f)}
   ${many(6,i=>pine(386+i*3,122+rand()*27,.7+rand()*.7,i))}
   ${many(theme===1?58:26,i=>{const x=rand()*410-10;return (x>175&&x<252)?'':pine(x,241+rand()*35,.6+rand()*.73,i)})}
   <g class="wildgrass">${many(24,i=>group(rand()*390,218+rand()*42,.6+rand()*.6,`<path stroke="#96c65a" stroke-width="2" d="M0 0l-4-9m6 8 3-12"/><circle cx="-4" cy="-9" r="2" fill="#ffd351"/><circle cx="5" cy="-13" r="2" fill="#fff6be"/>`))}
@@ -139,7 +155,7 @@ export function renderMap(g,stops,{tee,hole,holed,overlay=false}) {
     const w=word.length*10+18;
     const candidates=fixed?[[0,dy]]:[[0,dy],[0,-dy],[0,-60],[0,60],[-48,32],[48,-32],[-59,-32],[59,32],[0,-90],[0,90],[-98,-32],[98,32]];
     for (const [a,b] of candidates){
-      const x=Math.max(w/2+4,Math.min(W-w/2-4,p.x+a)), y=Math.max(67,Math.min(200,p.y+b));
+      const x=Math.max(w/2+4,Math.min(W-w/2-4,p.x+a)), y=Math.max(67,Math.min(p===s?207:200,p.y+b));
       if(!fixed && used.some(u=>Math.abs(u.y-y)<26&&Math.abs(u.x-x)<(w+u.w)/2+3))continue;
       used.push({x,y,w});
       return `<path d="M${p.x} ${p.y}L${x} ${y}" stroke="#133926" stroke-width="1.5"/>`+
@@ -154,7 +170,7 @@ export function renderMap(g,stops,{tee,hole,holed,overlay=false}) {
     return '';
   }
   const coords=stops.slice(0,-1).map(p=>p.x+','+p.y).join(' ');
-  const labels=tag(f,holed&&last.word!==hole?last.word+' '+hole:hole,33,false,true)+tag(s,tee,31,stops.length===1,true)+
+  const labels=tag(f,holed&&last.word!==hole?last.word+' '+hole:hole,33,false,true)+tag(s,tee,39,stops.length===1,true)+
     stops.slice(1).reverse().map(p=>p.lie==='holed'?'':tag(p,p.word,p.y<150?-34:34,p.current)).join('');
   const splash=last.lie==='water', grit=last.lie==='bunker';
   const spray=many(8,i=>`<circle r="${i%2+1.5}" fill="${splash?'#d5fffa':grit?'#ffe49f':'#548b33'}" style="--dx:${(i-3.5)*6}px;--dy:${-10-i%3*7}px"/>`);

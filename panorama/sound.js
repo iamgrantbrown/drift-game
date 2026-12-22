@@ -1,6 +1,7 @@
 // Synthesized wind and three ElevenLabs golf effects, trimmed and levelled locally.
-// Background audio requires a separate opt-in, including for returning players.
-let context, enabled=false, windLevel, bed, loading;
+// The master switch controls all audio. Players can turn off the wind separately.
+let context, enabled=false, ambience, loading, breezeTimer;
+const windVoices=[];
 const samples=new Map(), effects=new Set();
 const audible=()=>enabled && !document.hidden;
 function load(name){
@@ -23,7 +24,36 @@ function source(buffer,volume,filter){
 }
 function stopWind(){
   loading=null;
-  if(bed){bed.stop();bed=null}
+  clearTimeout(breezeTimer);
+  for(const voice of windVoices.splice(0))voice.stop();
+}
+function startWind(buffer){
+  // Two different positions and speeds in the same bird-free noise recording.
+  // A low-pass filter softens the hiss. Long, irregular fades keep it moving.
+  const {level,cutoff,rate}=ambience;
+  const offset=Math.random()*buffer.duration;
+  const layers=[.78,.62].map((weight,i)=>{
+    const filter=context.createBiquadFilter();
+    filter.type='lowpass';
+    filter.Q.value=-4;
+    filter.frequency.value=cutoff*(i?1.2:.8);
+    const {voice,gain}=source(buffer,0,filter);
+    voice.loop=true;
+    voice.playbackRate.value=rate*(i?1.08:.87)+Math.random()*.055;
+    voice.start(0,(offset+i*buffer.duration/2)%buffer.duration);
+    windVoices.push(voice);
+    gain.setValueAtTime(0,context.currentTime);
+    gain.linearRampToValueAtTime(level*weight,context.currentTime+1.25);
+    return {gain,weight};
+  });
+  function drift(){
+    const seconds=5+Math.random()*7;
+    for(const {gain,weight} of layers){
+      gain.linearRampToValueAtTime(level*weight*(.74+Math.random()*.52),context.currentTime+seconds);
+    }
+    breezeTimer=setTimeout(drift,seconds*1000);
+  }
+  breezeTimer=setTimeout(drift,1250);
 }
 function hush(){
   stopWind();
@@ -36,25 +66,24 @@ function wake(){
     context??=new (window.AudioContext||window.webkitAudioContext)();
     if(context.state!=='running')context.resume().catch(()=>{});
     for(const fx of ['drive','putt','cup'])load(fx);
-    if(!windLevel||bed||loading)return;
+    if(!ambience||windVoices.length||loading)return;
     const pending=loading=load('wind');
     pending.then(buffer=>{
       if(loading!==pending)return;
       loading=null;
-      if(!buffer||!audible()||!windLevel||bed)return;
-      const {voice,gain}=source(buffer,0);
-      bed=voice;
-      voice.loop=true;
-      gain.setValueAtTime(0,context.currentTime);
-      gain.linearRampToValueAtTime(windLevel,context.currentTime+1.2);
-      voice.start(0,Math.random()*buffer.duration);
+      if(buffer&&audible()&&ambience&&!windVoices.length)startWind(buffer);
     });
   }catch{/* Sound is optional on older browsers. */}
 }
-export function configureSound(on,theme,wind=false){
+const coast={level:.10,cutoff:1550,rate:.87};
+const meadow={level:.085,cutoff:1950,rate:1};
+const dusk={level:.07,cutoff:1300,rate:.83};
+export function configureSound(on,theme,wind=true){
+  const course=[0,4].includes(theme)?coast:[6,8].includes(theme)?dusk:meadow;
+  const next=wind?course:null;
   if(!on)hush();
-  else if(!wind)stopWind();
-  windLevel=wind ? ([0,4].includes(theme) ? .07 : .055) : 0;
+  else if(next!==ambience)stopWind();
+  ambience=next;
   enabled=on;
   wake();
 }

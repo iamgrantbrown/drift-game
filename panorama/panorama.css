@@ -124,6 +124,8 @@ form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
 .aiming .stats span{flex-direction:row;gap:4px;font-size:14px}
 .aiming .stats b{font-size:9px;letter-spacing:.2px}
 .aiming .map{height:clamp(44cqi,calc(var(--space) - 180px),66.6667cqi);grid-template-rows:minmax(0,1fr)}
+/* Keep the tee label in frame on the shortest keyboard viewports. */
+.aiming .camera{bottom:clamp(0px,24.5cqi - 50%,2.5cqi)}
 .aiming .feedback{min-height:30px}
 .aiming .feedback p{padding:3px 0;font-size:13px}
 .aiming .helpers{min-height:44px}

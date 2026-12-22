@@ -1,9 +1,9 @@
-import {configureSound} from './sound.js?v=quiet2';
+import {configureSound} from './sound.js?v=grove1';
 import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=match1';
 import { meanings } from './meanings.js?v=match1';
 import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=match1';
 import { courses } from './vistas.js?v=match1';
-import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=quiet2';
+import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=grove1';
 import {challengeUrl,challengeResult} from './rounds.js?v=match1';
 let game, activeCourse;
 import { renderShareImage } from "./scorecard.js?v=match1";
@@ -27,7 +27,7 @@ import {
   shareCard,
   yardage,
 } from "../js/links-game.js?v=20260904h";
-import { layoutHole, placeStop } from "./course.js?v=match1";
+import { layoutHole, placeStop } from "./course.js?v=grove1";
 import {
   daysBetween,
   millisecondsUntilNextPacificMidnight,
@@ -402,7 +402,7 @@ async function main() {
 
   try { soundEnabled = localStorage.getItem("links-pan-sound") === "on"; } catch {}
   const wind=$("course-wind");
-  if(wind)wind.checked=get("links-course-wind").enabled===true;
+  if(wind)wind.checked=get("links-course-wind").enabled!==false;
   const renderSound = () => {
     if(game)configureSound(soundEnabled,game.theme,wind?.checked);
     $("sound-btn").textContent = !soundEnabled ? "Sound off" : wind?.checked ? "Sound on" : "Shots only";

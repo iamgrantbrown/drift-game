@@ -85,6 +85,18 @@ for(let theme=0;theme<9;theme++){
 console.log(`${unique.size} unique holes, ${edges} phrases, ${safe}/${total} viable openings, minimum ${100*min}%. All passed.`);
 
 const archive=['holes','holes-curated'].flatMap(name=>JSON.parse(read('data/'+name+'.json')).holes);
+// On every layout the marker line is perpendicular to the shot and ahead of the ball.
+for(const {tee,hole,par} of [...schedule.daily,...schedule.practice.flat(),...archive]){
+  const g=layoutHole(tee,hole,par), start=g.at(0), pin=g.at(1);
+  const svg=renderMap(g,[{...start,word:tee,lie:'tee',current:true}],{tee,hole});
+  const angle=Number(svg.match(/class="tee-box" transform="rotate\(([-.\d]+)\)"/)?.[1]);
+  const target=Math.atan2(pin.y-start.y,pin.x-start.x)*180/Math.PI;
+  assert(Math.abs(angle-target)<.051,tee+' to '+hole);
+  const markers=Array.from(svg.matchAll(/translate\(([-.\d]+) ([-.\d]+)\) scale\(1\)"><g class="tee-marker"/g));
+  assert.equal(markers.length,2);
+  const [,x,y]=markers[0], [,otherX,otherY]=markers[1];
+  assert(+x>0 && x===otherX && +y<0 && +y===-otherY && Math.hypot(+x,+y)>19);
+}
 for(const old of archive) {
   const spec=archiveSpec(schedule,old);
   assert.equal(spec.par,old.par);
