@@ -1,9 +1,9 @@
-import {configureSound} from './sound.js?v=match1';
+import {configureSound} from './sound.js?v=wind1';
 import { archiveSpec, resumeSpec, tip, revealMeaning, buildSeason, dailyHole, clue, helpLabel, relative } from './season.js?v=match1';
 import { meanings } from './meanings.js?v=match1';
 import { session, updateClub, get, put, teach, suggestionUI, routesPanel } from './club.js?v=match1';
 import { courses } from './vistas.js?v=match1';
-import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=match1';
+import {drawHole,resetCamera,rejectShot,quick} from './motion.js?v=wind1';
 import {challengeUrl,challengeResult} from './rounds.js?v=match1';
 let game, activeCourse;
 import { renderShareImage } from "./scorecard.js?v=match1";

@@ -1,6 +1,6 @@
-// Original ElevenLabs sound effects for Links, trimmed and levelled locally.
+// Synthesized wind and three ElevenLabs golf effects, trimmed and levelled locally.
 // Only download the current landscape and three contacts when sound is enabled.
-let context, enabled=false, landscape, bed, loading;
+let context, enabled=false, windLevel, bed, loading;
 const samples=new Map(), effects=new Set();
 const audible=()=>enabled && !document.hidden;
 function load(name){
@@ -33,26 +33,24 @@ function wake(){
     context??=new (window.AudioContext||window.webkitAudioContext)();
     if(context.state!=='running')context.resume().catch(()=>{});
     if(bed||loading)return;
-    const name=loading=landscape;
+    loading=load('wind');
     for(const fx of ['drive','putt','cup'])load(fx);
-    load(name).then(buffer=>{
-      if(loading!==name)return;
+    loading.then(buffer=>{
       loading=null;
       if(!buffer||!audible()||bed)return;
       const {voice,gain}=source(buffer,0);
       bed=voice;
       voice.loop=true;
       gain.setValueAtTime(0,context.currentTime);
-      gain.linearRampToValueAtTime(name==='breeze' ? .42 : .29,context.currentTime+.55);
+      gain.linearRampToValueAtTime(windLevel,context.currentTime+1.2);
       voice.start(0,Math.random()*buffer.duration);
     });
   }catch{/* Sound is optional on older browsers. */}
 }
 export function configureSound(on,theme){
-  const next=[3,4,6,8].includes(theme)?'breeze':[1,2,7].includes(theme)?'garden':'morning';
-  if(!on||landscape!==next)hush();
+  if(!on)hush();
+  windLevel=[0,4].includes(theme) ? .07 : .055;
   enabled=on;
-  landscape=next;
   wake();
 }
 // Mobile browsers can suspend audio until the first gesture on a new hole.
