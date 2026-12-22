@@ -1,5 +1,5 @@
 // Synthesized wind and three ElevenLabs golf effects, trimmed and levelled locally.
-// Only download the current landscape and three contacts when sound is enabled.
+// Background audio requires a separate opt-in, including for returning players.
 let context, enabled=false, windLevel, bed, loading;
 const samples=new Map(), effects=new Set();
 const audible=()=>enabled && !document.hidden;
@@ -21,9 +21,12 @@ function source(buffer,volume,filter){
   gain.connect(context.destination);
   return {voice,gain:gain.gain};
 }
-function hush(){
+function stopWind(){
   loading=null;
   if(bed){bed.stop();bed=null}
+}
+function hush(){
+  stopWind();
   for(const voice of effects)voice.stop();
   effects.clear();
 }
@@ -32,12 +35,13 @@ function wake(){
   try{
     context??=new (window.AudioContext||window.webkitAudioContext)();
     if(context.state!=='running')context.resume().catch(()=>{});
-    if(bed||loading)return;
-    loading=load('wind');
     for(const fx of ['drive','putt','cup'])load(fx);
-    loading.then(buffer=>{
+    if(!windLevel||bed||loading)return;
+    const pending=loading=load('wind');
+    pending.then(buffer=>{
+      if(loading!==pending)return;
       loading=null;
-      if(!buffer||!audible()||bed)return;
+      if(!buffer||!audible()||!windLevel||bed)return;
       const {voice,gain}=source(buffer,0);
       bed=voice;
       voice.loop=true;
@@ -47,9 +51,10 @@ function wake(){
     });
   }catch{/* Sound is optional on older browsers. */}
 }
-export function configureSound(on,theme){
+export function configureSound(on,theme,wind=false){
   if(!on)hush();
-  windLevel=[0,4].includes(theme) ? .07 : .055;
+  else if(!wind)stopWind();
+  windLevel=wind ? ([0,4].includes(theme) ? .07 : .055) : 0;
   enabled=on;
   wake();
 }
