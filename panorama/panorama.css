@@ -1,0 +1,171 @@
+:root {--ink:#123e33;--white:#153f34;--body:"Avenir Next",Arial,sans-serif;--display:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace;--paper:#fffdf2;--edge:#b8c5ac;--rough:#155639}
+body {background:radial-gradient(ellipse at 50% 24%,#fffef6,#f4f0df 84%);color:var(--ink)}
+body::before {display:none}
+.course {max-width:1000px;padding:0 38px 20px}
+.top {display:flex;gap:22px;padding:22px 0 20px;border-bottom:1px solid #95a58e}
+h1{font:bold italic 52px/.95 var(--display);letter-spacing:-3px;text-shadow:none;display:flex;align-items:center;gap:6px}
+.tagline,#hole-num,footer,.stats b{font:700 11px var(--body);text-transform:uppercase;letter-spacing:2px}
+.tagline {padding:7px 0 7px 22px;border-left:1px solid #b5bca6}
+.club-tools {margin:0 0 0 auto;gap:24px;align-items:center}
+.club-tools button{font-weight:600;font-size:14px;text-decoration:none;min-height:42px}
+.club-tools button:hover {text-decoration:underline}
+#howto-btn {font:italic bold 20px var(--display);min-height:34px;width:34px;border:1.4px solid;border-radius:50%}
+form.shot,form.shot:focus-within{background:#fffef8;color:var(--ink);border-radius:12px;border:1.5px solid #96aa91;height:70px;padding:0 8px 0 15px;gap:14px;box-shadow:0 3px 0 #123c3114}
+form.shot:focus-within{border-color:#246c4e;box-shadow:0 0 0 3px #c2e1bd}
+.shot .from{font-size:11px;color:#547059;border-right:1px solid #ccd6c4;padding-right:15px}
+.shot .from b{font:700 15px var(--body)}
+.shot .from small{color:#547059}
+.shot input{font:600 20px var(--body);color:var(--ink)}
+.shot input::placeholder{font:normal 17px var(--body);color:#678074}
+.swing{height:48px;background:#124a36;color:#fffef5;border-radius:8px;font:700 16px var(--body);text-transform:none;letter-spacing:0;padding:0 23px;box-shadow:0 3px 0 #092f22}
+.swing:hover{background:#216040}
+.status,.status.yes,.status.no,.caddie,.link-btn,.scorecard .replay-btn,.scorecard .countdown,.scorecard .return-note,.trail-item.lie-drop{color:var(--ink)}
+.status.no,.trail-item.lie-drop{color:#9c381d}
+.caddie{background:#f7ebc9;box-shadow:none}
+.trail-item i,.trail-item.lie-green i{background:#51984c}
+.helpers {display:flex;align-items:center;justify-content:flex-start;margin:12px 0 0;gap:3px}
+#bird{width:54px;flex:none}
+.helpers:has(.actions:empty){display:none}
+.actions {gap:0 15px;justify-content:flex-start;margin:0}
+.actions button{font:600 13px var(--body);text-transform:none;letter-spacing:0;border:0;padding:0;border-radius:0;background:transparent;box-shadow:none;min-height:38px}
+.actions button:hover{text-decoration:underline;text-underline-offset:4px}
+.actions .link-btn{color:#79503c}
+.green-guide{background:none;border:0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);border-radius:0;padding:0;margin-top:12px}
+.green-guide summary{font-size:15px;padding:17px 0}
+.green-guide summary span,.green-help,.finisher{color:#53664f}
+.green-guide summary span{font-size:13px}
+.green-preview{margin:0 0 13px;background:#e5edcd}
+.finisher{background:#fffdf4;border:1px solid #cdd6b7}
+.share-btn,.primary,.recovery{color:white}
+.scorecard{margin-top:12px}
+footer{margin-top:0;padding:20px 0;border-top:1px solid #95a58e;color:#546d59;font-size:10px;text-align:center;letter-spacing:1.65px}
+footer span{color:#d8552c;margin:0 11px}
+.course{max-width:680px;padding:0 18px 20px}
+.top{padding:14px 0;border:none;gap:16px}
+h1{font-size:42px}
+h1 svg{width:36px;height:40px}
+.tagline{font-size:10px;letter-spacing:1.5px;padding-left:14px}
+.club-tools{gap:16px}
+.club-tools button{font-size:13px}
+.heading{text-align:center;margin:0 0 12px}
+#hole-num{color:#6a735c;font-size:10px}
+.rule{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.board{container-type:inline-size;background:#fffdf4;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #b6c1a9,0 6px 18px #17422a16}
+.stats{display:grid;grid-template-columns:1fr .8fr 1.12fr 1.36fr;background:#133f34;color:#fffde8;height:45px;align-items:center}
+.stats div{display:contents}
+.stats span{display:flex;align-items:center;justify-content:center;gap:7px;font:700 17px/1 var(--body);border-left:1px solid #fff3}
+.stats #chip-hole span:first-child{border-left:none}
+.stats b{font-size:9px;color:#d4e5bf;letter-spacing:1px}
+.hole{box-shadow:none;border-radius:0}
+.map{display:grid;align-items:center;overflow:hidden;height:66.6667cqi}
+.map svg{grid-area:1/1;align-self:center;min-height:0}
+.play-area{margin:0;padding:0 12px}
+.feedback{min-height:36px;display:grid;place-items:center}
+.feedback p{margin:0;line-height:1.25;font-size:15px;padding:6px 0}
+.feedback .caddie{width:100%;color:#704414;padding:5px 0;background:transparent}
+.feedback .status:empty{display:none}
+.feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Link the tee word to the flag in as few shots as possible.";font-size:14px;color:#476150;text-align:center}
+form.shot,form.shot:focus-within{height:60px;gap:12px;background:#f6f6e9}
+.shot .from{border:0;padding:0;align-items:center}
+.shot .from b{font-size:16px}
+.plus{color:#c34223;font:700 23px var(--body)}
+.swing{height:43px}
+.helpers{margin:0;gap:6px;justify-content:center;min-height:53px}
+#bird{width:42px;line-height:0}
+.actions{justify-content:center;gap:0 15px}
+.actions button{min-height:44px}
+.sheet{padding:0 6px}
+#intro,.trail{color:#355747;font:15px/1.5 var(--body);margin:20px 0 15px;text-align:center;justify-content:center}
+#intro{max-width:46ch;margin-inline:auto}
+.trail-item i{background:#488947}
+.green-guide{border-bottom:0}
+.finished .scorecard{max-width:370px;margin:18px auto}
+.finished .play-area:has(.status:empty){display:none}
+.finished .stats{grid-template-columns:1fr 1fr 1fr 1.5fr}
+.shot-warning{margin:10px 0}
+@media(max-width:560px){
+  .course{padding:0 10px 14px}
+  .top{padding:7px 5px;gap:0}
+  h1{font-size:36px;gap:3px}
+  h1 svg{width:31px;height:36px}
+  .tagline{display:none}
+  .club-tools{gap:13px}
+  .club-tools button{font-size:12px}
+  .stats{height:50px}
+  .stats span{flex-direction:column;gap:4px;font-size:16px}
+  .stats b{font-size:9px}
+  .heading{margin-bottom:8px}
+  .board{border-radius:14px}
+  .play-area{padding:0 8px}
+  .feedback p,.feedback:has(.status:empty):has(.caddie[hidden])::before{font-size:13px}
+  form.shot,form.shot:focus-within{height:58px;gap:9px;padding:0 6px 0 11px}
+  .shot .from b{font-size:14px}
+  .shot input::placeholder{font-size:16px}
+  .swing{padding:0 17px}
+  #bird{width:36px}
+  .actions{flex:1;justify-content:space-around;gap:0 4px}
+  .actions button{font-size:12px}
+  .actions button:only-child{margin-right:auto}
+  .helpers{min-height:48px;gap:3px}
+  #intro,.trail{font-size:14px;margin:16px auto}
+  footer{font-size:9px;letter-spacing:1px}
+}
+@media(max-width:370px){
+  .club-tools{gap:9px}
+  .helpers:has(#undo-btn) #bird{display:none}
+  .actions button{font-size:11px}
+  .shot .from b{font-size:12px}
+}
+/* Center-crop only the sky and foreground when keyboard space is limited. */
+.aiming .top,.aiming .heading{display:none}
+.aiming .course{max-width:min(580px,calc((var(--space) - 156px)*2.26 + 20px));min-width:min(100%,300px)}
+.aiming .board{border-radius:0 0 12px 12px}
+.aiming .stats{height:34px;grid-template-columns:1.1fr .8fr 1.15fr 1.34fr}
+.aiming .stats span{flex-direction:row;gap:4px;font-size:14px}
+.aiming .stats b{font-size:9px;letter-spacing:.2px}
+.aiming .map{height:clamp(44cqi,calc(var(--space) - 180px),66.6667cqi);grid-template-rows:minmax(0,1fr)}
+.aiming .feedback{min-height:30px}
+.aiming .feedback p{padding:3px 0;font-size:13px}
+.aiming .helpers{min-height:44px}
+.aiming .sheet{margin-top:12px}
+.aiming.tight .stats{height:26px}
+.aiming.tight .map{height:clamp(44cqi,calc(var(--space) - 157px),66.6667cqi)}
+.aiming.tight .feedback{min-height:26px}
+.aiming.tight form.shot{height:52px}
+.aiming.tight .feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Form a phrase with the current word."}
+.landing circle,.in-hole .flight{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .flying .flight{animation:carry .59s linear both}
+ .flying .lift{animation:loft .68s both}
+ .flying .landing circle{animation:scatter .27s .54s ease-out both}
+ .flying.in-hole .flight{animation:carry .59s linear both,sink-ball .13s .59s ease-in forwards;opacity:1}
+ .arrive{animation:arrive .19s .53s ease-out both}
+}
+@keyframes carry{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}
+@keyframes loft{
+ 0%{animation-timing-function:ease-out}
+ 42%{transform:translateY(var(--rise)) scale(1.14);animation-timing-function:ease-in}
+ 85%{transform:translateY(0);animation-timing-function:ease-out}
+ 92%{transform:translateY(-4px);animation-timing-function:ease-in}
+ 100%{transform:none}
+}
+@keyframes scatter{0%{opacity:0}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes sink-ball{to{transform:scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+.aiming .stats span{white-space:nowrap}
+@container (max-width:335px){
+ .aiming .stats b{font-size:8px}
+ .aiming .stats span{font-size:12px}
+ .helpers:has(#undo-btn) #bird{display:none}
+ .actions button{font-size:11px}
+ .feedback:has(.status:empty):has(.caddie[hidden])::before{content:"Link the tee word to the flag."}
+}
+@media(max-width:800px){
+ .aiming .course{padding-inline:10px}
+ .aiming form.shot{height:54px}
+ .aiming .helpers{margin:0}
+ .aiming.tight form.shot{height:50px}
+ .aiming #bird{width:34px}
+}
